@@ -28,7 +28,7 @@ in
 
     home-manager.sharedModules = [
       {
-        xdg.stateFile."desktop-environment/darwin-system-defaults.json" = {
+        xdg.stateFile."nix-config/darwin-system-defaults/desktop-environment.json" = {
           text = builtins.toJSON darwinSystemDefaults;
           onChange = ''
             /usr/bin/killall -q ControlCenter SystemUIServer WindowManager || true

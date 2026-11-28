@@ -90,7 +90,7 @@ in
     home-manager.sharedModules = [
       inputs.self.modules.homeManager.keyboard
       {
-        xdg.stateFile."keyboard/darwin-system-defaults.json" = {
+        xdg.stateFile."nix-config/darwin-system-defaults/keyboard.json" = {
           text = builtins.toJSON darwinSystemDefaults;
           onChange = ''
             /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u

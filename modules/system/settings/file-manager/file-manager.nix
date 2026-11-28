@@ -25,7 +25,7 @@ in
 
     home-manager.sharedModules = [
       {
-        xdg.stateFile."file-manager/darwin-system-defaults.json" = {
+        xdg.stateFile."nix-config/darwin-system-defaults/file-manager.json" = {
           text = builtins.toJSON darwinSystemDefaults;
           onChange = ''
             /usr/bin/killall -q Finder || true
