@@ -47,7 +47,11 @@
           git = {
             diffRenderers = [
               {
-                command = "${lib.getExe config.programs.delta.package} --paging=never";
+                command = "${lib.getExe config.programs.delta.package} --paging=never --features=split";
+                colorArg = "always";
+              }
+              {
+                command = "${lib.getExe config.programs.delta.package} --paging=never --features=unified";
                 colorArg = "always";
               }
             ];
