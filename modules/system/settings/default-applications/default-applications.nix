@@ -10,9 +10,14 @@ let
       "public.mp3"
     ];
 
-    email.urlSchemes = [
-      "mailto"
-    ];
+    email = {
+      contentTypes = [
+        "com.apple.default-app.mail-client"
+      ];
+      urlSchemes = [
+        "mailto"
+      ];
+    };
 
     imageViewer.contentTypes = [
       "com.adobe.raw-image"
