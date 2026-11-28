@@ -27,7 +27,7 @@ jobs:
           - name: Flake Darwin Evaluation
             command: nix build .#checks.$CURRENT_SYSTEM.flake-darwin-evaluation --print-build-logs
           - name: Flake Evaluation
-            command: nix flake check --no-build
+            command: nix flake check --no-build --all-systems
           - name: Flake NixOS Evaluation
             command: nix build .#checks.$CURRENT_SYSTEM.flake-nixos-evaluation --print-build-logs
           - name: Lua Lint
