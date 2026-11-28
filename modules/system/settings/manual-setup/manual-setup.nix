@@ -72,7 +72,7 @@
           message = "`manualSetup.${feature}` has no matching `modules/**/${feature}/${feature}.nix`";
         }) (lib.attrNames config.manualSetup);
 
-        xdg.dataFile."doc/nix-config/manual-setup.md".text =
+        xdg.dataFile."nix-config/manual-setup.md".text =
           "# Manual Setup\n\nWhat Nix can't set up on this machine, in any order.\n"
           + renderSubdirectories {
             headingLevel = 2;
