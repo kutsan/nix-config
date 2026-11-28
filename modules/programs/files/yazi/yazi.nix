@@ -1,7 +1,12 @@
 { inputs, ... }:
 {
   flake.modules.homeManager.yazi =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       bind = on: run: { inherit on run; };
     in
@@ -20,6 +25,34 @@
             ];
             title_format = "{cwd}: yazi";
             linemode = "size";
+          };
+          opener = {
+            edit = [
+              {
+                run = "$EDITOR %s";
+                desc = "$EDITOR";
+                block = true;
+              }
+            ]
+            ++ lib.optionals (config.home.sessionVariables ? GUI_EDITOR) [
+              {
+                run = "$GUI_EDITOR %s";
+                desc = "$GUI_EDITOR";
+                orphan = true;
+              }
+            ];
+          };
+          open = {
+            prepend_rules = [
+              {
+                mime = "text/*";
+                use = [
+                  "edit"
+                  "open"
+                  "reveal"
+                ];
+              }
+            ];
           };
           plugin = {
             prepend_fetchers = [
