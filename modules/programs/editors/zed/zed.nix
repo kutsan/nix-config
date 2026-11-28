@@ -5,6 +5,8 @@
       "zed"
     ];
 
+    defaultApplications.textEditor = "dev.zed.Zed";
+
     home-manager.sharedModules = [
       inputs.self.modules.homeManager.zed
       { home.sessionVariables.GUI_EDITOR = "zed"; }

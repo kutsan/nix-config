@@ -3,5 +3,7 @@
     homebrew.casks = [
       "google-chrome"
     ];
+
+    defaultApplications.webBrowser = "com.google.Chrome";
   };
 }

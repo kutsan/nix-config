@@ -32,6 +32,7 @@ in
     {
       imports = [
         sharedModule
+        inputs.self.modules.darwin.default-applications
         inputs.self.modules.darwin.locale
       ];
 

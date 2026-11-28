@@ -15,7 +15,12 @@
     imports = with inputs.self.modules.darwin; [
       system-cli
 
+      apple-keynote
       apple-mail
+      apple-numbers
+      apple-pages
+      apple-preview
+      apple-quicktime-player
       asimov
       claude
       datagrip
