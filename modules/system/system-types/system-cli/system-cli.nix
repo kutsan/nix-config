@@ -53,6 +53,7 @@ in
       less
       mise
       npm
+      pnpm
       rumdl
       rust
       ssh
