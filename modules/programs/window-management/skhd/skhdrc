@@ -1,5 +1,7 @@
 .shell "/bin/dash"
 
+.path "/run/current-system/sw/bin"
+
 .load "config/aliases.skhd"
 .load "config/window-manager.skhd"
 .load "config/apps.skhd"

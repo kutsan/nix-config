@@ -20,5 +20,5 @@ lalt + shift - a [
 shift + alt + ctrl - c : @clean_clipboard
 
 # Reload hotkey daemon service
-.define reload_hotkey_daemon_service : skhd --restart-service
+.define reload_hotkey_daemon_service : /Applications/skhd.app/Contents/MacOS/skhd --restart-service
 hyper - k : @reload_hotkey_daemon_service
