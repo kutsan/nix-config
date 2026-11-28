@@ -53,7 +53,7 @@ in
         fullName = "Kutsan Kaplan";
         email = "me@kutsan.dev";
         website = "https://kutsan.dev";
-        signingKey = "24D78A1B";
+        signingKey = "B85E586B66084B94A264ED6F751D11D924D78A1B";
       };
 
       sops = {

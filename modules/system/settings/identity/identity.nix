@@ -20,9 +20,9 @@
         };
 
         signingKey = lib.mkOption {
-          type = lib.types.nullOr lib.types.str;
+          type = lib.types.nullOr (lib.types.strMatching "[0-9A-F]{40}");
           default = null;
-          description = "GPG key that signs commits and tags, if any.";
+          description = "Full fingerprint of the GPG key that signs commits and tags, if any.";
         };
       };
     };
