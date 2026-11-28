@@ -1,6 +1,6 @@
 {
   flake.modules.homeManager.fzf =
-    { lib, ... }:
+    { lib, pkgs, ... }:
     let
       colors = {
         fg = -1;
@@ -27,7 +27,7 @@
       programs.fzf = {
         enable = true;
 
-        defaultCommand = "fd --no-ignore";
+        defaultCommand = "${lib.getExe pkgs.fd} --no-ignore";
         defaultOptions = [
           colorOption
           "--no-multi"

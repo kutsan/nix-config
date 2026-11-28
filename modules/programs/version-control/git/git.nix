@@ -15,7 +15,19 @@ in
   flake.modules.darwin.git = sharedModule;
 
   flake.modules.homeManager.git =
-    { config, lib, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      cut = lib.getExe' pkgs.coreutils "cut";
+      fzf = lib.getExe config.programs.fzf.package;
+      grep = lib.getExe pkgs.gnugrep;
+      nvim = lib.getExe config.programs.neovim.finalPackage;
+      xargs = lib.getExe' pkgs.findutils "xargs";
+    in
     {
       programs.git = {
         enable = true;
@@ -55,7 +67,7 @@ in
             wsErrorHighlight = "all";
           };
 
-          difftool.nvim_difftool.cmd = ''nvim -c "lua vim.cmd.packadd('nvim.difftool')" -d "$LOCAL" "$REMOTE"'';
+          difftool.nvim_difftool.cmd = ''${nvim} -c "lua vim.cmd.packadd('nvim.difftool')" -d "$LOCAL" "$REMOTE"'';
 
           fetch = {
             prune = true;
@@ -70,7 +82,7 @@ in
           };
 
           mergetool.nvimmerge = {
-            cmd = "nvim -d $LOCAL $BASE $REMOTE $MERGED -c '$wincmd w' -c 'wincmd J'";
+            cmd = "${nvim} -d $LOCAL $BASE $REMOTE $MERGED -c '$wincmd w' -c 'wincmd J'";
             keepBackup = false;
             trustexitcode = true;
           };
@@ -141,14 +153,13 @@ in
             ld = "log --graph --date=iso8601 --pretty=log-full";
             la = "log --graph --branches --remotes --tags --date=iso8601 --pretty=log-default";
             lda = "log --graph --branches --remotes --tags --date=iso8601 --pretty=log-full";
-            prune-merged = "!git branch --merged | grep --invert-match --extended-regexp '^[*+]| (main|master)$' | xargs --no-run-if-empty --max-args=1 git branch --delete";
+            prune-merged = "!git branch --merged | ${grep} --invert-match --extended-regexp '^[*+]| (main|master)$' | ${xargs} --no-run-if-empty --max-args=1 git branch --delete";
             r = "reflog --date=iso8601 --pretty=reflog-default";
             rd = "reflog --date=iso8601 --pretty=reflog-full";
             s = "status --short";
             sm = "submodule";
             sw = "switch";
-            fixup = "!git log -n 50 --pretty=format:'%h %s' --no-merges | fzf | cut -c -7 | xargs -o git commit --fixup";
-            recent = "!git standup -d 3 -sgc";
+            fixup = "!git log -n 50 --pretty=format:'%h %s' --no-merges | ${fzf} | ${cut} -c -7 | ${xargs} -o git commit --fixup";
           };
         };
 
