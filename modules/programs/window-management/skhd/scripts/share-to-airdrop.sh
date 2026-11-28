@@ -3,10 +3,6 @@
 set -o errexit -o nounset -o pipefail
 IFS=$'\n\t'
 
-SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-readonly SCRIPT_DIR
-readonly AIRDROP_HELPER=$SCRIPT_DIR/airdrop-url.swift
-
 fetch_frontmost_app() {
 	local path
 	path=$(osascript -e 'POSIX path of (path to frontmost application)')
@@ -28,7 +24,7 @@ main() {
 		return 1
 	}
 
-	"$AIRDROP_HELPER" "$url"
+	airdrop-url "$url"
 }
 
 main "$@"

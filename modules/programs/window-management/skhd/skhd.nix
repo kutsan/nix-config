@@ -9,12 +9,26 @@
   };
 
   flake.modules.homeManager.skhd =
-    { lib, osConfig, ... }:
+    {
+      lib,
+      osConfig,
+      pkgs,
+      ...
+    }:
+    let
+      shareToAirdropScript = pkgs.writeShellApplication {
+        name = "share-to-airdrop";
+        runtimeInputs = [ pkgs.local.macos-airdrop-url ];
+        text = builtins.readFile ./scripts/share-to-airdrop.sh;
+      };
+    in
     {
       xdg.configFile.skhd = {
-        source = lib.fileset.toSource {
-          root = ./.;
-          fileset = lib.fileset.difference ./. ./skhd.nix;
+        source = pkgs.linkFarm "skhd-config" {
+          skhdrc = ./skhdrc;
+          config = ./config;
+          "scripts/save-to-goodlinks.sh" = ./scripts/save-to-goodlinks.sh;
+          "scripts/share-to-airdrop.sh" = lib.getExe shareToAirdropScript;
         };
         onChange = ''
           if /usr/bin/pgrep -qx skhd; then

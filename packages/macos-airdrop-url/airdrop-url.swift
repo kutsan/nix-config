@@ -1,5 +1,3 @@
-#!/usr/bin/env swift
-
 import AppKit
 
 guard let arg = CommandLine.arguments.dropFirst().first,
