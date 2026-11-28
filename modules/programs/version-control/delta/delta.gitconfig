@@ -1,14 +1,16 @@
 [delta]
 	features = split
 	hunk-header-style = omit
-	line-numbers-left-format = │{np:>4} 
-	line-numbers-right-format = │{np:>4} 
 
 [delta "theme"]
 	features = poisonbloom-dark
 
 [delta "split"]
 	features = theme side-by-side
+	line-numbers-left-format = │{np:>4} 
+	line-numbers-right-format = │{np:>4} 
 
 [delta "unified"]
-	features = theme
+	features = theme line-numbers
+	line-numbers-left-format = │{nm:>4} 
+	line-numbers-right-format = │{np:>4} 
