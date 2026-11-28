@@ -29,25 +29,5 @@ alias grep="grep --color='auto'"
 alias du='du -d 1 --si'
 alias df='df -a --si'
 
-# Utilities
-if [[ $OSTYPE == darwin* ]]; then
-	uuidgen() {
-		case ${1-} in
-		-7 | --time-v7)
-			python3 -c 'import uuid; print(uuid.uuid7())'
-			;;
-		*)
-			command uuidgen "$@" | tr '[:upper:]' '[:lower:]'
-			;;
-		esac
-	}
-fi
-
-alias uuidv4='printf %s "$(uuidgen)"'
-alias uuidv7='printf %s "$(uuidgen --time-v7)"'
-
-# Package Managers
-alias pn='pnpm'
-
 # Disabled Commands
 alias clear='echo "Use \`^L\`." >&2; false'
