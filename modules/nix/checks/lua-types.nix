@@ -13,9 +13,22 @@
             env.VIMRUNTIME = "${pkgs.neovim-unwrapped}/share/nvim/runtime";
           }
           ''
-            cd ${inputs.self}
-            lua-language-server --check modules/programs/editors/neovim/config
-            touch "$out"
+            set -o errexit -o nounset -o pipefail
+            shopt -s inherit_errexit nullglob
+            IFS=$'\n\t'
+
+            list_projects() {
+              find . -type f \( -name .luarc.json -o -name .luarc.jsonc \) -printf '%h\0' \
+                | sort --zero-terminated --unique
+            }
+
+            cd -- "${inputs.self}"
+
+            while IFS= read -r -d "" project; do
+              lua-language-server --check "$project"
+            done < <(list_projects)
+
+            touch -- "$out"
           '';
     };
 }
