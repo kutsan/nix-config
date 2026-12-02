@@ -7,7 +7,10 @@
       capabilities = [
         {
           type = "com.docker.sandbox/agent-context@2";
-          config.content = builtins.readFile ./AGENTS.md;
+          config = {
+            delivery = "inline";
+            content = builtins.readFile ./AGENTS.md;
+          };
         }
       ];
     };

@@ -195,11 +195,11 @@
     "homebrew-docker": {
       "flake": false,
       "locked": {
-        "lastModified": 1795790829,
-        "narHash": "sha256-uNQiCgR/81sBuF+fP2BaICZdSNM4ndbyWZKHaSI1GvM=",
+        "lastModified": 1796206865,
+        "narHash": "sha256-bwM4mOB7ByFgXYt3TJafS8LX9TYPW16R2nIUXbaRc6o=",
         "owner": "docker",
         "repo": "homebrew-tap",
-        "rev": "42e8aece5428756b668f487c8326b79f512fdfe6",
+        "rev": "59e515c0f039d649be527fed3bfb9d9f6903fdfd",
         "type": "github"
       },
       "original": {
