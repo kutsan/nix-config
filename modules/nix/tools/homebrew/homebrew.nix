@@ -11,6 +11,7 @@
         autoMigrate = true;
         mutableTaps = false;
         taps = {
+          "homebrew/homebrew-cask" = inputs.homebrew-cask;
           "docker/homebrew-tap" = inputs.homebrew-docker;
           "jackielii/homebrew-tap" = inputs.homebrew-jackielii;
         };
@@ -21,12 +22,17 @@
           HOMEBREW_NO_ANALYTICS = "1";
           HOMEBREW_NO_EMOJI = "1";
           HOMEBREW_NO_ENV_HINTS = "1";
+          HOMEBREW_NO_INSTALL_FROM_API = "1"; # Use the pinned homebrew-cask
+          HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS = "1"; # Leave self-updating apps alone
         };
       };
 
       homebrew = {
         enable = true;
-        onActivation.cleanup = "zap";
+        onActivation = {
+          cleanup = "zap";
+          upgrade = true;
+        };
         taps = builtins.attrNames config.nix-homebrew.taps;
       };
     };

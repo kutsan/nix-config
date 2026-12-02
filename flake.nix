@@ -1,5 +1,6 @@
 {
   inputs = {
+    # Core
     nixpkgs = {
       url = "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/0.1";
     };
@@ -14,6 +15,7 @@
       url = "github:drupol/pkgs-by-name-for-flake-parts";
     };
 
+    # System
     determinate = {
       url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -31,8 +33,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Homebrew
     nix-homebrew = {
       url = "github:zhaofengli/nix-homebrew";
+    };
+    homebrew-cask = {
+      url = "github:Homebrew/homebrew-cask";
+      flake = false;
     };
     homebrew-docker = {
       url = "github:docker/homebrew-tap";
@@ -43,6 +50,7 @@
       flake = false;
     };
 
+    # Personal
     personal-fonts = {
       url = "github:kutsan/fonts";
       flake = false;
@@ -51,6 +59,8 @@
       url = "github:kutsan/poisonbloom";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Programs
     zed-extensions = {
       url = "github:SwornSystems/nix-zed-extensions";
       inputs.nixpkgs.follows = "nixpkgs";

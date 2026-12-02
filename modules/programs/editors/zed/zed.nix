@@ -2,7 +2,10 @@
 {
   flake.modules.darwin.zed = {
     homebrew.casks = [
-      "zed"
+      {
+        name = "zed";
+        greedy = true;
+      }
     ];
 
     defaultApplications.textEditor = "dev.zed.Zed";

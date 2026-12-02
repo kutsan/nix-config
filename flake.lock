@@ -192,6 +192,22 @@
         "type": "github"
       }
     },
+    "homebrew-cask": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796237439,
+        "narHash": "sha256-qcPrkdBKhQ7Fs6tcbPTr/v9oiWOoonF/Cbyx9FO1Qig=",
+        "owner": "Homebrew",
+        "repo": "homebrew-cask",
+        "rev": "ddf51ba61e9afaf8b9ed7b1746bf24c564696e0a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Homebrew",
+        "repo": "homebrew-cask",
+        "type": "github"
+      }
+    },
     "homebrew-docker": {
       "flake": false,
       "locked": {
@@ -416,6 +432,7 @@
         "determinate": "determinate",
         "flake-parts": "flake-parts_2",
         "home-manager": "home-manager",
+        "homebrew-cask": "homebrew-cask",
         "homebrew-docker": "homebrew-docker",
         "homebrew-jackielii": "homebrew-jackielii",
         "import-tree": "import-tree",
