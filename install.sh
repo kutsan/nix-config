@@ -281,33 +281,33 @@ select_host_name() {
 	prompt_for_host_name $host_names
 }
 
-is_managed_by_nix_darwin() {
-	local etc_file="$1"
+is_link_into() {
+	local existing_path="$1" directory="$2"
 
-	if [ ! -L "$etc_file" ]; then
+	if [ ! -L "$existing_path" ]; then
 		return 1
 	fi
-	case $(readlink -- "$etc_file") in
-	/etc/static/*) return 0 ;;
+	case $(readlink -- "$existing_path") in
+	"$directory"/*) return 0 ;;
 	*) return 1 ;;
 	esac
 }
 
 move_aside_for_nix_darwin() {
-	local etc_file="$1"
-	local backup_file="$etc_file.before-nix-darwin"
+	local existing_path="$1" managed_link_directory="$2"
+	local backup_path="$existing_path.before-nix-darwin"
 
-	if [ ! -e "$etc_file" ] || is_managed_by_nix_darwin "$etc_file"; then
-		log "$etc_file doesn't need moving aside."
+	if [ ! -e "$existing_path" ] || is_link_into "$existing_path" "$managed_link_directory"; then
+		log "$existing_path doesn't need moving aside."
 		return
 	fi
-	if [ -e "$backup_file" ]; then
-		err "$backup_file already exists, move it away and run the installation script again."
+	if [ -e "$backup_path" ]; then
+		err "$backup_path already exists, move it away and run the installation script again."
 		exit 1
 	fi
 
-	log "Moving $etc_file to $backup_file."
-	run sudo mv -- "$etc_file" "$backup_file"
+	log "Moving $existing_path to $backup_path."
+	run sudo mv -- "$existing_path" "$backup_path"
 }
 
 switch_configuration() {
@@ -325,7 +325,8 @@ switch_configuration() {
 
 	case $platform in
 	darwin)
-		move_aside_for_nix_darwin /etc/nix/nix.custom.conf
+		move_aside_for_nix_darwin /etc/nix/nix.custom.conf /etc/static
+		move_aside_for_nix_darwin /opt/homebrew/Library/Taps /nix/store
 		nh_subcommand='darwin'
 		;;
 	nixos)
