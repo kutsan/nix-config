@@ -2,28 +2,34 @@
   flake.modules.homeManager.identity =
     { lib, ... }:
     {
-      options.identity = {
-        fullName = lib.mkOption {
-          type = lib.types.str;
-          description = "Full name used for authorship, like commits.";
-        };
+      options.identity = lib.mkOption {
+        type = lib.types.nullOr (
+          lib.types.submodule {
+            options = {
+              fullName = lib.mkOption {
+                type = lib.types.str;
+                description = "Full name used for authorship, like commits.";
+              };
 
-        email = lib.mkOption {
-          type = lib.types.str;
-          description = "Email address used for authorship.";
-        };
+              email = lib.mkOption {
+                type = lib.types.str;
+                description = "Email address used for authorship.";
+              };
 
-        website = lib.mkOption {
-          type = lib.types.nullOr lib.types.str;
-          default = null;
-          description = "Personal website, if any.";
-        };
+              website = lib.mkOption {
+                type = lib.types.str;
+                description = "Personal website.";
+              };
 
-        signingKey = lib.mkOption {
-          type = lib.types.nullOr (lib.types.strMatching "[0-9A-F]{40}");
-          default = null;
-          description = "Full fingerprint of the GPG key that signs commits and tags, if any.";
-        };
+              keys.ssh.signingKeyPath = lib.mkOption {
+                type = lib.types.strMatching "~/.+\\.pub";
+                description = "Path to the public half of the SSH key that signs commits and tags.";
+              };
+            };
+          }
+        );
+        default = null;
+        description = "Who the user is, or null if that stays out of the repository.";
       };
     };
 }

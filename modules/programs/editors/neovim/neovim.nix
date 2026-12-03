@@ -20,6 +20,8 @@ in
   flake.modules.homeManager.neovim =
     { lib, pkgs, ... }:
     {
+      manualSetup.neovim = [ "Open Neovim and run `:LspCopilotSignIn`." ];
+
       programs.neovim = {
         enable = true;
         defaultEditor = true;

@@ -35,5 +35,11 @@
         package = yabaiPackage;
         extraConfig = "${configDirectory}/yabairc";
       };
+
+      home-manager.sharedModules = [
+        {
+          manualSetup.yabai = [ "Create your desktops in Mission Control." ];
+        }
+      ];
     };
 }

@@ -2,6 +2,8 @@
   flake.modules.homeManager.atuin =
     { config, ... }:
     {
+      manualSetup.atuin = [ "Run `atuin login` and leave the encryption key blank." ];
+
       programs.atuin = {
         enable = true;
 

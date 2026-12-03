@@ -36,8 +36,6 @@ in
         inputs.self.modules.darwin.locale
       ];
 
-      system.keyboard.enableKeyMapping = true;
-
       system.systemBuilderArgs.passedChecks = builtins.concatStringsSep " " (
         selectStaticChecks pkgs.stdenv.hostPlatform.system
       );

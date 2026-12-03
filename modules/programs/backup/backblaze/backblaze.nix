@@ -1,9 +1,23 @@
 {
   flake.modules.darwin.backblaze =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       homebrew.casks = [
         "backblaze"
+      ];
+
+      home-manager.sharedModules = [
+        {
+          manualSetup.backblaze = [
+            "Open the Backblaze installer in `${config.homebrew.prefix}/Caskroom/backblaze` and sign in."
+            "After installing Backblaze, run `install.sh` again to apply the exclusion rules."
+          ];
+        }
       ];
 
       system.activationScripts.postActivation.text = ''

@@ -23,6 +23,8 @@
       };
     in
     {
+      manualSetup.claude = [ "Sign in to Claude." ];
+
       home.activation.claudeDesktopConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] (
         lib.hm.generators.mkImpureConfigMerger {
           inherit pkgs;

@@ -28,6 +28,8 @@
     };
 
   flake.modules.homeManager.zed = {
+    manualSetup.zed = [ "Run **copilot: sign in** from Zed's command palette." ];
+
     programs.zed-editor = {
       enable = true;
       package = null;

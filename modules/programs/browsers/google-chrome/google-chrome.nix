@@ -5,5 +5,13 @@
     ];
 
     defaultApplications.webBrowser = "com.google.Chrome";
+
+    home-manager.sharedModules = [
+      {
+        manualSetup.google-chrome = [
+          "Sign in to Google Chrome."
+        ];
+      }
+    ];
   };
 }

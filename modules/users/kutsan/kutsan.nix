@@ -49,13 +49,6 @@ in
   flake.modules.homeManager.kutsan =
     { config, ... }:
     {
-      identity = {
-        fullName = "Kutsan Kaplan";
-        email = "me@kutsan.dev";
-        website = "https://kutsan.dev";
-        signingKey = "B85E586B66084B94A264ED6F751D11D924D78A1B";
-      };
-
       sops = {
         defaultSopsFile = ./secrets.yaml;
         secrets.atuin-key = { };
@@ -65,4 +58,11 @@ in
 
       home.file."Documents/Projects/.keep".text = "";
     };
+
+  flake.modules.homeManager.personal.identity = {
+    fullName = "Kutsan Kaplan";
+    email = "me@kutsan.dev";
+    website = "https://kutsan.dev";
+    keys.ssh.signingKeyPath = "~/.ssh/keys/github.pub";
+  };
 }

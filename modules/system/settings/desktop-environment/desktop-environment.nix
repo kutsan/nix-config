@@ -38,7 +38,7 @@ in
         manualSetup.desktop-environment = [
           "Remove the desktop widgets."
           "Add the Notification Center widgets."
-          "Adjust the Control Center layout."
+          "Adjust the Control Center and menu bar layout."
         ];
       }
     ];

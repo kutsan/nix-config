@@ -9,12 +9,5 @@ in
 
   flake.modules.darwin.work = sharedModule;
 
-  flake.modules.homeManager.work = {
-    programs.git.includes = [
-      {
-        condition = "gitdir:~/Documents/Work/";
-        contents.user.email = "work@example.com";
-      }
-    ];
-  };
+  flake.modules.homeManager.work = { };
 }

@@ -33,13 +33,22 @@ in
         enable = true;
         package = null;
 
-        signing.key = config.identity.signingKey;
+        signing = {
+          format = "ssh";
+          key = lib.mkIf (config.identity != null) config.identity.keys.ssh.signingKeyPath;
+          signByDefault = true;
+        };
 
         settings = {
           user = {
+            useConfigOnly = true;
+          }
+          // lib.optionalAttrs (config.identity != null) {
             name = config.identity.fullName;
             inherit (config.identity) email;
           };
+
+          gpg.ssh.allowedSignersFile = "${pkgs.emptyFile}";
 
           init.defaultBranch = "main";
 
@@ -87,10 +96,7 @@ in
             trustexitcode = true;
           };
 
-          commit = {
-            gpgsign = config.identity.signingKey != null;
-            verbose = true;
-          };
+          commit.verbose = true;
 
           status.branch = true;
 
@@ -172,6 +178,12 @@ in
         includes = lib.mkAfter [ { path = "${config.xdg.configHome}/git/local.gitconfig"; } ];
       };
 
+      xdg.configFile."git/local.template.gitconfig".source = ./local.template.gitconfig;
+
+      manualSetup.git = [
+        "After adding your SSH key, clone your repositories into `~/Documents/Projects`."
+      ];
+
       home.shellAliases = {
         g = "git";
       }
@@ -179,4 +191,12 @@ in
         name: _: lib.nameValuePair "g${name}" "git ${name}"
       ) config.programs.git.settings.alias;
     };
+
+  flake.modules.homeManager.personal.manualSetup.git = [
+    "After adding your SSH key, run `git remote set-url origin github:kutsan/nix-config` in the configuration folder."
+  ];
+
+  flake.modules.homeManager.work.manualSetup.git = [
+    "Run `install -m 600 ~/.config/git/local.template.gitconfig ~/.config/git/local.gitconfig`, then fill in your work identity."
+  ];
 }

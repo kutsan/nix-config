@@ -23,6 +23,8 @@
       };
     in
     {
+      manualSetup.skhd = [ "Run `skhd --start-service`." ];
+
       xdg.configFile.skhd = {
         source = pkgs.linkFarm "skhd-config" {
           skhdrc = ./skhdrc;

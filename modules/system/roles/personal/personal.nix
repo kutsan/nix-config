@@ -12,6 +12,7 @@ in
       sharedModule
     ]
     ++ (with inputs.self.modules.darwin; [
+      asimov
       audacity
       backblaze
       blender
@@ -27,6 +28,16 @@ in
       tasks
       transmission
     ]);
+
+    home-manager.sharedModules = [
+      {
+        manualSetup.system-desktop = [
+          "Sign in to your Apple Account."
+          "Turn on unlocking with Apple Watch."
+          "Set up Time Machine."
+        ];
+      }
+    ];
   };
 
   flake.modules.homeManager.personal = { };

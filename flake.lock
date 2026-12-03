@@ -379,11 +379,11 @@
     "personal-fonts": {
       "flake": false,
       "locked": {
-        "lastModified": 1792854798,
-        "narHash": "sha256-lgsX4J/+coOIDPvX64EvZ7EVcBLDWLSbJBKSB//HXS4=",
+        "lastModified": 1796257654,
+        "narHash": "sha256-O6T+GvPJTLfQx/DVxmFxs9eNKBU2bLUgc0cTGBBawxA=",
         "owner": "kutsan",
         "repo": "fonts",
-        "rev": "cf693f89b784accb0465b03a0b18a44f7f5711d9",
+        "rev": "a72314e1c6e905365afd908eac706d1d557808a9",
         "type": "github"
       },
       "original": {

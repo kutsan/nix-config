@@ -21,7 +21,6 @@
       apple-pages
       apple-preview
       apple-quicktime-player
-      asimov
       claude
       datagrip
       desktop-environment
@@ -62,9 +61,9 @@
       inputs.self.modules.homeManager.system-desktop
       {
         manualSetup.system-desktop = [
+          "Turn on FileVault."
           "In **System Settings > Accessibility > Zoom**, turn on **Use scroll gesture with modifier keys to zoom**."
           "In **System Settings > Lock Screen**, set **Require password after screen saver begins** to **Immediately**."
-          "Turn on unlocking with Apple Watch."
         ];
       }
     ];
