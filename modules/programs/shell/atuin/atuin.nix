@@ -1,8 +1,14 @@
+{ inputs, ... }:
 {
   flake.modules.homeManager.atuin =
     { config, ... }:
     {
       manualSetup.atuin = [ "Run `atuin login` and leave the encryption key blank." ];
+
+      sops.secrets.atuin-key = {
+        sopsFile = "${inputs.self}/secrets/atuin.yaml";
+        path = "${config.programs.atuin.settings.data_dir}/key";
+      };
 
       programs.atuin = {
         enable = true;

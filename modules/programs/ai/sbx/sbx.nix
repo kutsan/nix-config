@@ -62,6 +62,11 @@
           "docker.io/sbx/\${{ env.args.agent }}-acp:latest"
         ]
         ++ lib.mapAttrsToList (kitName: kit: "${mkKitDirectory kitName kit}/${kitName}") config.sbx.kits;
+
+        secrets.github = {
+          command = "cat ${lib.escapeShellArg config.sops.secrets.github-token.path}";
+          noVerify = true;
+        };
       };
     in
     {
@@ -84,6 +89,8 @@
       };
 
       config = {
+        sops.secrets.github-token.sopsFile = "${inputs.self}/secrets/github.yaml";
+
         home.sessionVariables.SBX_NO_TELEMETRY = "1";
 
         home.file.".sbxenv.yaml".source = environmentFile;

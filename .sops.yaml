@@ -3,7 +3,7 @@ keys:
   - &work age1xy8j7k9t26ultpj384umyumgp59jyz8uv8jugskrm8ws8amux36qymf86p
 
 creation_rules:
-  - path_regex: (^|/)modules/users/kutsan/
+  - path_regex: (^|/)secrets/
     key_groups:
       - age:
           - *personal

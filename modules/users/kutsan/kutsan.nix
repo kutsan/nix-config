@@ -46,18 +46,9 @@ in
       '';
     };
 
-  flake.modules.homeManager.kutsan =
-    { config, ... }:
-    {
-      sops = {
-        defaultSopsFile = ./secrets.yaml;
-        secrets.atuin-key = { };
-      };
-
-      programs.atuin.settings.key_path = config.sops.secrets.atuin-key.path;
-
-      home.file."Documents/Projects/.keep".text = "";
-    };
+  flake.modules.homeManager.kutsan = {
+    home.file."Documents/Projects/.keep".text = "";
+  };
 
   flake.modules.homeManager.personal.identity = {
     fullName = "Kutsan Kaplan";

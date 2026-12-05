@@ -10,11 +10,17 @@ is_installed() {
 	[[ -f $stamp_path && "$(<"$stamp_path")" == "$archive_path" ]]
 }
 
-extract_archive() {
-	local -r archive_path=$1 key_file_path=$2 output_directory=$3
+decrypt_archive() {
+	local -r archive_path=$1 key_file_path=$2 output_path=$3
 
-	age --decrypt --identity "$key_file_path" "$archive_path" |
-		tar --extract --gzip --directory "$output_directory"
+	age --decrypt --identity "$key_file_path" --output "$output_path" "$archive_path"
+}
+
+extract_archive() {
+	local -r tarball_path=$1 output_directory=$2
+
+	mkdir -- "$output_directory"
+	tar --extract --gzip --file "$tarball_path" --directory "$output_directory"
 }
 
 replace_fonts() {
@@ -43,12 +49,20 @@ main() {
 	(
 		trap 'rm -rf -- "$staging_directory"' EXIT
 
-		extract_archive "$archive_path" "$key_file_path" "$staging_directory"
-		replace_fonts "$staging_directory" "$install_directory"
-	)
+		local -r tarball_path="$staging_directory/fonts.tar.gz"
+		local -r fonts_directory="$staging_directory/fonts"
 
-	printf '%s\n' "$archive_path" >"$stamp_path"
-	printf 'Installed the personal fonts into %s.\n' "$install_directory"
+		if ! decrypt_archive "$archive_path" "$key_file_path" "$tarball_path"; then
+			printf 'Skipping the personal fonts because %s cannot decrypt them.\n' "$key_file_path" >&2
+			exit 0
+		fi
+
+		extract_archive "$tarball_path" "$fonts_directory"
+		replace_fonts "$fonts_directory" "$install_directory"
+
+		printf '%s\n' "$archive_path" >"$stamp_path"
+		printf 'Installed the personal fonts into %s.\n' "$install_directory"
+	)
 }
 
 main "$@"
