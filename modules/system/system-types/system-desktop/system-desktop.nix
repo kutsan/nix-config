@@ -41,6 +41,7 @@
       proxyman
       qmk
       sbx
+      screenshots
       sf-symbols
       sketchybar
       skhd
