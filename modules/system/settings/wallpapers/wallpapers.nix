@@ -1,3 +1,4 @@
+{ inputs, ... }:
 let
   wallpaperFolderPath = "Pictures/Wallpapers";
 in
@@ -12,9 +13,7 @@ in
     ];
   };
 
-  flake.modules.homeManager.wallpapers =
-    { pkgs, ... }:
-    {
-      home.file.${wallpaperFolderPath}.source = "${pkgs.local.kutsan-wallpapers}/share/wallpapers";
-    };
+  flake.modules.homeManager.wallpapers = {
+    home.file.${wallpaperFolderPath}.source = inputs.kutsan-wallpapers.lib.wallpapers;
+  };
 }

@@ -1,16 +1,9 @@
+{ inputs, ... }:
 {
   flake.modules.homeManager.sbx =
-    { lib, pkgs, ... }:
+    { lib, ... }:
     let
-      inherit (pkgs.local.kutsan-skills) src;
-
-      source = fetchTree {
-        type = "github";
-        inherit (src) owner repo rev;
-        narHash = src.outputHash;
-      };
-
-      skillsDirectory = "${source}/skills";
+      skillsDirectory = inputs.kutsan-skills.lib.skills;
       bundledSkillsDirectory = "/usr/share/agent-skills";
     in
     {

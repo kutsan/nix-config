@@ -51,9 +51,17 @@
     };
 
     # Personal
-    personal-fonts = {
+    kutsan-fonts = {
       url = "github:kutsan/fonts";
-      flake = false;
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    kutsan-skills = {
+      url = "github:kutsan/skills";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    kutsan-wallpapers = {
+      url = "github:kutsan/wallpapers";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     poisonbloom = {
       url = "github:kutsan/poisonbloom";

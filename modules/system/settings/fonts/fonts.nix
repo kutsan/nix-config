@@ -45,7 +45,7 @@ in
       home.activation.personalFonts = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         run ${lib.getExe installPersonalFonts} ${
           lib.escapeShellArgs [
-            "${inputs.personal-fonts}/dist/fonts.tar.gz.age"
+            "${inputs.kutsan-fonts.lib.encryptedArchive}"
             config.sops.age.keyFile
             "${fontsDirectory}/Personal"
           ]

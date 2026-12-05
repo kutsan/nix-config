@@ -255,6 +255,66 @@
         "type": "github"
       }
     },
+    "kutsan-fonts": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796514084,
+        "narHash": "sha256-kT6Y/n4YYwtBSsdBUCe+repYkCcpMrc8JGm0GejGyRA=",
+        "owner": "kutsan",
+        "repo": "fonts",
+        "rev": "53c3c5eea20d56bcb589fc34b2c2c5fadb3806a6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kutsan",
+        "repo": "fonts",
+        "type": "github"
+      }
+    },
+    "kutsan-skills": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796514376,
+        "narHash": "sha256-83pg04I5yFABhKOC5uFr3bHrgR0yBCllSt99hOveEAI=",
+        "owner": "kutsan",
+        "repo": "skills",
+        "rev": "f14cfeb231c52f680c28e415884f1e458a3df615",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kutsan",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
+    "kutsan-wallpapers": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796514329,
+        "narHash": "sha256-0/ugdnutA+Pp9iwvD5ScpJPjvBa1Kz/NnLbFAoNs8Ps=",
+        "owner": "kutsan",
+        "repo": "wallpapers",
+        "rev": "3030f1f0e002c6fb34db05909e7ae03a614c1bec",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kutsan",
+        "repo": "wallpapers",
+        "type": "github"
+      }
+    },
     "nix": {
       "inputs": {
         "bdwgc": "bdwgc",
@@ -376,22 +436,6 @@
         "url": "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/0.1"
       }
     },
-    "personal-fonts": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796257654,
-        "narHash": "sha256-O6T+GvPJTLfQx/DVxmFxs9eNKBU2bLUgc0cTGBBawxA=",
-        "owner": "kutsan",
-        "repo": "fonts",
-        "rev": "a72314e1c6e905365afd908eac706d1d557808a9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "kutsan",
-        "repo": "fonts",
-        "type": "github"
-      }
-    },
     "pkgs-by-name-for-flake-parts": {
       "locked": {
         "lastModified": 1789628227,
@@ -436,10 +480,12 @@
         "homebrew-docker": "homebrew-docker",
         "homebrew-jackielii": "homebrew-jackielii",
         "import-tree": "import-tree",
+        "kutsan-fonts": "kutsan-fonts",
+        "kutsan-skills": "kutsan-skills",
+        "kutsan-wallpapers": "kutsan-wallpapers",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_2",
-        "personal-fonts": "personal-fonts",
         "pkgs-by-name-for-flake-parts": "pkgs-by-name-for-flake-parts",
         "poisonbloom": "poisonbloom",
         "sops-nix": "sops-nix",
