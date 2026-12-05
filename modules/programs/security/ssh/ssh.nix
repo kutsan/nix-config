@@ -11,6 +11,7 @@
         ];
         ServerAliveInterval = 15;
         IdentitiesOnly = true;
+        AddKeysToAgent = true;
         HashKnownHosts = true;
       };
 
