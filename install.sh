@@ -293,6 +293,23 @@ is_link_into() {
 	esac
 }
 
+has_homebrew_formulae() {
+	local homebrew_prefix="$1"
+
+	[ -d "$homebrew_prefix/Cellar" ] && [ -n "$(ls -- "$homebrew_prefix/Cellar")" ]
+}
+
+require_no_unmanaged_homebrew_formulae() {
+	local homebrew_prefix="$1"
+
+	if is_link_into "$homebrew_prefix/Library/Taps" /nix/store || ! has_homebrew_formulae "$homebrew_prefix"; then
+		return
+	fi
+
+	err "Homebrew still has command line tools, which can make the installation fail. Check them with \`brew list --formula\`, uninstall them with the command in the README and run the installation script again."
+	exit 1
+}
+
 move_aside_for_nix_darwin() {
 	local existing_path="$1" managed_link_directory="$2"
 	local backup_path="$existing_path.before-nix-darwin"
@@ -349,6 +366,7 @@ switch_configuration() {
 setup_darwin() {
 	local host_name
 
+	require_no_unmanaged_homebrew_formulae /opt/homebrew
 	install_nix --platform darwin
 
 	if ! host_name=$(select_host_name --platform darwin); then
