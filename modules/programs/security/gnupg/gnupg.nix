@@ -16,8 +16,4 @@
         export GPG_TTY="$TTY"
       '';
     };
-
-  flake.modules.homeManager.personal.manualSetup.gnupg = [
-    "Import your GPG key with `gpg --import`."
-  ];
 }
