@@ -16,39 +16,37 @@
       ...
     }:
     let
-      yaml = pkgs.formats.yaml { };
-
-      mkKit =
-        name:
-        { descriptor, files, ... }:
+      mkKitDirectory =
+        kitName:
+        { descriptor, files }:
         let
-          descriptorFile = pkgs.concatText "${name}.yaml" [
-            (pkgs.writeText "kit-syntax" "# syntax=docker/sandbox-kit:3\n")
-            (yaml.generate "${name}-kit.yaml" (
-              {
-                schemaVersion = "3";
-                kind = "mixin";
-              }
-              // descriptor
-            ))
-          ];
+          kitFiles = files // {
+            "${kitName}.yaml" = pkgs.writeText "${kitName}.yaml" ''
+              # syntax=docker/sandbox-kit:3
+              ${builtins.toJSON (
+                {
+                  schemaVersion = "3";
+                  kind = "mixin";
+                }
+                // descriptor
+              )}
+            '';
+          };
+
+          linkedKitFiles = pkgs.linkFarm "sbx-kit-${kitName}-links" (
+            lib.mapAttrs' (filePath: lib.nameValuePair "${kitName}/${filePath}") kitFiles
+          );
         in
-        pkgs.runCommand "sbx-kit-${name}" { } ''
-          mkdir --parents "$out"/${lib.escapeShellArg name}
-          cp ${descriptorFile} "$out"/${lib.escapeShellArg "${name}/${name}.yaml"}
-          ${lib.concatLines (
-            lib.mapAttrsToList (
-              path: source:
-              ''cp --recursive ${lib.escapeShellArg source} "$out"/${lib.escapeShellArg "${name}/${path}"}''
-            ) files
-          )}
+        # Docker's kit builder can't follow links into the Nix store.
+        pkgs.runCommand "sbx-kit-${kitName}" { } ''
+          cp --recursive --dereference ${linkedKitFiles} "$out"
         '';
 
-      environment = yaml.generate "sbxenv.yaml" {
+      environmentFile = (pkgs.formats.yaml { }).generate "sbxenv.yaml" {
         schemaVersion = "1";
 
         args.agent = {
-          default = "claude";
+          required = true;
           enum = [
             "claude"
             "codex"
@@ -58,7 +56,12 @@
         agent = "\${{ env.args.agent }}";
         workspace = "\${{ env.projectDir }}";
 
-        kits = lib.mapAttrsToList (name: kit: "${mkKit name kit}/${name}") config.sbx.kits;
+        kits = [
+          "docker.io/sbx/git-identity:1.0.0@sha256:3f8eff6e6c9129c9a491abecfd828896d167e5572e9abd3521d54ad381685b3a"
+          "docker.io/sbx/git-ssh-sign:1.0.4@sha256:4525b226a253a07a230823d6ae627488d0a2d1e9c6170f57821572bf788e701c"
+          "docker.io/sbx/\${{ env.args.agent }}-acp:latest"
+        ]
+        ++ lib.mapAttrsToList (kitName: kit: "${mkKitDirectory kitName kit}/${kitName}") config.sbx.kits;
       };
     in
     {
@@ -83,7 +86,7 @@
       config = {
         home.sessionVariables.SBX_NO_TELEMETRY = "1";
 
-        home.file.".sbxenv.yaml".source = environment;
+        home.file.".sbxenv.yaml".source = environmentFile;
       };
     };
 }
