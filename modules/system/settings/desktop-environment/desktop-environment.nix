@@ -17,6 +17,8 @@ let
     };
 
     CustomUserPreferences.NSGlobalDomain = {
+      AppleAccentColor = -1;
+      AppleAquaColorVariant = 6;
       AppleMenuBarVisibleInFullscreen = false;
       SLSMenuBarUseBlurredAppearance = true;
     };
