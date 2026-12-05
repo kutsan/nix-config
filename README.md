@@ -20,10 +20,10 @@
 1. Clone the repository into it:
 
    ```sh
-   nix-shell -p git --run "git clone https://github.com/kutsan/dotfiles.git $CONFIGURATION_PATH"
+   nix-shell -p git --run "git clone https://github.com/kutsan/nix-config.git $CONFIGURATION_PATH"
 
    # or
-   git clone https://github.com/kutsan/dotfiles.git "$CONFIGURATION_PATH"
+   git clone https://github.com/kutsan/nix-config.git "$CONFIGURATION_PATH"
    ```
 
 1. Run the installation script:
@@ -31,6 +31,8 @@
    ```sh
    "$CONFIGURATION_PATH/install.sh"
    ```
+
+1. Do the steps that can't be performed automatically in `~/.local/share/nix-config/manual-setup.md`.
 
 ## License
 
