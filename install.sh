@@ -306,7 +306,7 @@ require_no_unmanaged_homebrew_formulae() {
 		return
 	fi
 
-	err "Homebrew still has command line tools, which can make the installation fail. Check them with \`brew list --formula\`, uninstall them with the command in the README and run the installation script again."
+	err "Homebrew still has command line tools, which can make the installation fail. Check them with \`brew list --formula\`, uninstall them with \`brew list --formula | xargs brew uninstall --formula --force --ignore-dependencies\` and run the installation script again."
 	exit 1
 }
 
