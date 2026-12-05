@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.darwin.personal-macbook = {
+  flake.modules.darwin.darwin-personal = {
     imports = with inputs.self.modules.darwin; [
       kutsan
     ];

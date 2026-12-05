@@ -1,24 +1,29 @@
 { inputs, ... }:
 {
-  flake.modules.darwin.work-macbook =
+  flake.modules.darwin.darwin-personal =
     { config, ... }:
     {
       imports = with inputs.self.modules.darwin; [
         system-desktop
-        work
+        personal
       ];
 
       system.defaults.dock = {
         persistent-apps = [
           "/System/Applications/Apps.app"
           "/Applications/Google Chrome.app"
+          "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app"
+          "/System/Applications/Reminders.app"
           "/System/Applications/Notes.app"
+          "/Applications/iA Writer.app"
           "/System/Applications/Calendar.app"
-          "/Applications/Slack.app"
+          "/System/Applications/Messages.app"
           "/System/Applications/Mail.app"
+          "/Applications/NetNewsWire.app"
+          "/Applications/GoodLinks.app"
           "/System/Applications/Music.app"
-          "/Applications/Ghostty.app"
           "/Applications/Zed.app"
+          "/Applications/Ghostty.app"
         ];
 
         persistent-others = [

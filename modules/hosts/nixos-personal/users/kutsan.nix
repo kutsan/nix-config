@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.personal-laptop = {
+  flake.modules.nixos.nixos-personal = {
     imports = with inputs.self.modules.nixos; [
       kutsan
     ];
