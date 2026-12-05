@@ -31,7 +31,7 @@
       homebrew = {
         enable = true;
         onActivation = {
-          cleanup = "zap";
+          cleanup = "uninstall";
           upgrade = true;
         };
         taps = builtins.attrNames config.nix-homebrew.taps;
