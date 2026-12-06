@@ -12,7 +12,6 @@
         (lib.mkIf (config.identity != null) {
           NPM_CONFIG_INIT_AUTHOR_NAME = config.identity.fullName;
           NPM_CONFIG_INIT_AUTHOR_EMAIL = config.identity.email;
-          NPM_CONFIG_INIT_AUTHOR_URL = config.identity.website;
         })
       ];
     };

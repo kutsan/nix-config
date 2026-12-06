@@ -6,6 +6,7 @@
       [
         system-minimal
         home-manager
+        primary-user
       ]
       ++ (with inputs.self.modules.generic; [
         pkgs-by-name
@@ -24,6 +25,7 @@
         home-manager
         homebrew
         networking
+        primary-user
       ]
       ++ (with inputs.self.modules.generic; [
         pkgs-by-name

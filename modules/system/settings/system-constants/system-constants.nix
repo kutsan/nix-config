@@ -1,11 +1,15 @@
+{ options, ... }:
+let
+  userType = options.users.type.nestedTypes.elemType;
+in
 {
   flake.modules.generic.system-constants =
     { lib, ... }:
     {
       options.systemConstants = {
-        username = lib.mkOption {
-          type = lib.types.str;
-          description = "The user who owns the machine.";
+        primaryUser = lib.mkOption {
+          type = userType;
+          description = "The user who owns the machine, one of `users`.";
         };
       };
     };

@@ -1,5 +1,13 @@
-{ inputs, ... }:
+{ config, inputs, ... }:
+let
+  primaryUser = config.users.kutsan;
+in
 {
+  flake.darwinConfigurations = inputs.self.lib.mkDarwin {
+    system = "aarch64-darwin";
+    host = "darwin-personal";
+  };
+
   flake.modules.darwin.darwin-personal =
     { config, ... }:
     {
@@ -7,6 +15,8 @@
         system-desktop
         personal
       ];
+
+      systemConstants.primaryUser = primaryUser;
 
       system.defaults.dock = {
         persistent-apps = [

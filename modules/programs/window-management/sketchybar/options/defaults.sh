@@ -6,7 +6,7 @@ IFS=$'\n\t'
 
 source "$config_dir/styles/main.sh"
 
-readonly font_family='MonoLisaCode'
+readonly font_family="$MONOSPACE_FONT_FAMILY"
 readonly font_style='Regular'
 readonly font_size=14.0
 

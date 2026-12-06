@@ -7,7 +7,7 @@
 
       nix-homebrew = {
         enable = true;
-        user = config.systemConstants.username;
+        user = config.systemConstants.primaryUser.username;
         autoMigrate = true;
         mutableTaps = false;
         taps = {

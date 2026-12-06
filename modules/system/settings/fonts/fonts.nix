@@ -42,6 +42,11 @@ in
           "${config.xdg.dataHome}/fonts";
     in
     {
+      fonts.fontconfig.defaultFonts = {
+        monospace = [ "MonoLisaCode" ];
+        sansSerif = [ "MonoLisaText" ];
+      };
+
       home.activation.personalFonts = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         run ${lib.getExe installPersonalFonts} ${
           lib.escapeShellArgs [

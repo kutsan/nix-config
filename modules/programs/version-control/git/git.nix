@@ -180,6 +180,8 @@ in
 
       xdg.configFile."git/local.template.gitconfig".source = ./local.template.gitconfig;
 
+      home.file."Documents/Projects/.keep".text = "";
+
       manualSetup.git = [
         "After adding your SSH key, clone your repositories into `~/Documents/Projects`."
       ];
@@ -193,10 +195,10 @@ in
     };
 
   flake.modules.homeManager.personal.manualSetup.git = [
-    "After adding your SSH key, run `git remote set-url origin github:kutsan/nix-config` in the configuration folder."
+    "After adding your SSH key, run `git remote set-url origin github:<username>/<repository-name>` in the configuration folder."
   ];
 
   flake.modules.homeManager.work.manualSetup.git = [
-    "Run `install -m 600 ~/.config/git/local.template.gitconfig ~/.config/git/local.gitconfig`, then fill in your work identity."
+    "Run `install -m 600 ~/.config/git/local.template.gitconfig ~/.config/git/local.gitconfig` for git settings that stay on this machine."
   ];
 }

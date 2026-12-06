@@ -21,5 +21,9 @@
           pkgs.local.macos-next-calendar-event
         ];
       };
+
+      launchd.user.agents.sketchybar.environment.MONOSPACE_FONT_FAMILY =
+        builtins.head
+          config.home-manager.users.${config.systemConstants.primaryUser.username}.fonts.fontconfig.defaultFonts.monospace;
     };
 }

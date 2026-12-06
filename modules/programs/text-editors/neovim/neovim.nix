@@ -5,7 +5,7 @@ let
     { config, ... }:
     {
       environment.systemPackages = [
-        config.home-manager.users.${config.systemConstants.username}.programs.neovim.finalPackage
+        config.home-manager.users.${config.systemConstants.primaryUser.username}.programs.neovim.finalPackage
       ];
 
       nixpkgs.config.allowUnfreePackages = [ "copilot-language-server" ];
