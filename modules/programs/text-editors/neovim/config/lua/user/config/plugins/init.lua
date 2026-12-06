@@ -16,7 +16,6 @@ local plugins = {
 	{ 'lazydev' },
 	{ 'schema_store' },
 	{ 'conform' },
-	{ 'ts_error_translator' },
 
 	-- Git
 	{ 'gitsigns' },
@@ -38,7 +37,6 @@ local plugins = {
 	-- Visual
 	{ 'mini_icons' },
 	{ 'highlight_colors' },
-	{ 'color_converter' },
 	{ 'mini_indentscope' },
 	{ 'render_markdown' },
 	{ 'snacks' },

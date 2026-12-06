@@ -115,7 +115,6 @@ in
           conform-nvim
           lazydev-nvim
           nvim-lspconfig
-          pkgs.local.nvim-ts-error-translator
           SchemaStore-nvim
 
           # Git
@@ -139,7 +138,6 @@ in
           mini-icons
           mini-indentscope
           nvim-highlight-colors
-          pkgs.local.nvim-color-converter
           render-markdown-nvim
           snacks-nvim
           tiny-cmdline-nvim
