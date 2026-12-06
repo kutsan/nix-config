@@ -1,10 +1,29 @@
 local codediff = require('codediff')
+local formatters = require('codediff.ui.explorer.formatters')
+local mini_icons = require('mini.icons')
+
+--- @param ctx table
+local function format_folder(ctx)
+	local glyph, highlight = mini_icons.get('directory', ctx.name)
+
+	return formatters.folder(vim.tbl_extend('force', ctx, {
+		icon = ctx.expanded and ctx.icon or glyph,
+		icon_hl = highlight,
+	}))
+end
 
 local opts = {
 	explorer = {
 		view_mode = 'tree',
+		indent_markers = true,
 		line_stats = {
 			enabled = true,
+		},
+		icons = {
+			folder_open = '󰝰', -- U+F0770
+		},
+		formatters = {
+			folder = format_folder,
 		},
 	},
 	keymaps = {
