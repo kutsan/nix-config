@@ -5,8 +5,11 @@ local opts = {
 		indent_at_cursor = false,
 	},
 	draw = {
-		predicate = function()
-			return false
+		animation = mini_indentscope.gen_animation.none(),
+		--- @param scope table
+		--- @return boolean
+		predicate = function(scope)
+			return vim.bo[scope.buf_id].buftype == '' and not scope.body.is_incomplete
 		end,
 	},
 }
