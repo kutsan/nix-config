@@ -17,8 +17,6 @@ opt.fillchars = { -- Characters that fill empty parts of the screen.
 }
 opt.list = true -- Show invisible characters as set in 'listchars'.
 opt.listchars = { -- How invisible characters are shown.
-	-- 'multispace' and 'leadmultispace' are set per buffer from 'shiftwidth'
-	-- by the `SyncMultiSpaceListchars` autocmd.
 	tab = '▏ ', -- A tab, as a thin bar.
 	nbsp = '␣', -- A non-breaking space.
 	extends = '·', -- More text past the right edge, when 'wrap' is off.

@@ -42,7 +42,7 @@ local opts = {
 		enabled = true,
 	},
 	sources = {
-		default = { 'lazydev', 'lsp', 'path', 'snippets', 'buffer' },
+		default = { 'lazydev', 'lsp', 'path', 'buffer' },
 		providers = {
 			lazydev = {
 				name = 'LazyDev',

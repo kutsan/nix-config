@@ -124,7 +124,7 @@ in
           # Navigation & Buffers
           bufferline-nvim
           flash-nvim
-          pkgs.local.nvim-windovigation
+          neo-tree-nvim
           scope-nvim
 
           # Search & Replace
@@ -135,6 +135,7 @@ in
           mini-surround
 
           # Visual
+          indent-blankline-nvim
           mini-icons
           mini-indentscope
           nvim-highlight-colors
@@ -144,7 +145,6 @@ in
 
           # Utilities
           nvim-early-retirement
-          qmk-nvim
         ];
 
         extraPackages = with pkgs; [
@@ -152,7 +152,6 @@ in
           curl
           fd
           git
-          imagemagick
           local.codediff-watcher
           ripgrep
 

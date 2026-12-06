@@ -37,15 +37,17 @@ local opts = {
 					fg = colors.text,
 				},
 
-				-- Plugin `snacks`
-				SnacksIndentScope = {
+				-- Plugin `mini.indentscope`
+				MiniIndentscopeSymbol = {
 					fg = utils.darken(colors.overlay0, 0.4, colors.base),
 				},
 
-				-- Plugin `codediff`
+				-- Plugin `neo-tree`
 				NeoTreeIndentMarker = {
 					fg = utils.darken(colors.overlay0, 0.2, colors.base),
 				},
+
+				-- Plugin `codediff`
 				CodeDiffFiller = {
 					fg = utils.darken(colors.overlay0, 0.2, colors.base),
 				},
@@ -60,6 +62,8 @@ local opts = {
 			enabled = true,
 		},
 		gitsigns = true,
+		neotree = true,
+		indent_blankline = true,
 		snacks = {
 			enabled = true,
 		},

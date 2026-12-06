@@ -19,12 +19,12 @@ local plugins = {
 
 	-- Git
 	{ 'gitsigns' },
-	{ 'codediff' },
+	{ 'codediff', requires = { 'mini_icons' } },
 
 	-- Navigation & Buffers
 	{ 'bufferline', requires = { 'mini_icons' } },
 	{ 'flash' },
-	{ 'windovigation' },
+	{ 'neo_tree', requires = { 'mini_icons' } },
 	{ 'scope' },
 
 	-- Search & Replace
@@ -37,6 +37,7 @@ local plugins = {
 	-- Visual
 	{ 'mini_icons' },
 	{ 'highlight_colors' },
+	{ 'indent_blankline' },
 	{ 'mini_indentscope' },
 	{ 'render_markdown' },
 	{ 'snacks' },
@@ -44,7 +45,6 @@ local plugins = {
 
 	-- Utilities
 	{ 'early_retirement' },
-	{ 'qmk' },
 }
 
 local plugin_loader = require('user.api.plugins.loader')

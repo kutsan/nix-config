@@ -13,7 +13,7 @@ local opts = {
 		},
 		offsets = {
 			{
-				filetype = 'snacks_layout_box',
+				filetype = 'neo-tree',
 				highlight = 'Directory',
 			},
 		},
