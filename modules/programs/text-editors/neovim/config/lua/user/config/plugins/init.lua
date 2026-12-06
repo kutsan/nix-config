@@ -42,9 +42,6 @@ local plugins = {
 	{ 'render_markdown' },
 	{ 'snacks' },
 	{ 'tiny_cmdline', requires = { 'blink_cmp' } },
-
-	-- Utilities
-	{ 'early_retirement' },
 }
 
 local plugin_loader = require('user.api.plugins.loader')

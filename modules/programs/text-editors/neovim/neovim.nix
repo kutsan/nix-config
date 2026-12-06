@@ -142,9 +142,6 @@ in
           render-markdown-nvim
           snacks-nvim
           tiny-cmdline-nvim
-
-          # Utilities
-          nvim-early-retirement
         ];
 
         extraPackages = with pkgs; [
