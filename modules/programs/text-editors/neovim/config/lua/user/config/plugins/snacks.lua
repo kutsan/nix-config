@@ -3,7 +3,6 @@ local snacks = require('snacks')
 --- Each part lives in `snacks_<name>.lua` next to this file.
 local config_parts = {
 	'picker',
-	'statuscolumn',
 }
 
 local modules = vim
