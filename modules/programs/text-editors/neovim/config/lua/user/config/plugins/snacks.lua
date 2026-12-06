@@ -3,13 +3,7 @@ local snacks = require('snacks')
 --- Each part lives in `snacks_<name>.lua` next to this file.
 local config_parts = {
 	'picker',
-	'explorer',
-	'zen',
-	'indent',
 	'statuscolumn',
-	'image',
-	'bigfile',
-	'input',
 }
 
 local modules = vim
