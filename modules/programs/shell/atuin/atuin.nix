@@ -6,7 +6,7 @@
       manualSetup.atuin = [ "Run `atuin login` and leave the encryption key blank." ];
 
       sops.secrets.atuin-key = {
-        sopsFile = "${inputs.self}/secrets/atuin.yaml";
+        sopsFile = "${inputs.self}/secrets/atuin-key.yaml";
         path = "${config.programs.atuin.settings.data_dir}/key";
       };
 

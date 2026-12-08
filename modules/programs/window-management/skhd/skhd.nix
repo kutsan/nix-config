@@ -9,19 +9,7 @@
   };
 
   flake.modules.homeManager.skhd =
-    {
-      lib,
-      osConfig,
-      pkgs,
-      ...
-    }:
-    let
-      shareToAirdropScript = pkgs.writeShellApplication {
-        name = "share-to-airdrop";
-        runtimeInputs = [ pkgs.local.macos-airdrop-url ];
-        text = builtins.readFile ./scripts/share-to-airdrop.sh;
-      };
-    in
+    { osConfig, pkgs, ... }:
     {
       manualSetup.skhd = [ "Run `skhd --start-service`." ];
 
@@ -29,8 +17,6 @@
         source = pkgs.linkFarm "skhd-config" {
           skhdrc = ./skhdrc;
           config = ./config;
-          "scripts/save-to-goodlinks.sh" = ./scripts/save-to-goodlinks.sh;
-          "scripts/share-to-airdrop.sh" = lib.getExe shareToAirdropScript;
         };
         onChange = ''
           if /usr/bin/pgrep -qx skhd; then

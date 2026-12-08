@@ -193,12 +193,4 @@ in
         name: _: lib.nameValuePair "g${name}" "git ${name}"
       ) config.programs.git.settings.alias;
     };
-
-  flake.modules.homeManager.personal.manualSetup.git = [
-    "After adding your SSH key, run `git remote set-url origin github:<username>/<repository-name>` in the configuration folder."
-  ];
-
-  flake.modules.homeManager.work.manualSetup.git = [
-    "Run `install -m 600 ~/.config/git/local.template.gitconfig ~/.config/git/local.gitconfig` for git settings that stay on this machine."
-  ];
 }

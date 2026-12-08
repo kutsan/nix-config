@@ -14,7 +14,6 @@ let
       fd
       ffmpeg
       fx
-      gh
       git
       git-standup
       google-cloud-sdk

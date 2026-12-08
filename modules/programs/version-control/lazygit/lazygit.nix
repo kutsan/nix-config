@@ -1,11 +1,6 @@
 {
   flake.modules.homeManager.lazygit =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
+    { config, lib, ... }:
     {
       programs.lazygit = {
         enable = true;
@@ -58,23 +53,6 @@
             branchLogCmd = "git l --color=always --remotes {{branchName}} --";
             allBranchesLogCmds = [ "git la --color=always" ];
           };
-
-          customCommands = [
-            {
-              key = "R";
-              command = "${lib.getExe pkgs.gh} repo view --web";
-              description = "View repository on GitHub";
-              context = "global";
-              loadingText = "Opening GitHub...";
-            }
-            {
-              key = "o";
-              command = "${lib.getExe pkgs.gh} pr view --web {{ .SelectedLocalBranch.Name }}";
-              description = "View PR on GitHub";
-              context = "localBranches, remoteBranches";
-              loadingText = "Opening GitHub...";
-            }
-          ];
 
           notARepository = "quit";
 

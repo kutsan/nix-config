@@ -5,15 +5,14 @@ in
 {
   flake.darwinConfigurations = inputs.self.lib.mkDarwin {
     system = "aarch64-darwin";
-    host = "darwin-personal";
+    host = "darwin";
   };
 
-  flake.modules.darwin.darwin-personal =
+  flake.modules.darwin.darwin =
     { config, ... }:
     {
       imports = with inputs.self.modules.darwin; [
         system-desktop
-        personal
       ];
 
       systemConstants.primaryUser = primaryUser;

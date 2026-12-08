@@ -5,13 +5,12 @@ in
 {
   flake.nixosConfigurations = inputs.self.lib.mkNixos {
     system = "x86_64-linux";
-    host = "nixos-personal";
+    host = "nixos";
   };
 
-  flake.modules.nixos.nixos-personal = {
+  flake.modules.nixos.nixos = {
     imports = with inputs.self.modules.nixos; [
       system-desktop
-      personal
     ];
 
     systemConstants.primaryUser = primaryUser;

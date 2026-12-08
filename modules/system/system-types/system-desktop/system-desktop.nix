@@ -5,6 +5,7 @@
       system-cli
 
       fonts
+      github
       zed
     ];
 
@@ -21,23 +22,37 @@
       apple-pages
       apple-preview
       apple-quicktime-player
+      asimov
+      audacity
+      backblaze
+      blender
       claude
       datagrip
       desktop-environment
+      discord
       docker-desktop
       figma
       file-manager
       fonts
       ghostty
+      github
+      goodlinks
       google-chrome
       hand-mirror
+      handbrake
+      hyperduck
       iina
       insta360-link-controller
       keepingyouawake
       keyboard
+      ledger-wallet
       mas
       mole-cleaner
       neodisk
+      netnewswire
+      obs
+      orcaslicer
+      parachute-backup
       proxyman
       qmk
       sbx
@@ -46,7 +61,9 @@
       sketchybar
       skhd
       skim
+      tasks
       tldraw
+      transmission
       ukelele
       wallpapers
       yabai
@@ -65,6 +82,9 @@
           "Turn on FileVault."
           "In **System Settings > Accessibility > Zoom**, turn on **Use scroll gesture with modifier keys to zoom**."
           "In **System Settings > Lock Screen**, set **Require password after screen saver begins** to **Immediately**."
+          "Sign in to your Apple Account."
+          "Turn on unlocking with Apple Watch."
+          "Set up Time Machine."
         ];
       }
     ];
