@@ -18,6 +18,9 @@
           CLAUDE_CODE_ENABLE_TELEMETRY = "0";
         };
 
+        feedbackSurveyRate = 0;
+        feedbackDrafts = "off";
+
         spinnerVerbs = {
           mode = "replace";
           verbs = [ "Working" ];
