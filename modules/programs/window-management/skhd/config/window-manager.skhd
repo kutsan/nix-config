@@ -45,16 +45,16 @@ lalt + shift - k : @swap_window("north")
 lalt + shift - l : @swap_window("east")
 
 # Warp window
-lalt + cmd - h : @warp_window("west")
-lalt + cmd - j : @warp_window("south")
-lalt + cmd - k : @warp_window("north")
-lalt + cmd - l : @warp_window("east")
+lalt + ctrl - h : @warp_window("west")
+lalt + ctrl - j : @warp_window("south")
+lalt + ctrl - k : @warp_window("north")
+lalt + ctrl - l : @warp_window("east")
 
 # Stack window
-lalt + ctrl - h : @stack_window("west")
-lalt + ctrl - j : @stack_window("south")
-lalt + ctrl - k : @stack_window("north")
-lalt + ctrl - l : @stack_window("east")
+lalt + shift + ctrl - h : @stack_window("west")
+lalt + shift + ctrl - j : @stack_window("south")
+lalt + shift + ctrl - k : @stack_window("north")
+lalt + shift + ctrl - l : @stack_window("east")
 
 # Balance
 lalt + ctrl - 0 : @balance_space
