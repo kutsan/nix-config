@@ -2,10 +2,17 @@
 {
   imports = [ inputs.pkgs-by-name-for-flake-parts.flakeModule ];
 
-  perSystem = {
-    pkgsDirectory = inputs.self + "/packages";
-    pkgsFilterByPlatforms = true;
-  };
+  perSystem =
+    { system, ... }:
+    {
+      _module.args.pkgs = import inputs.nixpkgs {
+        inherit system;
+        config.allowUnfreePackages = [ "rex-terminal" ];
+      };
+
+      pkgsDirectory = inputs.self + "/packages";
+      pkgsFilterByPlatforms = true;
+    };
 
   flake.overlays.default = _final: prev: {
     local = withSystem prev.stdenv.hostPlatform.system ({ config, ... }: config.packages);

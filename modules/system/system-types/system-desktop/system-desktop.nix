@@ -55,6 +55,7 @@
       parachute-backup
       proxyman
       qmk
+      rex
       sbx
       screenshots
       sf-symbols
