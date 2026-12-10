@@ -21,6 +21,7 @@ let
       gptfdisk
       imagemagick
       jq
+      llama-cpp
       neovim
       nmap
       ripgrep

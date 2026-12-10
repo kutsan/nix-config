@@ -42,6 +42,9 @@ local plugins = {
 	{ 'render_markdown' },
 	{ 'snacks' },
 	{ 'tiny_cmdline', requires = { 'blink_cmp' } },
+
+	-- AI
+	{ 'cursortab' },
 }
 
 local plugin_loader = require('user.api.plugins.loader')

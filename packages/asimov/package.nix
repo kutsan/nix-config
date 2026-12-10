@@ -20,7 +20,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    install -Dm755 bin/asimov $out/bin/asimov
+    install -D bin/asimov $out/bin/asimov
     mkdir -p $out/libexec $out/share/asimov
     cp -R lib/asimov $out/libexec/asimov
     cp data/* $out/share/asimov/

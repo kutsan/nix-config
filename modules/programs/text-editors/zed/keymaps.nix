@@ -36,9 +36,12 @@
           alt-tab = "editor::AcceptEditPrediction";
           alt-l = "editor::AcceptEditPrediction";
         };
+      }
+      {
+        context = "Editor && (vim_mode == insert || vim_mode == normal)";
         bindings = {
-          ctrl-l = "editor::AcceptEditPrediction";
-          ctrl-j = "editor::AcceptNextWordEditPrediction";
+          "alt-;" = "editor::AcceptEditPrediction";
+          "alt-'" = "editor::AcceptNextWordEditPrediction";
         };
       }
 

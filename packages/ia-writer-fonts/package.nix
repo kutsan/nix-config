@@ -20,7 +20,7 @@ stdenvNoCC.mkDerivation {
     runHook preInstall
 
     for family in Duo Mono Quattro; do
-      install -Dm644 -t $out/share/fonts/truetype "iA Writer $family"/{Static,Variable}/*.ttf
+      install -D --mode=u=rw,go=r -t $out/share/fonts/truetype "iA Writer $family"/{Static,Variable}/*.ttf
     done
 
     runHook postInstall

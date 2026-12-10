@@ -51,6 +51,13 @@ local opts = {
 				CodeDiffFiller = {
 					fg = utils.darken(colors.overlay0, 0.2, colors.base),
 				},
+
+				-- Plugin `cursortab`
+				CursorTabAddition = { link = 'DiffAdd' },
+				CursorTabCompletion = { link = 'DiffAdd' },
+				CursorTabDeletion = { link = 'DiffDelete' },
+				CursorTabModification = { link = 'DiffChange' },
+				CursorTabJumpText = { fg = colors.base, bg = colors.blue },
 			}
 		end,
 	},

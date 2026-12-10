@@ -13,6 +13,12 @@ yabai --message config \
 	external_bar all:$((external_bar_padding - window_gap / 2)):0
 
 yabai --message config \
+	window_native_tabs on \
+	window_size_constraints on \
+	window_size_steps on \
+	stack_indicator on
+
+yabai --message config \
 	top_padding "$space_padding" \
 	bottom_padding "$space_padding" \
 	left_padding "$space_padding" \

@@ -54,7 +54,4 @@ vim.lsp.enable({
 	-- Prose
 	'typos_lsp',
 	'harper_ls',
-
-	-- AI
-	'copilot',
 })

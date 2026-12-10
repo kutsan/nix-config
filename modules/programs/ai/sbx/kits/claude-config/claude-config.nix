@@ -15,10 +15,10 @@
         };
 
         env = {
-          CLAUDE_CODE_ENABLE_TELEMETRY = "0";
+          DISABLE_TELEMETRY = "1";
+          DISABLE_ERROR_REPORTING = "1";
         };
 
-        feedbackSurveyRate = 0;
         feedbackDrafts = "off";
 
         spinnerVerbs = {

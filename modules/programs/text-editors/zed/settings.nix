@@ -1,6 +1,11 @@
 {
   flake.modules.homeManager.zed =
-    { config, ... }:
+    {
+      config,
+      lib,
+      osConfig,
+      ...
+    }:
     let
       inherit (config.fonts.fontconfig) defaultFonts;
     in
@@ -93,6 +98,7 @@
         vim = {
           use_system_clipboard = "never";
           highlight_on_yank_duration = 100;
+          show_edit_predictions_in_normal_mode = true;
         };
 
         # Terminal
@@ -105,8 +111,18 @@
 
         # AI
         edit_predictions = {
-          provider = "copilot";
-          allow_data_collection = "no";
+          provider = "open_ai_compatible_api";
+          open_ai_compatible_api = {
+            api_url = "http://127.0.0.1:${toString osConfig.llamaCpp.port}/v1/completions";
+            model =
+              let
+                llamaCppModelName = "sweep-next-edit-1.5b";
+              in
+              lib.throwIfNot (
+                osConfig.llamaCpp.models ? ${llamaCppModelName}
+              ) "llamaCpp.models has no model named ${llamaCppModelName}." llamaCppModelName;
+            prompt_format = "sweep";
+          };
         };
         agent = {
           dock = "right";
