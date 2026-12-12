@@ -30,7 +30,7 @@
       home.sessionVariables = {
         PAGER = "less";
         LESSHISTFILE = "-";
-
+        LESSUTFCHARDEF = "E000-F8FF:p,F0000-FFFFD:p,100000-10FFFD:p"; # Print Nerd Font icons.
         LESS_TERMCAP_md = "${escapeCharacter}[01;34m";
         LESS_TERMCAP_me = "${escapeCharacter}[0m";
         LESS_TERMCAP_mh = "${escapeCharacter}[2m";
