@@ -85,6 +85,7 @@
           "In **System Settings > Accessibility > Zoom**, turn on **Use scroll gesture with modifier keys to zoom**."
           "In **System Settings > Lock Screen**, set **Require password after screen saver begins** to **Immediately**."
           "Sign in to your Apple Account."
+          "In **System Settings > Apple Account > iCloud > iCloud Drive**, turn on **Desktop & Documents Folders**."
           "Turn on unlocking with Apple Watch."
           "Set up Time Machine."
         ];
