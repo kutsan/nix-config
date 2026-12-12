@@ -11,6 +11,12 @@ let
     };
 in
 {
+  perSystem =
+    { pkgs, ... }:
+    {
+      luaTypeDefinitions.VIMRUNTIME = "${pkgs.neovim-unwrapped}/share/nvim/runtime";
+    };
+
   flake.modules.nixos.neovim = sharedModule;
   flake.modules.darwin.neovim = sharedModule;
 

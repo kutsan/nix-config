@@ -1,5 +1,11 @@
 { inputs, ... }:
 {
+  perSystem =
+    { pkgs, ... }:
+    {
+      luaTypeDefinitions.YAZI_TYPES = "${pkgs.yaziPlugins.git.src}/types.yazi";
+    };
+
   flake.modules.homeManager.yazi =
     {
       config,

@@ -68,10 +68,7 @@ end, { silent = true, desc = 'File history (all files)' })
 
 vim.api.nvim_create_autocmd({ 'FileType', 'BufWinEnter' }, {
 	desc = 'Set the background of the CodeDiff explorer panel.',
-	group = vim.api.nvim_create_augroup(
-		'user.plugin.codediff.explorer_background',
-		{ clear = true }
-	),
+	group = vim.api.nvim_create_augroup('user.plugin.codediff.explorer_background', { clear = true }),
 	callback = function(event)
 		if vim.bo[event.buf].filetype ~= 'codediff-explorer' then
 			return
@@ -79,8 +76,7 @@ vim.api.nvim_create_autocmd({ 'FileType', 'BufWinEnter' }, {
 
 		vim.schedule(function()
 			for _, window in ipairs(vim.fn.win_findbuf(event.buf)) do
-				vim.wo[window].winhighlight =
-					'Normal:CursorColumn,NormalNC:CursorColumn'
+				vim.wo[window].winhighlight = 'Normal:CursorColumn,NormalNC:CursorColumn'
 			end
 		end)
 	end,

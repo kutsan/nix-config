@@ -21,10 +21,7 @@ local function select_and_move_down(state)
 	local last_line = vim.api.nvim_buf_line_count(state.bufnr)
 
 	state.commands.select(state)
-	vim.api.nvim_win_set_cursor(
-		state.winid,
-		{ math.min(line + 1, last_line), column }
-	)
+	vim.api.nvim_win_set_cursor(state.winid, { math.min(line + 1, last_line), column })
 end
 
 --- @param state table
@@ -289,19 +286,11 @@ local opts = {
 
 neo_tree.setup(opts)
 
-vim.keymap.set(
-	'n',
-	'<Space>f',
-	'<Cmd>Neotree reveal<CR>',
-	{ desc = 'Reveal in explorer' }
-)
+vim.keymap.set('n', '<Space>f', '<Cmd>Neotree reveal<CR>', { desc = 'Reveal in explorer' })
 
 vim.api.nvim_create_autocmd('FileType', {
 	desc = 'Set buftype on neo-tree buffers before LSP servers check them.',
-	group = vim.api.nvim_create_augroup(
-		'user.plugin.neo_tree.buftype',
-		{ clear = true }
-	),
+	group = vim.api.nvim_create_augroup('user.plugin.neo_tree.buftype', { clear = true }),
 	pattern = 'neo-tree',
 	callback = function(event)
 		vim.bo[event.buf].buftype = 'nofile'

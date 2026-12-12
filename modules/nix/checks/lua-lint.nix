@@ -1,23 +1,19 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 {
   perSystem =
     { pkgs, ... }:
     {
       checks.lua-lint = pkgs.runCommand "check-lua-lint" { nativeBuildInputs = [ pkgs.selene ]; } ''
-        set -o errexit -o nounset -o pipefail
-        shopt -s inherit_errexit nullglob
-        IFS=$'\n\t'
-
-        list_projects() {
-          find . -type f -name selene.toml -printf '%h\0'
+        ${lib.concatMapStrings
+          (seleneConfigFile: ''
+            (cd -- "${dirOf seleneConfigFile}" && selene .)
+          '')
+          (
+            lib.filter (file: baseNameOf file == "selene.toml") (
+              lib.filesystem.listFilesRecursive "${inputs.self}"
+            )
+          )
         }
-
-        cd -- "${inputs.self}"
-
-        while IFS= read -r -d "" project; do
-          (cd -- "$project" && selene .)
-        done < <(list_projects)
-
         touch -- "$out"
       '';
     };

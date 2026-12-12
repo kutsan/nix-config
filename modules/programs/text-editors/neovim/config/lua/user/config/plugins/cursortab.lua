@@ -32,12 +32,7 @@ local opts = {
 
 cursortab.setup(opts)
 
-vim.keymap.set(
-	{ 'i', 'n' },
-	'<M-;>',
-	cursortab.accept,
-	{ desc = 'Accept or jump' }
-)
+vim.keymap.set({ 'i', 'n' }, '<M-;>', cursortab.accept, { desc = 'Accept or jump' })
 vim.keymap.set(
 	{ 'i', 'n' },
 	"<M-'>",

@@ -1,33 +1,37 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 {
   perSystem =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
-      checks.lua-types =
+      options.luaTypeDefinitions = lib.mkOption {
+        type = lib.types.attrsOf lib.types.path;
+        default = { };
+        description = ''
+          Environment variables naming folders of Lua type definitions,
+          for `.luarc.jsonc` files to reference as `$NAME`.
+        '';
+      };
+
+      config.checks.lua-types =
         pkgs.runCommand "check-lua-types"
           {
             nativeBuildInputs = with pkgs; [
               lua-language-server
               writableTmpDirAsHomeHook
             ];
-            env.VIMRUNTIME = "${pkgs.neovim-unwrapped}/share/nvim/runtime";
+            env = config.luaTypeDefinitions;
           }
           ''
-            set -o errexit -o nounset -o pipefail
-            shopt -s inherit_errexit nullglob
-            IFS=$'\n\t'
-
-            list_projects() {
-              find . -type f \( -name .luarc.json -o -name .luarc.jsonc \) -printf '%h\0' \
-                | sort --zero-terminated --unique
+            ${lib.concatMapStrings
+              (luaLanguageServerConfigFile: ''
+                lua-language-server --check "${dirOf luaLanguageServerConfigFile}"
+              '')
+              (
+                lib.filter (file: baseNameOf file == ".luarc.jsonc") (
+                  lib.filesystem.listFilesRecursive "${inputs.self}"
+                )
+              )
             }
-
-            cd -- "${inputs.self}"
-
-            while IFS= read -r -d "" project; do
-              lua-language-server --check "$project"
-            done < <(list_projects)
-
             touch -- "$out"
           '';
     };

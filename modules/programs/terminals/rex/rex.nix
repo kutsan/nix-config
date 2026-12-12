@@ -1,5 +1,7 @@
 { inputs, ... }:
 {
+  perSystem.luaTypeDefinitions.REX_TYPES = "${inputs.rex-luals}/library";
+
   flake.modules.darwin.rex =
     { config, pkgs, ... }:
     {

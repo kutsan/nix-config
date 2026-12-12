@@ -8,12 +8,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 			return
 		end
 
-		if
-			client:supports_method(
-				vim.lsp.protocol.Methods.textDocument_inlayHint,
-				args.buf
-			)
-		then
+		if client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, args.buf) then
 			vim.keymap.set('n', 'coi', function()
 				vim.lsp.inlay_hint.enable(
 					not vim.lsp.inlay_hint.is_enabled({ bufnr = args.buf }),

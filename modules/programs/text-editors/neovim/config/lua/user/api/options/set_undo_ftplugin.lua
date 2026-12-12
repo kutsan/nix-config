@@ -2,10 +2,7 @@
 local callbacks = {}
 
 vim.api.nvim_create_autocmd('BufWipeout', {
-	group = vim.api.nvim_create_augroup(
-		'user.undo_ftplugin.buf_wipeout',
-		{ clear = true }
-	),
+	group = vim.api.nvim_create_augroup('user.undo_ftplugin.buf_wipeout', { clear = true }),
 	callback = function(args)
 		callbacks[args.buf] = nil
 	end,
@@ -29,10 +26,8 @@ local function set_undo_ftplugin(callback)
 		callbacks[bufnr] = {}
 
 		---@type string
-		local undo_command = string.format(
-			"lua require('user.api.options.set_undo_ftplugin').undo_ftplugin(%d)",
-			bufnr
-		)
+		local undo_command =
+			string.format("lua require('user.api.options.set_undo_ftplugin').undo_ftplugin(%d)", bufnr)
 
 		---@type string?
 		local existing_undo_command = vim.b.undo_ftplugin

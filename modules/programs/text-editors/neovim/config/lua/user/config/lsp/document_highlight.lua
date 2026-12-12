@@ -1,5 +1,4 @@
-local document_highlight_namespace =
-	vim.api.nvim_create_namespace('user.lsp.document_highlight')
+local document_highlight_namespace = vim.api.nvim_create_namespace('user.lsp.document_highlight')
 local document_highlight_autocmd_group =
 	vim.api.nvim_create_augroup('user.lsp.document_highlight', { clear = true })
 
@@ -75,18 +74,10 @@ local function apply_highlights(bufnr, results, position_encoding)
 			bufnr,
 			document_highlight_namespace,
 			range.start.line,
-			vim.lsp.util._get_line_byte_from_position(
-				bufnr,
-				range.start,
-				position_encoding
-			),
+			vim.lsp.util._get_line_byte_from_position(bufnr, range.start, position_encoding),
 			{
 				end_line = range['end'].line,
-				end_col = vim.lsp.util._get_line_byte_from_position(
-					bufnr,
-					range['end'],
-					position_encoding
-				),
+				end_col = vim.lsp.util._get_line_byte_from_position(bufnr, range['end'], position_encoding),
 				hl_group = kind_to_hl[item.kind] or 'LspReferenceText',
 				priority = vim.hl.priorities.user,
 			}

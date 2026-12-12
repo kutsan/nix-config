@@ -15,7 +15,7 @@
     {
       services.sketchybar = {
         enable = true;
-        config = "${configDirectory}/sketchybarrc";
+        config = "${configDirectory}/sketchybarrc.sh";
         extraPackages = [
           config.services.yabai.package
           pkgs.local.macos-next-calendar-event

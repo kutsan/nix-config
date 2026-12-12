@@ -19,16 +19,8 @@ for key, direction in pairs(directions) do
 	rex.bind('cmd+' .. key, 'pane.focus', { direction = direction })
 	rex.bind('cmd+d>' .. key, 'pane.split', { direction = direction })
 	rex.bind('resize/' .. key, 'pane.resize', { direction = direction })
-	rex.bind(
-		'resize/shift+' .. key,
-		'pane.resize',
-		{ direction = direction, amount = 15 }
-	)
-	rex.bind(
-		'resize/' .. direction,
-		'pane.resize',
-		{ direction = direction, amount = 2 }
-	)
+	rex.bind('resize/shift+' .. key, 'pane.resize', { direction = direction, amount = 15 })
+	rex.bind('resize/' .. direction, 'pane.resize', { direction = direction, amount = 2 })
 end
 
 rex.bind('shift+cmd+d', ignore)

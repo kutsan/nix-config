@@ -5,10 +5,7 @@ local function remove(opts)
 	local target_buf_id = vim.api.nvim_get_current_buf()
 
 	-- Do nothing if buffer is in modified state.
-	if
-		not opts.force
-		and vim.api.nvim_get_option_value('modified', { buf = target_buf_id })
-	then
+	if not opts.force and vim.api.nvim_get_option_value('modified', { buf = target_buf_id }) then
 		return false
 	end
 

@@ -69,6 +69,10 @@
     };
 
     # Programs
+    rex-luals = {
+      url = "github:donofriov/rex-luals";
+      flake = false;
+    };
     zed-extensions = {
       url = "github:SwornSystems/nix-zed-extensions";
       inputs.nixpkgs.follows = "nixpkgs";

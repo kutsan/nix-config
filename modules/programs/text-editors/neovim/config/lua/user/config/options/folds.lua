@@ -11,5 +11,4 @@ opt.foldopen = { -- Commands that open a closed fold under the cursor.
 	'tag', -- Jumping to a tag, like :ta and Ctrl-T.
 	'undo', -- Undo and redo.
 }
-opt.foldtext =
-	"v:lua.require('user.api.options.generate_foldtext').generate_foldtext()" -- Show closed folds with custom text.
+opt.foldtext = "v:lua.require('user.api.options.generate_foldtext').generate_foldtext()" -- Show closed folds with custom text.

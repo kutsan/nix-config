@@ -1,0 +1,26 @@
+base: lua53
+
+lua_versions:
+  - lua54
+
+globals:
+  Command:
+    any: true
+  Path:
+    any: true
+  Url:
+    any: true
+  cx:
+    any: true
+  fs:
+    any: true
+  ps:
+    any: true
+  rt:
+    any: true
+  th:
+    any: true
+  ui:
+    any: true
+  ya:
+    any: true

@@ -43,8 +43,7 @@ vim.keymap.set('x', '\\f', function()
 		start_line, end_line = end_line, start_line
 	end
 
-	local last_line =
-		vim.api.nvim_buf_get_lines(0, end_line - 1, end_line, true)[1]
+	local last_line = vim.api.nvim_buf_get_lines(0, end_line - 1, end_line, true)[1]
 
 	conform.format({
 		async = true,

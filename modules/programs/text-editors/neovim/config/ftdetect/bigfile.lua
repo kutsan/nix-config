@@ -20,10 +20,7 @@ vim.filetype.add({
 				local line_count = vim.api.nvim_buf_line_count(buf)
 				local size_without_newlines = size - line_count
 
-				if
-					size > max_size
-					or size_without_newlines / line_count > max_average_line_length
-				then
+				if size > max_size or size_without_newlines / line_count > max_average_line_length then
 					return 'bigfile'
 				end
 			end,

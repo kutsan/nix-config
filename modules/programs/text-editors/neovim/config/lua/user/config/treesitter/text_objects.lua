@@ -45,18 +45,8 @@ keymap.set(
 	text_objects_select('@assignment.outer'),
 	{ desc = 'Outer assignment' }
 )
-keymap.set(
-	{ 'x', 'o' },
-	'i,',
-	text_objects_select('@assignment.lhs'),
-	{ desc = 'Assignment LHS' }
-)
-keymap.set(
-	{ 'x', 'o' },
-	'i.',
-	text_objects_select('@assignment.rhs'),
-	{ desc = 'Assignment RHS' }
-)
+keymap.set({ 'x', 'o' }, 'i,', text_objects_select('@assignment.lhs'), { desc = 'Assignment LHS' })
+keymap.set({ 'x', 'o' }, 'i.', text_objects_select('@assignment.rhs'), { desc = 'Assignment RHS' })
 keymap.set(
 	{ 'x', 'o' },
 	'ar',
@@ -69,66 +59,16 @@ keymap.set(
 	text_objects_select('@attribute.inner'),
 	{ desc = 'Inner attribute' }
 )
-keymap.set(
-	{ 'x', 'o' },
-	'a;',
-	text_objects_select('@block.outer'),
-	{ desc = 'Outer block' }
-)
-keymap.set(
-	{ 'x', 'o' },
-	'i;',
-	text_objects_select('@block.inner'),
-	{ desc = 'Inner block' }
-)
-keymap.set(
-	{ 'x', 'o' },
-	'ac',
-	text_objects_select('@call.outer'),
-	{ desc = 'Outer call' }
-)
-keymap.set(
-	{ 'x', 'o' },
-	'ic',
-	text_objects_select('@call.inner'),
-	{ desc = 'Inner call' }
-)
-keymap.set(
-	{ 'x', 'o' },
-	'aC',
-	text_objects_select('@class.outer'),
-	{ desc = 'Outer class' }
-)
-keymap.set(
-	{ 'x', 'o' },
-	'iC',
-	text_objects_select('@class.inner'),
-	{ desc = 'Inner class' }
-)
-keymap.set(
-	{ 'x', 'o' },
-	'az',
-	text_objects_select('@comment.outer'),
-	{ desc = 'Outer comment' }
-)
-keymap.set(
-	{ 'x', 'o' },
-	'iz',
-	text_objects_select('@comment.inner'),
-	{ desc = 'Inner comment' }
-)
-keymap.set(
-	{ 'x', 'o' },
-	'af',
-	text_objects_select('@function.outer'),
-	{ desc = 'Outer function' }
-)
-keymap.set(
-	{ 'x', 'o' },
-	'if',
-	text_objects_select('@function.inner'),
-	{ desc = 'Inner function' }
-)
+keymap.set({ 'x', 'o' }, 'a;', text_objects_select('@block.outer'), { desc = 'Outer block' })
+keymap.set({ 'x', 'o' }, 'i;', text_objects_select('@block.inner'), { desc = 'Inner block' })
+keymap.set({ 'x', 'o' }, 'ac', text_objects_select('@call.outer'), { desc = 'Outer call' })
+keymap.set({ 'x', 'o' }, 'ic', text_objects_select('@call.inner'), { desc = 'Inner call' })
+keymap.set({ 'x', 'o' }, 'aC', text_objects_select('@class.outer'), { desc = 'Outer class' })
+keymap.set({ 'x', 'o' }, 'iC', text_objects_select('@class.inner'), { desc = 'Inner class' })
+keymap.set({ 'x', 'o' }, 'az', text_objects_select('@comment.outer'), { desc = 'Outer comment' })
+keymap.set({ 'x', 'o' }, 'iz', text_objects_select('@comment.inner'), { desc = 'Inner comment' })
+keymap.set({ 'x', 'o' }, 'af', text_objects_select('@function.outer'), { desc = 'Outer function' })
+keymap.set({ 'x', 'o' }, 'if', text_objects_select('@function.inner'), { desc = 'Inner function' })
 keymap.set(
 	{ 'x', 'o' },
 	'aa',

@@ -1,0 +1,5 @@
+std = "selene.yazi"
+
+[lints]
+# Yazi's `ya.emit` takes positional and named arguments in one table.
+mixed_table = "allow"

@@ -25,9 +25,7 @@ local function load(plugins, loader)
 
 		visiting[name] = true
 
-		vim
-			.iter(plugins_by_name[name] and plugins_by_name[name].requires or {})
-			:each(load_plugin)
+		vim.iter(plugins_by_name[name] and plugins_by_name[name].requires or {}):each(load_plugin)
 
 		visiting[name] = nil
 		loaded[name] = true

@@ -471,6 +471,22 @@
         "type": "github"
       }
     },
+    "rex-luals": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796379583,
+        "narHash": "sha256-WumgRl9QFGXksFjWfOmvZL/Y34jTsW9eUn/0N6OY8TY=",
+        "owner": "donofriov",
+        "repo": "rex-luals",
+        "rev": "894647a7b0910baf7b28a7ed607b72776947dd0b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "donofriov",
+        "repo": "rex-luals",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "determinate": "determinate",
@@ -488,6 +504,7 @@
         "nixpkgs": "nixpkgs_2",
         "pkgs-by-name-for-flake-parts": "pkgs-by-name-for-flake-parts",
         "poisonbloom": "poisonbloom",
+        "rex-luals": "rex-luals",
         "sops-nix": "sops-nix",
         "zed-extensions": "zed-extensions"
       }

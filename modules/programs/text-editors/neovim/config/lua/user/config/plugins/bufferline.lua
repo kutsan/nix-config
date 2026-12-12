@@ -22,15 +22,5 @@ local opts = {
 
 bufferline.setup(opts)
 
-vim.keymap.set(
-	'n',
-	'<S-M-[>',
-	'<cmd>BufferLineCyclePrev<cr>',
-	{ desc = 'Previous buffer' }
-)
-vim.keymap.set(
-	'n',
-	'<S-M-]>',
-	'<cmd>BufferLineCycleNext<cr>',
-	{ desc = 'Next buffer' }
-)
+vim.keymap.set('n', '<S-M-[>', '<Cmd>BufferLineCyclePrev<CR>', { desc = 'Previous buffer' })
+vim.keymap.set('n', '<S-M-]>', '<Cmd>BufferLineCycleNext<CR>', { desc = 'Next buffer' })

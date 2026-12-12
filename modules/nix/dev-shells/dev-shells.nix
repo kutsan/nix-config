@@ -1,6 +1,6 @@
 {
   perSystem =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       devShells.default = pkgs.mkShellNoCC {
         packages = with pkgs; [
@@ -9,6 +9,7 @@
           nh
           qmk
         ];
+        env = config.luaTypeDefinitions;
       };
     };
 }

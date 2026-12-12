@@ -54,11 +54,7 @@ keymap.set('n', 'c*', function()
 	local pattern = '\\<' .. escaped_word .. '\\>\\C'
 	vim.fn.setreg('/', pattern)
 
-	vim.api.nvim_feedkeys(
-		vim.api.nvim_replace_termcodes('cgn', true, false, true),
-		'n',
-		false
-	)
+	vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('cgn', true, false, true), 'n', false)
 end)
 keymap.set('n', 'c#', function()
 	local word_under_cursor = vim.fn.expand('<cword>')
@@ -67,11 +63,7 @@ keymap.set('n', 'c#', function()
 	local pattern = '\\<' .. escaped_word .. '\\>\\C'
 	vim.fn.setreg('/', pattern)
 
-	vim.api.nvim_feedkeys(
-		vim.api.nvim_replace_termcodes('cgN', true, false, true),
-		'n',
-		false
-	)
+	vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('cgN', true, false, true), 'n', false)
 end)
 
 -- Snippet navigation.
@@ -87,18 +79,8 @@ vim.keymap.set({ 'i', 's' }, '<C-k>', function()
 end, { silent = true })
 
 -- Remap `j` and `k` for dealing with word wrap.
-keymap.set(
-	{ 'n', 'x' },
-	'k',
-	"v:count == 0 ? 'gk' : 'k'",
-	{ expr = true, silent = true }
-)
-keymap.set(
-	{ 'n', 'x' },
-	'j',
-	"v:count == 0 ? 'gj' : 'j'",
-	{ expr = true, silent = true }
-)
+keymap.set({ 'n', 'x' }, 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
+keymap.set({ 'n', 'x' }, 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 
 -- Copy to system clipboard.
 keymap.set({ 'n', 'x' }, '<D-c>', '"*y')
@@ -151,12 +133,7 @@ keymap.set('n', 'coD', function()
 end, { desc = 'Toggle diagnostics' })
 
 -- Select last changed or yanked area.
-keymap.set(
-	'n',
-	'gV',
-	"'`[' .. strpart(getregtype(), 0, 1) .. '`]'",
-	{ expr = true }
-)
+keymap.set('n', 'gV', "'`[' .. strpart(getregtype(), 0, 1) .. '`]'", { expr = true })
 
 -- Open undo history.
 vim.keymap.set('n', '<Space>u', function()

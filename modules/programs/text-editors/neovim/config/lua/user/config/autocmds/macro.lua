@@ -55,20 +55,12 @@ local function open_banner()
 		zindex = 150,
 	})
 
-	api.nvim_set_option_value(
-		'winhighlight',
-		'Normal:DiagnosticError',
-		{ win = win_id }
-	)
+	api.nvim_set_option_value('winhighlight', 'Normal:DiagnosticError', { win = win_id })
 end
 
-local group =
-	api.nvim_create_augroup('user.macro.recording_banner', { clear = true })
+local group = api.nvim_create_augroup('user.macro.recording_banner', { clear = true })
 
-api.nvim_create_autocmd(
-	'RecordingEnter',
-	{ group = group, callback = open_banner }
-)
+api.nvim_create_autocmd('RecordingEnter', { group = group, callback = open_banner })
 api.nvim_create_autocmd('RecordingLeave', {
 	group = group,
 	callback = function()

@@ -12,7 +12,7 @@
       };
 
       configDirectory = pkgs.linkFarm "yabai-config" {
-        yabairc = ./yabairc;
+        "yabairc.sh" = ./yabairc.sh;
         config = ./config;
         "scripts/auto-unzoom.sh" = lib.getExe autoUnzoomScript;
       };
@@ -21,7 +21,7 @@
       services.yabai = {
         enable = true;
         package = pkgs.local.yabai;
-        extraConfig = "${configDirectory}/yabairc";
+        extraConfig = "${configDirectory}/yabairc.sh";
       };
 
       home-manager.sharedModules = [

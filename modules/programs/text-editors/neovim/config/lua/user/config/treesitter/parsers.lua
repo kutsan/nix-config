@@ -1,9 +1,6 @@
 vim.api.nvim_create_autocmd('FileType', {
 	desc = 'Start treesitter for filetypes that have a parser.',
-	group = vim.api.nvim_create_augroup(
-		'user.treesitter.auto_start',
-		{ clear = true }
-	),
+	group = vim.api.nvim_create_augroup('user.treesitter.auto_start', { clear = true }),
 	callback = function(args)
 		local lang = vim.treesitter.language.get_lang(args.match) or args.match
 		local buf = args.buf
