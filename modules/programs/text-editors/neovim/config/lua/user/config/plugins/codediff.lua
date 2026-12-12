@@ -29,6 +29,7 @@ local opts = {
 	keymaps = {
 		view = {
 			toggle_layout = '<leader>t',
+			close_on_open_in_prev_tab = true,
 		},
 	},
 	diff = {
