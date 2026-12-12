@@ -262,11 +262,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796514084,
-        "narHash": "sha256-kT6Y/n4YYwtBSsdBUCe+repYkCcpMrc8JGm0GejGyRA=",
+        "lastModified": 1796735834,
+        "narHash": "sha256-+8cnRc9hVxokZF6D9z536gcl47Gt8pkO5F7vI8/Yfbg=",
         "owner": "kutsan",
         "repo": "fonts",
-        "rev": "53c3c5eea20d56bcb589fc34b2c2c5fadb3806a6",
+        "rev": "6461c04f56f9d4b503104ae8e58dfa160362a745",
         "type": "github"
       },
       "original": {
