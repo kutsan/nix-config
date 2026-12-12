@@ -1,7 +1,7 @@
-local session = require('session')
-local git = require('git')
-local zoxide = require('zoxide')
 local folder_rules = require('folder-rules')
+local git = require('git')
+local session = require('session')
+local zoxide = require('zoxide')
 
 session:setup({
 	sync_yanked = true,
