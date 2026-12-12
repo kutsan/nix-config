@@ -62,6 +62,7 @@
       sketchybar
       skhd
       skim
+      spotlight
       tasks
       tldraw
       transmission
