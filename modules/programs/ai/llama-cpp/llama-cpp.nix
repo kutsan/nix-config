@@ -32,6 +32,8 @@ let
           hash = "sha256-EyHqXl11KeYPl3DGoLOpZfiVQtFs9K5RurJn9qiBUNo=";
         };
         ctx-size = 8192;
+        parallel = 2;
+        kv-unified = true;
         spec-type = "ngram-simple";
         temp = 0;
       };
