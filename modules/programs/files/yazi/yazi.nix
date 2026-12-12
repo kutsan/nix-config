@@ -4,6 +4,7 @@
     {
       config,
       lib,
+      osConfig,
       pkgs,
       ...
     }:
@@ -80,7 +81,7 @@
           };
         };
 
-        keymap.mgr.keymap = [
+        keymap.mgr.keymap = lib.flatten [
           # Quit
           (bind "<Esc>" "escape")
           (bind "<C-[>" "escape")
@@ -185,14 +186,23 @@
 
           # Bookmarks
           (bind [ "b" "h" ] "cd ~")
-          (bind [ "b" "w" ] "cd ~/Downloads")
-          (bind [ "b" "d" ] "cd ~/Documents")
-          (bind [ "b" "p" ] "cd ~/Documents/Projects")
+          (bind [ "b" "e" ] "cd $XDG_DESKTOP_DIR")
+          (bind [ "b" "d" ] "cd $XDG_DOCUMENTS_DIR")
+          (bind [ "b" "w" ] "cd $XDG_DOWNLOAD_DIR")
+          (bind [ "b" "m" ] "cd $XDG_MUSIC_DIR")
+          (bind [ "b" "i" ] "cd $XDG_PICTURES_DIR")
+          (bind [ "b" "p" ] "cd $XDG_PROJECTS_DIR")
+          (bind [ "b" "u" ] "cd $XDG_PUBLICSHARE_DIR")
+          (lib.optional (config.xdg.userDirs.templates != null) (bind [ "b" "t" ] "cd $XDG_TEMPLATES_DIR"))
+          (bind [ "b" "v" ] "cd $XDG_VIDEOS_DIR")
           (bind [ "b" "x" "c" ] "cd $XDG_CONFIG_HOME")
           (bind [ "b" "x" "a" ] "cd $XDG_CACHE_HOME")
           (bind [ "b" "x" "d" ] "cd $XDG_DATA_HOME")
           (bind [ "b" "x" "s" ] "cd $XDG_STATE_HOME")
-          (bind [ "b" "c" ] "cd /etc/nix-darwin")
+          (bind [ "b" "c" ] "cd ${osConfig.systemConstants.configurationPath}")
+          (lib.optional pkgs.stdenv.hostPlatform.isDarwin (
+            bind [ "b" "I" ] "cd ~/Library/Mobile\\ Documents/com~apple~CloudDocs"
+          ))
 
           # Tabs
           (bind "t" "tab_create --current")
@@ -225,9 +235,6 @@
 
           # Zoxide
           (bind "<C-k>" "plugin zoxide")
-        ]
-        ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-          (bind [ "b" "i" ] "cd ~/Library/Mobile\\ Documents/com~apple~CloudDocs")
         ];
 
         initLua = ./init.lua;

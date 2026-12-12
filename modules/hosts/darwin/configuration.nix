@@ -38,7 +38,8 @@ in
         persistent-others = [
           {
             folder = {
-              path = "${config.system.primaryUserHome}/Downloads";
+              path =
+                config.home-manager.users.${config.systemConstants.primaryUser.username}.xdg.userDirs.download;
               arrangement = "date-added";
               displayas = "stack";
               showas = "grid";

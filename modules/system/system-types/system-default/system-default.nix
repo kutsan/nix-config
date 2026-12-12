@@ -13,6 +13,8 @@
         system-constants
       ]);
 
+    systemConstants.configurationPath = "/etc/nixos";
+
     home-manager.sharedModules = [ inputs.self.modules.homeManager.system-default ];
   };
 
@@ -26,11 +28,14 @@
         homebrew
         networking
         primary-user
+        xdg-user-dirs
       ]
       ++ (with inputs.self.modules.generic; [
         pkgs-by-name
         system-constants
       ]);
+
+    systemConstants.configurationPath = "/etc/nix-darwin";
 
     home-manager.sharedModules = [ inputs.self.modules.homeManager.system-default ];
   };

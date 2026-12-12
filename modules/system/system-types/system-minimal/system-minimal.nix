@@ -45,6 +45,7 @@ in
     imports = with inputs.self.modules.homeManager; [
       locale
       manual-setup
+      xdg-user-dirs
     ];
 
     home.stateVersion = "26.11";

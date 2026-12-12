@@ -180,10 +180,8 @@ in
 
       xdg.configFile."git/local.template.gitconfig".source = ./local.template.gitconfig;
 
-      home.file."Documents/Projects/.keep".text = "";
-
       manualSetup.git = [
-        "After adding your SSH key, clone your repositories into `~/Documents/Projects`."
+        "After adding your SSH key, clone your repositories into `${config.xdg.userDirs.projects}`."
       ];
 
       home.shellAliases = {
