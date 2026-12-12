@@ -114,11 +114,13 @@ in
 
           format.pretty = "log-full";
 
+          log.date = "iso8601";
+
           pretty = {
-            log-default = "format:%C(auto)%h%C(reset) %C(blue)%ad%C(reset) %C(cyan)(%ar)%C(reset)%C(auto)%d%C(reset)%n %C(yellow)●%C(reset) %s %C(241)%aN <%aE>%C(reset)%n%w(0,7,7)%+(trailers:only,unfold)";
-            log-full = "format:%C(auto)%h%C(reset)%C(auto)%d%C(reset)\t %C(239)[P: %p] [T: %t]%C(reset)%n%C(white)Author:%C(reset)\t\t%aN %C(241)<%aE>%C(reset)%n\t\t\t\t\t %C(blue)%ad%C(reset) %C(cyan)(%ar)%C(reset)%n%C(white)Commit:%C(reset)\t\t%cN %C(241)<%cE>%C(reset)\t\t%C(239)[GPG: %G?% GK]%C(reset)%n\t\t\t\t\t%C(blue)%cd%C(reset) %C(cyan)(%cr)%C(reset)%w(0,4,4)%n%n%C(bold)%s%C(reset)%n%n%-b%n%n%-N%n";
-            reflog-default = "format:%C(auto)%h%C(reset) %C(blue)%ad%C(reset) %C(cyan)(%ar)%C(reset)%C(auto)%d%C(reset)%n %C(yellow)●%C(reset) %s %C(241)%aN <%aE>%C(reset)%n %C(yellow)○%C(reset) %C(bold yellow)(%C(magenta)%gd%C(bold yellow))%C(reset) %gs %C(241)%gN <%gE>%C(reset)%n%w(0,7,7)%+(trailers:only,unfold)";
-            reflog-full = "format:%C(auto)%h%C(reset) %C(bold yellow)(%C(magenta)%gd%C(bold yellow))%C(reset)%C(auto)%d%C(reset)\t\t%C(239)[P: %p] [T: %t]%C(reset)%n%C(white)Author:%C(reset)\t %aN %C(241)<%aE>%C(reset)%n\t\t\t\t\t%C(blue)%ad%C(reset) %C(cyan)(%ar)%C(reset)%n%C(white)Commit:%C(reset)\t %cN %C(241)<%cE>%C(reset)\t %C(239)[GPG: %G?% GK]%C(reset)%n\t\t\t\t\t %C(blue)%cd%C(reset) %C(cyan)(%cr)%C(reset)%n%C(white)Reflog:%C(reset)\t\t%gN %C(241)<%gE>%C(reset)%n\t\t\t\t\t %C(auto)%gs%C(reset)%w(0,4,4)%n%n%C(bold)%s%C(reset)%n%n%-b%n%n%-N%n";
+            log-default = "format:%C(auto)%h%C(reset) %C(blue)%ad%C(reset) %C(cyan)(%ar)%C(reset)%C(auto)%d%C(reset)%n %C(yellow)●%C(reset) %s %C(brightblack)%aN <%aE>%C(reset)%n%w(0,7,7)%+(trailers:only,unfold)";
+            log-full = "format:%C(auto)%h%d%C(reset) %C(brightblack)[P: %p]%C(reset)%n%C(bold)Author:%C(reset)    %aN %C(brightblack)<%aE>%C(reset)%n           %C(blue)%ad%C(reset) %C(cyan)(%ar)%C(reset)%n%C(bold)Commit:%C(reset)    %cN %C(brightblack)<%cE>%C(reset)%n           %C(blue)%cd%C(reset) %C(cyan)(%cr)%C(reset)%n%C(bold)Signature:%C(reset) %G?% GK%n%n%w(0,4,4)%C(bold)%s%C(reset)%n%n%-b%n%n%-N%n";
+            reflog-default = "format:%C(auto)%h%C(reset) %C(blue)%ad%C(reset) %C(cyan)(%ar)%C(reset)%C(auto)%d%C(reset)%n %C(yellow)●%C(reset) %s %C(brightblack)%aN <%aE>%C(reset)%n %C(yellow)○%C(reset) %C(bold yellow)(%C(magenta)%gd%C(bold yellow))%C(reset) %gs %C(brightblack)%gN <%gE>%C(reset)%n%w(0,7,7)%+(trailers:only,unfold)";
+            reflog-full = "format:%C(auto)%h%d%C(reset) %C(bold yellow)(%C(magenta)%gd%C(bold yellow))%C(reset) %C(brightblack)[P: %p]%C(reset)%n%C(bold)Author:%C(reset)    %aN %C(brightblack)<%aE>%C(reset)%n           %C(blue)%ad%C(reset) %C(cyan)(%ar)%C(reset)%n%C(bold)Commit:%C(reset)    %cN %C(brightblack)<%cE>%C(reset)%n           %C(blue)%cd%C(reset) %C(cyan)(%cr)%C(reset)%n%C(bold)Reflog:%C(reset)    %gN %C(brightblack)<%gE>%C(reset)%n           %gs%n%C(bold)Signature:%C(reset) %G?% GK%n%n%w(0,4,4)%C(bold)%s%C(reset)%n%n%-b%n%n%-N%n";
           };
 
           color = {
@@ -155,13 +157,13 @@ in
             f = "fetch";
             t = "stash";
             tl = "!git --no-pager stash list";
-            l = "log --graph --date=iso8601 --pretty=log-default";
-            ld = "log --graph --date=iso8601 --pretty=log-full";
-            la = "log --graph --branches --remotes --tags --date=iso8601 --pretty=log-default";
-            lda = "log --graph --branches --remotes --tags --date=iso8601 --pretty=log-full";
+            l = "log --graph --pretty=log-default";
+            ld = "log --graph --pretty=log-full";
+            la = "log --graph --branches --remotes --tags --pretty=log-default";
+            lda = "log --graph --branches --remotes --tags --pretty=log-full";
             prune-merged = "!git branch --merged | ${grep} --invert-match --extended-regexp '^[*+]| (main|master)$' | ${xargs} --no-run-if-empty --max-args=1 git branch --delete";
-            r = "reflog --date=iso8601 --pretty=reflog-default";
-            rd = "reflog --date=iso8601 --pretty=reflog-full";
+            r = "reflog --pretty=reflog-default";
+            rd = "reflog --pretty=reflog-full";
             s = "status --short";
             sm = "submodule";
             sw = "switch";
