@@ -7,9 +7,14 @@
       ...
     }:
     let
-      configDirectory = lib.fileset.toSource {
-        root = ./.;
-        fileset = lib.fileset.difference ./. ./sketchybar.nix;
+      configDirectory = pkgs.stdenvNoCC.mkDerivation {
+        name = "sketchybar-config";
+        src = lib.fileset.toSource {
+          root = ./.;
+          fileset = lib.fileset.difference ./. ./sketchybar.nix;
+        };
+        buildInputs = [ pkgs.bashNonInteractive ];
+        installPhase = ''cp --recursive -- . "$out"'';
       };
     in
     {

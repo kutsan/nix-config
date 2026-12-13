@@ -11,10 +11,21 @@
         text = builtins.readFile ./scripts/auto-unzoom.sh;
       };
 
-      configDirectory = pkgs.linkFarm "yabai-config" {
-        "yabairc.sh" = ./yabairc.sh;
-        config = ./config;
-        "scripts/auto-unzoom.sh" = lib.getExe autoUnzoomScript;
+      configDirectory = pkgs.stdenvNoCC.mkDerivation {
+        name = "yabai-config";
+        src = lib.fileset.toSource {
+          root = ./.;
+          fileset = lib.fileset.unions [
+            ./yabairc.sh
+            ./config
+          ];
+        };
+        buildInputs = [ pkgs.bashNonInteractive ];
+        installPhase = ''
+          cp --recursive -- . "$out" &&
+            mkdir --parents -- "$out/scripts" &&
+            ln --symbolic -- "${lib.getExe autoUnzoomScript}" "$out/scripts/auto-unzoom.sh"
+        '';
       };
     in
     {
