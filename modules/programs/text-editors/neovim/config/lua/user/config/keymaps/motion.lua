@@ -8,5 +8,9 @@ keymap.set({ 'o', 'x' }, 'ae', function()
 end, { silent = true })
 
 -- [i]nner line motion.
-keymap.set('o', 'i_', '<Cmd>normal! ^vg_<CR>', { silent = true })
-keymap.set('x', 'i_', '<Cmd>normal! ^og_<CR>', { silent = true })
+keymap.set('o', 'i_', function()
+	vim.cmd.normal({ '^vg_', bang = true })
+end, { silent = true })
+keymap.set('x', 'i_', function()
+	vim.cmd.normal({ '^og_', bang = true })
+end, { silent = true })
