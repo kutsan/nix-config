@@ -65,7 +65,6 @@ let
         "public.c-source"
         "public.comma-separated-values-text"
         "public.css"
-        "public.html"
         "public.json"
         "public.mpeg-2-transport-stream"
         "public.patch-file"
@@ -120,6 +119,7 @@ let
     webBrowser = {
       contentTypes = [
         "com.apple.default-app.web-browser"
+        "public.html"
       ];
       urlSchemes = [
         "http"
