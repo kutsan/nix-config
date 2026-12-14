@@ -1,4 +1,7 @@
 { inputs, ... }:
+let
+  poisonbloom = inputs.poisonbloom.lib.themes.yazi;
+in
 {
   perSystem =
     { pkgs, ... }:
@@ -79,8 +82,7 @@
 
         theme = {
           flavor = {
-            dark = "poisonbloom-dark";
-            light = "poisonbloom-light";
+            inherit (poisonbloom.flavors) dark light;
           };
           mgr = {
             border_symbol = " ";
@@ -251,7 +253,9 @@
           folder-rules = ./plugins/folder-rules;
         };
 
-        flavors = inputs.poisonbloom.lib.themes.yazi;
+        flavors = lib.genAttrs (lib.attrValues poisonbloom.flavors) (
+          name: poisonbloom.path + "/${name}.yazi"
+        );
       };
     };
 }

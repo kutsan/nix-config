@@ -1,4 +1,7 @@
 { inputs, ... }:
+let
+  poisonbloom = inputs.poisonbloom.lib.themes.ghostty;
+in
 {
   flake.modules.darwin.ghostty = {
     homebrew.casks = [
@@ -61,7 +64,7 @@
           adjust-cursor-thickness = 5;
 
           # Colors
-          theme = "dark:Poisonbloom Dark.conf,light:Poisonbloom Light.conf";
+          theme = "dark:${poisonbloom.flavors.dark},light:${poisonbloom.flavors.light}";
           window-colorspace = "display-p3";
           window-padding-color = "extend-always";
 
@@ -136,6 +139,6 @@
         };
       };
 
-      xdg.configFile."ghostty/themes".source = inputs.poisonbloom.lib.themes.ghostty;
+      xdg.configFile."ghostty/themes".source = poisonbloom.path;
     };
 }

@@ -2,9 +2,6 @@
 	features = split
 	hunk-header-style = omit
 
-[delta "theme"]
-	features = poisonbloom-dark
-
 [delta "split"]
 	features = theme side-by-side
 	line-numbers-left-format = │{np:>4} 

@@ -35,7 +35,7 @@
       mutableUserSettings = false;
       mutableUserKeymaps = false;
 
-      themes.poisonbloom = inputs.poisonbloom.lib.themes.zed;
+      themes.poisonbloom = inputs.poisonbloom.lib.themes.zed.path;
     };
   };
 }

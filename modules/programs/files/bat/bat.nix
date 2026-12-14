@@ -1,4 +1,7 @@
 { inputs, ... }:
+let
+  poisonbloom = inputs.poisonbloom.lib.themes.bat;
+in
 {
   flake.modules.homeManager.bat =
     { lib, ... }:
@@ -7,12 +10,12 @@
         enable = true;
 
         config = {
-          theme-light = "Poisonbloom Light";
-          theme-dark = "Poisonbloom Dark";
+          theme-light = poisonbloom.flavors.light;
+          theme-dark = poisonbloom.flavors.dark;
         };
 
-        themes = lib.genAttrs [ "Poisonbloom Dark" "Poisonbloom Light" ] (name: {
-          src = inputs.poisonbloom.lib.themes.bat;
+        themes = lib.genAttrs (lib.attrValues poisonbloom.flavors) (name: {
+          src = poisonbloom.path;
           file = "${name}.tmTheme";
         });
       };

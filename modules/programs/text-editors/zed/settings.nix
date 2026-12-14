@@ -1,3 +1,4 @@
+{ inputs, ... }:
 {
   flake.modules.homeManager.zed =
     {
@@ -25,8 +26,7 @@
 
         # Theme
         theme = {
-          light = "Poisonbloom Light";
-          dark = "Poisonbloom Dark";
+          inherit (inputs.poisonbloom.lib.themes.zed.flavors) light dark;
         };
         icon_theme = "Symbols Icon Theme";
 

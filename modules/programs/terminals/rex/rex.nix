@@ -32,7 +32,7 @@
   flake.modules.homeManager.rex = {
     xdg.configFile = {
       "rex/init.lua".source = ./init.lua;
-      "rex/themes".source = inputs.poisonbloom.lib.themes.ghostty;
+      "rex/themes".source = inputs.poisonbloom.lib.themes.ghostty.path;
     };
   };
 }
