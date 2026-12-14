@@ -38,12 +38,6 @@ in
         # config folder below.
         sideloadInitLua = true;
 
-        initLua = ''
-          package.preload.poisonbloom = function()
-            return dofile("${inputs.poisonbloom.lib.themes.nvim}")
-          end
-        '';
-
         plugins = with pkgs.vimPlugins; [
           (pkgs.writeTextFile {
             name = "nvim-nix-values";
@@ -67,6 +61,7 @@ in
 
           # Colorschemes
           pkgs.local.catppuccin-nvim
+          inputs.poisonbloom.packages.${pkgs.stdenv.hostPlatform.system}.nvim
 
           # Treesitter
           nvim-treesitter.withAllGrammars
@@ -124,7 +119,6 @@ in
           local.stylelint-language-server
           oxfmt
           oxlint
-          prettierd
           typescript
           vscode-langservers-extracted
 

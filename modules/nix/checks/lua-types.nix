@@ -8,7 +8,7 @@
         default = { };
         description = ''
           Environment variables naming folders of Lua type definitions,
-          for `.luarc.jsonc` files to reference as `$NAME`.
+          for `.luarc.json` files to reference as `$NAME`.
         '';
       };
 
@@ -27,7 +27,7 @@
                 lua-language-server --check "${dirOf luaLanguageServerConfigFile}"
               '')
               (
-                lib.filter (file: baseNameOf file == ".luarc.jsonc") (
+                lib.filter (file: baseNameOf file == ".luarc.json") (
                   lib.filesystem.listFilesRecursive "${inputs.self}"
                 )
               )

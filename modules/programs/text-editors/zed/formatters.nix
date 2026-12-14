@@ -1,8 +1,22 @@
 {
   flake.modules.homeManager.zed =
     { lib, pkgs, ... }:
+    let
+      oxfmt.formatter.external = {
+        command = lib.getExe pkgs.oxfmt;
+        arguments = [
+          "--stdin-filepath"
+          "{buffer_path}"
+        ];
+      };
+    in
     {
       programs.zed-editor.userSettings.languages = {
+        CSS = oxfmt;
+        HTML = oxfmt;
+        JSON = oxfmt;
+        JSONC = oxfmt;
+        JavaScript = oxfmt;
         Lua.formatter.external = {
           command = lib.getExe pkgs.stylua;
           arguments = [
@@ -13,6 +27,7 @@
             "-"
           ];
         };
+        Markdown = oxfmt;
         Nix.formatter.external = {
           command = lib.getExe pkgs.nixfmt;
           arguments = [
@@ -27,7 +42,10 @@
             "{buffer_path}"
           ];
         };
+        TSX = oxfmt;
         Typst.formatter.external.command = lib.getExe pkgs.typstyle;
+        TypeScript = oxfmt;
+        YAML = oxfmt;
       };
     };
 }

@@ -1,12 +1,10 @@
 {
 	"$schema": "https://raw.githubusercontent.com/sumneko/vscode-lua/master/setting/schema.json",
 	"runtime": {
-		"version": "Lua 5.5",
+		"version": "Lua 5.5"
 	},
 	"workspace": {
 		"checkThirdParty": false,
-		"library": [
-			"$YAZI_TYPES",
-		],
-	},
+		"library": ["$YAZI_TYPES"]
+	}
 }

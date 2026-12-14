@@ -1,13 +1,10 @@
 {
 	"$schema": "https://raw.githubusercontent.com/sumneko/vscode-lua/master/setting/schema.json",
 	"runtime": {
-		"version": "LuaJIT",
+		"version": "Lua 5.1"
 	},
 	"workspace": {
 		"checkThirdParty": false,
-		"library": [
-			"$VIMRUNTIME/lua",
-			"${3rd}/luv/library",
-		],
-	},
+		"library": ["$REX_TYPES"]
+	}
 }

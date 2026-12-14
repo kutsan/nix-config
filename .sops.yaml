@@ -1,3 +1,7 @@
+stores:
+  yaml:
+    indent: 2
+
 creation_rules:
   - path_regex: (^|/)secrets/
     age: age1cly7l87rkvzwdggd2zdgt4qkttpduxldc0898eakghw0spusje3sssafpx

@@ -458,11 +458,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795829672,
-        "narHash": "sha256-Ir53fErWKz5B9klHFl21bumSG5oblolk4Eb1raa6TPg=",
+        "lastModified": 1797276949,
+        "narHash": "sha256-AU9qlN38Vtd9Zd38jfDC9vat0hSYHNmO20h3hIDt5gs=",
         "owner": "kutsan",
         "repo": "poisonbloom",
-        "rev": "061ef2b042fd656222ccf265741fccdbea3b65c8",
+        "rev": "d3221d763490f7365d2eb47c8cfdb199693e1e55",
         "type": "github"
       },
       "original": {
