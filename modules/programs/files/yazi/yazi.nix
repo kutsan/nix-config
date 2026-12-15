@@ -13,7 +13,6 @@ in
     {
       config,
       lib,
-      osConfig,
       pkgs,
       ...
     }:
@@ -207,7 +206,10 @@ in
           (bind [ "b" "x" "a" ] "cd $XDG_CACHE_HOME")
           (bind [ "b" "x" "d" ] "cd $XDG_DATA_HOME")
           (bind [ "b" "x" "s" ] "cd $XDG_STATE_HOME")
-          (bind [ "b" "c" ] "cd ${osConfig.systemConstants.configurationPath}")
+          (bind [
+            "b"
+            "c"
+          ] "cd ${if pkgs.stdenv.hostPlatform.isDarwin then "/etc/nix-darwin" else "/etc/nixos"}")
           (lib.optional pkgs.stdenv.hostPlatform.isDarwin (
             bind [ "b" "I" ] "cd ~/Library/Mobile\\ Documents/com~apple~CloudDocs"
           ))

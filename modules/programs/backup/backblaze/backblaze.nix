@@ -15,7 +15,7 @@
         {
           manualSetup.backblaze = [
             "Open the Backblaze installer in `${config.homebrew.prefix}/Caskroom/backblaze` and sign in."
-            "After installing Backblaze, run `install.sh` again to apply the exclusion rules."
+            "After installing Backblaze, switch the configuration again to apply the exclusion rules."
           ];
         }
       ];

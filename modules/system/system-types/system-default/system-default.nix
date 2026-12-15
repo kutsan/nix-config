@@ -13,8 +13,6 @@
         system-constants
       ]);
 
-    systemConstants.configurationPath = "/etc/nixos";
-
     home-manager.sharedModules = [ inputs.self.modules.homeManager.system-default ];
   };
 
@@ -34,8 +32,6 @@
         pkgs-by-name
         system-constants
       ]);
-
-    systemConstants.configurationPath = "/etc/nix-darwin";
 
     home-manager.sharedModules = [ inputs.self.modules.homeManager.system-default ];
   };

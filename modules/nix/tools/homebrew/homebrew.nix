@@ -8,7 +8,6 @@
       nix-homebrew = {
         enable = true;
         user = config.systemConstants.primaryUser.username;
-        autoMigrate = true;
         mutableTaps = false;
         taps = {
           "homebrew/homebrew-core" = pkgs.emptyDirectory; # Homebrew looks for it even without formulae.
@@ -36,5 +35,13 @@
         };
         taps = builtins.attrNames config.nix-homebrew.taps;
       };
+
+      # nix-homebrew writes .managed_by_nix_darwin into the prefix once it has set it up.
+      system.checks.text = ''
+        if [[ -e ${config.homebrew.prefix} && ! -e ${config.homebrew.prefix}/.managed_by_nix_darwin ]]; then
+          printf >&2 '\e[1;31merror: Homebrew is already installed, aborting activation\e[0m\nUninstall it with all its packages, remove %s and switch again.\n' ${config.homebrew.prefix}
+          exit 2
+        fi
+      '';
     };
 }
