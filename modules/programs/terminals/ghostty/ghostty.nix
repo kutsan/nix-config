@@ -4,22 +4,23 @@ let
 in
 {
   flake.modules.darwin.ghostty = {
-    homebrew.casks = [
-      "ghostty"
-    ];
-
     home-manager.sharedModules = [ inputs.self.modules.homeManager.ghostty ];
   };
 
   flake.modules.homeManager.ghostty =
-    { config, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       monospaceFont = builtins.head config.fonts.fontconfig.defaultFonts.monospace;
     in
     {
       programs.ghostty = {
         enable = true;
-        package = null;
+        package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin pkgs.ghostty-bin;
         enableZshIntegration = false;
 
         settings = {
@@ -80,6 +81,7 @@ in
 
           # macOS settings
           macos-titlebar-style = "hidden";
+          auto-update = "off";
 
           # Notifications
           notify-on-command-finish = "unfocused";

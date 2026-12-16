@@ -10,6 +10,9 @@ in
 
   flake.modules.darwin.darwin =
     { config, ... }:
+    let
+      homeManagerUser = config.home-manager.users.${config.systemConstants.primaryUser.username};
+    in
     {
       imports = with inputs.self.modules.darwin; [
         system-desktop
@@ -32,14 +35,13 @@ in
           "/Applications/GoodLinks.app"
           "/System/Applications/Music.app"
           "/Applications/Zed.app"
-          "/Applications/Ghostty.app"
+          "${homeManagerUser.home.homeDirectory}/${homeManagerUser.targets.darwin.copyApps.directory}/Ghostty.app"
         ];
 
         persistent-others = [
           {
             folder = {
-              path =
-                config.home-manager.users.${config.systemConstants.primaryUser.username}.xdg.userDirs.download;
+              path = homeManagerUser.xdg.userDirs.download;
               arrangement = "date-added";
               displayas = "stack";
               showas = "grid";
