@@ -543,6 +543,7 @@
         "pkgs-by-name-for-flake-parts": "pkgs-by-name-for-flake-parts",
         "poisonbloom": "poisonbloom",
         "rex-luals": "rex-luals",
+        "seikai": "seikai",
         "sops-nix": "sops-nix",
         "zed-extensions": "zed-extensions"
       }
@@ -565,6 +566,26 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "seikai": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797543882,
+        "narHash": "sha256-I7BJI5cXf1XkXq+30/hEcACnlxuWiIGJMvAB0S6vfic=",
+        "owner": "kutsan",
+        "repo": "seikai",
+        "rev": "0a0022388ea7f5afe4ff41875e906e3e68ac50fb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kutsan",
+        "repo": "seikai",
         "type": "github"
       }
     },

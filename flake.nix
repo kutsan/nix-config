@@ -67,6 +67,10 @@
       url = "github:kutsan/poisonbloom";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    seikai = {
+      url = "github:kutsan/seikai";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Programs
     rex-luals = {

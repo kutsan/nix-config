@@ -56,6 +56,7 @@ in
       pnpm
       rumdl
       rust
+      seikai
       ssh
       yazi
       zoxide
