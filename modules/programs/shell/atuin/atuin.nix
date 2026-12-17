@@ -30,7 +30,7 @@
           keymap_mode = "vim-insert";
 
           # AI
-          ai.enabled = true;
+          ai.enabled = false;
 
           # Storage
           data_dir = "${config.xdg.dataHome}/atuin";
