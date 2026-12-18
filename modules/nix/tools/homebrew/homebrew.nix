@@ -31,6 +31,7 @@
         onActivation = {
           cleanup = "uninstall";
           upgrade = true;
+          extraFlags = [ "--quiet" ];
         };
         taps = builtins.attrNames config.nix-homebrew.taps;
       };
