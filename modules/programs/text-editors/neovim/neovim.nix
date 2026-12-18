@@ -108,10 +108,10 @@ in
 
         extraPackages = with pkgs; [
           # Plugin Dependencies
+          codediff-watcher
           curl
           fd
           git
-          local.codediff-watcher
           ripgrep
 
           # JavaScript, TypeScript, CSS, HTML, JSON
@@ -159,7 +159,7 @@ in
           terraform-ls
 
           # GitHub Actions
-          local.gh-actions-language-server
+          actions-languageserver
 
           # Vim Script
           vim-language-server

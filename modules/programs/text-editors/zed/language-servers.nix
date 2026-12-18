@@ -150,7 +150,7 @@
 
           # GitHub Actions
           gh-actions-language-server.binary = {
-            path = lib.getExe pkgs.local.gh-actions-language-server;
+            path = lib.getExe pkgs.actions-languageserver;
             arguments = [ "--stdio" ];
           };
 

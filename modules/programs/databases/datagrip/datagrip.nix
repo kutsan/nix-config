@@ -2,7 +2,7 @@
   flake.modules.darwin.datagrip =
     { pkgs, ... }:
     {
-      environment.systemPackages = [ pkgs.jetbrains.datagrip ];
+      environment.systemPackages = [ pkgs.datagrip ];
 
       nixpkgs.config.allowUnfreePackages = [ "datagrip" ];
 

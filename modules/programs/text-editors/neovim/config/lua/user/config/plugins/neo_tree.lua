@@ -64,6 +64,14 @@ local function copy_path(get_text)
 	end
 end
 
+-- Neo-tree turns off line numbers and signs in its windows, but would keep the global status
+-- column and fold column.
+--- @param window integer
+local function hide_status_column(window)
+	vim.wo[window][0].statuscolumn = ''
+	vim.wo[window][0].foldcolumn = '0'
+end
+
 --- @param state table
 local function open_with_default_app(state)
 	local _, error_message = vim.ui.open(state.tree:get_node().path)
@@ -223,7 +231,6 @@ local mappings = {
 }
 
 local opts = {
-	close_if_last_window = true,
 	enable_diagnostics = false,
 	enable_modified_markers = false,
 	popup_border_style = '',
@@ -283,6 +290,20 @@ local opts = {
 			mappings = mappings.git_status.window.default,
 		},
 	},
+	event_handlers = {
+		{
+			event = 'neo_tree_window_after_open',
+			handler = function(args)
+				hide_status_column(args.winid)
+			end,
+		},
+		{
+			event = 'neo_tree_buffer_enter',
+			handler = function()
+				hide_status_column(0)
+			end,
+		},
+	},
 }
 
 neo_tree.setup(opts)
@@ -297,5 +318,37 @@ vim.api.nvim_create_autocmd('FileType', {
 	pattern = 'neo-tree',
 	callback = function(event)
 		vim.bo[event.buf].buftype = 'nofile'
+	end,
+})
+
+-- Neo-tree's own `close_if_last_window` checks for changes after the window has closed but before
+-- `:q!` discards them, so it opens the file again from disk. Closing the tree first leaves the quit
+-- command to handle unsaved changes itself.
+vim.api.nvim_create_autocmd('QuitPre', {
+	desc = 'Close neo-tree when quitting the last window beside it.',
+	group = vim.api.nvim_create_augroup('user.plugin.neo_tree.quit', { clear = true }),
+	callback = function()
+		local current_window = vim.api.nvim_get_current_win()
+
+		if vim.api.nvim_win_get_config(current_window).relative ~= '' then
+			return
+		end
+
+		local other_windows = vim
+			.iter(vim.api.nvim_tabpage_list_wins(0))
+			:filter(function(window)
+				return window ~= current_window and vim.api.nvim_win_get_config(window).relative == ''
+			end)
+			:totable()
+		local only_neo_tree_left = #other_windows > 0
+			and vim.iter(other_windows):all(function(window)
+				return vim.bo[vim.api.nvim_win_get_buf(window)].filetype == 'neo-tree'
+			end)
+
+		if only_neo_tree_left then
+			for _, window in ipairs(other_windows) do
+				vim.api.nvim_win_close(window, false)
+			end
+		end
 	end,
 })
