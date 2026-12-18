@@ -28,7 +28,8 @@
 
       programs.zsh.initContent = ''
         eval "$(${lib.getExe seikai} init zsh)"
-        bindkey -M viins '?' seikai-widget
       '';
+
+      zsh.keyBindings.viins."?" = "seikai-widget";
     };
 }

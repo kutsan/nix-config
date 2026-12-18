@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake.modules.homeManager.atuin =
-    { config, ... }:
+    { config, lib, ... }:
     {
       manualSetup.atuin = [ "Run `atuin login` and leave the encryption key blank." ];
 
@@ -37,10 +37,17 @@
         };
       };
 
+      # Disable zsh's own history file, since atuin keeps the history.
+      programs.zsh.history.save = 0;
       programs.zsh.initContent = ''
-        bindkey -M viins '^K' atuin-up-search-viins
-        bindkey -M viins '^P' atuin-up-search-viins
+        unset HISTFILE
       '';
+
+      # Atuin's search replaces the plain history keys the zsh module binds.
+      zsh.keyBindings.viins = {
+        "^K" = lib.mkForce "atuin-up-search-viins";
+        "^P" = lib.mkForce "atuin-up-search-viins";
+      };
 
       programs.fzf.historyWidget.command = "";
     };

@@ -9,16 +9,16 @@ fi
 # Initialize the completion system with a cache time of 24 hours.
 # `-C` skips security check & cache validation when zcompdump is < 24h old.
 typeset -g zcompdump_path="${zsh_cache_dir}/zcompdump"
+# ShellCheck parses this file as bash, which has no glob qualifiers.
+# shellcheck disable=SC1036
+typeset -ga fresh_zcompdumps=("$zcompdump_path"(Nmh-24))
 
-# The `(#q)` glob below needs `EXTENDED_GLOB`, and this file runs before `options.zsh`.
-setopt EXTENDED_GLOB
 autoload -Uz compinit
 
-# shellcheck disable=SC1009,SC1036,SC1072,SC1073
-if [[ -n $zcompdump_path(#qNm-24) ]]; then
+if ((${#fresh_zcompdumps})); then
 	compinit -i -C -d "$zcompdump_path"
 else
 	compinit -i -d "$zcompdump_path"
 fi
 
-unset zsh_cache_dir zcompdump_path
+unset zsh_cache_dir zcompdump_path fresh_zcompdumps

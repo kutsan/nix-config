@@ -5,3 +5,19 @@ typeset -g PURE_PROMPT_VICMD_SYMBOL='❯'
 zstyle ':prompt:pure:git:stash' show yes
 zstyle ':prompt:pure:prompt:error' color 1
 zstyle ':prompt:pure:prompt:success' color 15
+
+# Clear screen widget that allows Pure prompt to re-render with
+# its initial newline by manually clearing the screen and placing
+# the cursor on line 4 so that the prompt is redisplayed on lines
+# 2 and 3.
+custom_prompt_pure_clear_screen() {
+	# Enable output to terminal.
+	zle -I
+
+	# Clear screen and move cursor to (4, 0).
+	printf '\e[2J\e[4;0H'
+
+	# Redraw prompt.
+	zle .redisplay
+}
+zle -N clear-screen custom_prompt_pure_clear_screen

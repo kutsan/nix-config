@@ -15,8 +15,8 @@
         };
 
         env = {
-          DISABLE_TELEMETRY = "1";
-          DISABLE_ERROR_REPORTING = "1";
+          DISABLE_TELEMETRY = toString true;
+          DISABLE_ERROR_REPORTING = toString true;
         };
 
         feedbackDrafts = "off";

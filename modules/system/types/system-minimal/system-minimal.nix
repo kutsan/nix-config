@@ -34,6 +34,7 @@ in
         sharedModule
         inputs.self.modules.darwin.default-applications
         inputs.self.modules.darwin.locale
+        inputs.self.modules.darwin.login
       ];
 
       system.systemBuilderArgs.passedChecks = builtins.concatStringsSep " " (
@@ -45,6 +46,7 @@ in
     imports = with inputs.self.modules.homeManager; [
       locale
       manual-setup
+      telemetry
       xdg-user-dirs
     ];
 

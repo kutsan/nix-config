@@ -26,7 +26,7 @@
             };
             showCommandLog = false;
             showBottomLine = false;
-            nerdFontsVersion = "3";
+            nerdFontsVersion = toString 3;
             spinner = {
               frames = [
                 "⠦"

@@ -1,3 +1,4 @@
+zstyle ':completion:*' menu no # Disable the completion menu in favor of `fzf-tab` plugin.
 # shellcheck disable=SC2016
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 # shellcheck disable=SC2016

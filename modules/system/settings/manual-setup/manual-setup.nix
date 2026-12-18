@@ -1,7 +1,10 @@
+{ inputs, ... }:
 {
   flake.modules.homeManager.manual-setup =
     { config, lib, ... }:
     let
+      moduleNames = lib.concatMap lib.attrNames (lib.attrValues inputs.self.modules);
+
       readDirectoryTree =
         path:
         let
@@ -9,7 +12,7 @@
         in
         {
           inherit name;
-          isFeature = builtins.pathExists (path + "/${name}.nix");
+          isFeature = builtins.pathExists (path + "/${name}.nix") && lib.elem name moduleNames;
           subdirectories = lib.pipe (builtins.readDir path) [
             (lib.filterAttrs (_: type: type == "directory"))
             lib.attrNames
@@ -69,7 +72,7 @@
       config = lib.mkIf (config.manualSetup != { }) {
         assertions = map (feature: {
           assertion = lib.elem feature featureNames;
-          message = "`manualSetup.${feature}` has no matching `modules/**/${feature}/${feature}.nix`";
+          message = "`manualSetup.${feature}` has no `${feature}` module in a matching `modules/**/${feature}/${feature}.nix`";
         }) (lib.attrNames config.manualSetup);
 
         xdg.dataFile."nix-config/manual-setup.md".text =

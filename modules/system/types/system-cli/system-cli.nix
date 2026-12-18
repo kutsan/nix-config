@@ -51,6 +51,8 @@ in
       lazydocker
       lazygit
       less
+      ls-colors
+      man
       mise
       npm
       pnpm
@@ -58,6 +60,7 @@ in
       rust
       seikai
       ssh
+      trash
       yazi
       zoxide
     ];

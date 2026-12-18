@@ -25,7 +25,7 @@
               # syntax=docker/sandbox-kit:3
               ${builtins.toJSON (
                 {
-                  schemaVersion = "3";
+                  schemaVersion = toString 3;
                   kind = "mixin";
                 }
                 // descriptor
@@ -43,7 +43,7 @@
         '';
 
       environmentFile = (pkgs.formats.yaml { }).generate "sbxenv.yaml" {
-        schemaVersion = "1";
+        schemaVersion = toString 1;
 
         args.agent = {
           required = true;
@@ -91,7 +91,7 @@
       config = {
         sops.secrets.sbx-github-token.sopsFile = "${inputs.self}/secrets/sbx-github-token.yaml";
 
-        home.sessionVariables.SBX_NO_TELEMETRY = "1";
+        home.sessionVariables.SBX_NO_TELEMETRY = toString true;
 
         home.file.".sbxenv.yaml".source = environmentFile;
       };
