@@ -1,12 +1,26 @@
 { inputs, ... }:
-{
-  flake.modules.darwin.sbx = {
-    homebrew.casks = [
-      "docker/tap/sbx"
-    ];
+let
+  sharedModule =
+    { lib, pkgs, ... }:
+    {
+      environment.systemPackages = [
+        (pkgs.docker-sbx.overrideAttrs (
+          lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+            # The version check runs Sbx.app inside $out, which makes macOS lock the bundle
+            # (App Management), after which Nix can't register the path.
+            doInstallCheck = false;
+          }
+        ))
+      ];
 
-    home-manager.sharedModules = [ inputs.self.modules.homeManager.sbx ];
-  };
+      nixpkgs.config.allowUnfreePackages = [ "docker-sbx" ];
+
+      home-manager.sharedModules = [ inputs.self.modules.homeManager.sbx ];
+    };
+in
+{
+  flake.modules.nixos.sbx = sharedModule;
+  flake.modules.darwin.sbx = sharedModule;
 
   flake.modules.homeManager.sbx =
     {

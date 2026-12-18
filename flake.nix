@@ -41,10 +41,6 @@
       url = "github:Homebrew/homebrew-cask";
       flake = false;
     };
-    homebrew-docker = {
-      url = "github:docker/homebrew-tap";
-      flake = false;
-    };
     homebrew-jackielii = {
       url = "github:jackielii/homebrew-tap";
       flake = false;

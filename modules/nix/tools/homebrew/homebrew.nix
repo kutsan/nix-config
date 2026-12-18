@@ -12,7 +12,6 @@
         taps = {
           "homebrew/homebrew-core" = pkgs.emptyDirectory; # Homebrew looks for it even without formulae.
           "homebrew/homebrew-cask" = inputs.homebrew-cask;
-          "docker/homebrew-tap" = inputs.homebrew-docker;
           "jackielii/homebrew-tap" = inputs.homebrew-jackielii;
         };
         extraEnv = {

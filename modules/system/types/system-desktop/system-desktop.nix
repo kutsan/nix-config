@@ -6,6 +6,8 @@
 
       fonts
       github
+      proxyman
+      sbx
       zed
     ];
 
