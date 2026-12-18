@@ -34,7 +34,7 @@ in
           "/Applications/NetNewsWire.app"
           "/Applications/GoodLinks.app"
           "/System/Applications/Music.app"
-          "/Applications/Zed.app"
+          "/Applications/Nix Apps/Zed.app"
           "${homeManagerUser.home.homeDirectory}/${homeManagerUser.targets.darwin.copyApps.directory}/Ghostty.app"
         ];
 
