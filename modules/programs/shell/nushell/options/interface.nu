@@ -1,8 +1,8 @@
-# By default Nushell prints a welcome message at every start.
+# Hide the startup banner.
 $env.config.show_banner = false
 
-# By default a completion has to start with the typed text.
+# Match completions fuzzily rather than by prefix.
 $env.config.completions.algorithm = "fuzzy"
 
-# Nushell shows a menu's marker in place of the prompt symbol while the menu is open.
+# Hide the marker that an open menu adds to the prompt.
 $env.config.menus = $env.config.menus | update marker ""

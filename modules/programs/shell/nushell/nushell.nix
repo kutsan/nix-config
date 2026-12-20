@@ -3,8 +3,7 @@ let
   vendorAutoloadFolder = "/share/nushell/vendor/autoload";
 
   sharedModule = {
-    # Packages ship their Nushell completions in this folder, and Nushell loads them from the
-    # profiles.
+    # Link packaged Nushell completions into the profiles, where Nushell loads them.
     environment.pathsToLink = [ vendorAutoloadFolder ];
 
     home-manager.sharedModules = [ inputs.self.modules.homeManager.nushell ];
@@ -32,8 +31,8 @@ in
       inherit (config.systemConstants.primaryUser) username;
       inherit (config.home-manager.users.${username}) home xdg;
 
-      # macOS starts the login shell without the XDG variables, and Nushell picks its folders
-      # before it reads any config.
+      # macOS starts login shells without XDG variables, and Nushell resolves its folders before
+      # reading any config.
       nushell = pkgs.symlinkJoin {
         inherit (pkgs.nushell) name passthru;
         paths = [ pkgs.nushell ];
@@ -83,7 +82,7 @@ in
       programs.nushell = {
         enable = true;
 
-        # The system module installs nushell, so the profile doesn't need a second copy.
+        # The system module installs Nushell.
         package = null;
 
         extraConfig = lib.concatMapStrings (file: "source ${file}\n") (

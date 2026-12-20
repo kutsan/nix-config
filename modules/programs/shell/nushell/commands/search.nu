@@ -1,2 +1,2 @@
-# Colour the matches when grep prints to the terminal.
+# Highlight matches in terminal output.
 alias grep = ^grep --color=auto

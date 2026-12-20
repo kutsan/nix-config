@@ -1,6 +1,6 @@
 $env.config.keybindings ++= [
 	# Insert Mode
-	# Ctrl-F accepts the suggestion like the right arrow, and otherwise moves the cursor.
+	# Ctrl-F accepts the suggestion, or moves the cursor right.
 	{
 		name: forward_char
 		modifier: control
@@ -14,7 +14,7 @@ $env.config.keybindings ++= [
 			]
 		}
 	}
-	# By default no key deletes back to the start of the line.
+	# Ctrl-U deletes to the start of the line.
 	{
 		name: backward_kill_line
 		modifier: control
@@ -22,9 +22,23 @@ $env.config.keybindings ++= [
 		mode: vi_insert
 		event: {edit: cutfromlinestart}
 	}
+	# Tab opens the completion menu with descriptions.
+	{
+		name: ide_completion_menu
+		modifier: none
+		keycode: tab
+		mode: vi_insert
+		event: {
+			until: [
+				{send: menu, name: ide_completion_menu}
+				{send: menunext}
+				{edit: complete}
+			]
+		}
+	}
 
 	# Normal Mode
-	# By default `j` and `k` walk the history.
+	# `j` and `k` move between lines, not through the history.
 	{
 		name: down_line
 		modifier: none
