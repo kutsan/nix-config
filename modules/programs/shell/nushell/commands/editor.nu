@@ -1,5 +1,9 @@
 # Open the terminal editor.
-alias e = ^$env.EDITOR
+def --wrapped e [...arguments: string]: nothing -> nothing {
+	^$env.EDITOR ...$arguments
+}
 
 # Open the graphical editor.
-alias ge = ^$env.GUI_EDITOR
+def --wrapped ge [...arguments: string]: nothing -> nothing {
+	^$env.GUI_EDITOR ...$arguments
+}

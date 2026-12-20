@@ -13,6 +13,11 @@
 
         character.success_symbol = "[❯](bright-white)";
 
+        directory = {
+          truncation_length = 0;
+          truncate_to_repo = false;
+        };
+
         nix_shell = {
           format = "([$name]($style) )";
           style = "bright-black";

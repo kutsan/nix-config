@@ -1,3 +1,6 @@
+# Distinguish key combinations that the legacy encoding reports alike.
+$env.config.use_kitty_protocol = true
+
 $env.config.keybindings ++= [
 	# Insert Mode
 	# Ctrl-F accepts the suggestion, or moves the cursor right.
