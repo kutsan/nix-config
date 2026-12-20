@@ -1,24 +1,10 @@
 { inputs, ... }:
-let
-  sharedModule =
-    { config, ... }:
-    {
-      environment.systemPackages = [
-        config.home-manager.users.${config.systemConstants.primaryUser.username}.programs.neovim.finalPackage
-      ];
-
-      home-manager.sharedModules = [ inputs.self.modules.homeManager.neovim ];
-    };
-in
 {
   perSystem =
     { pkgs, ... }:
     {
       luaTypeDefinitions.VIMRUNTIME = "${pkgs.neovim-unwrapped}/share/nvim/runtime";
     };
-
-  flake.modules.nixos.neovim = sharedModule;
-  flake.modules.darwin.neovim = sharedModule;
 
   flake.modules.homeManager.neovim =
     {
@@ -44,6 +30,7 @@ in
             destination = "/lua/user/nix/values.lua";
             text = "return ${
               lib.generators.toLua { } {
+                shell = lib.getExe pkgs.dash;
                 edit_prediction_model = {
                   name =
                     let

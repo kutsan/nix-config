@@ -1,0 +1,21 @@
+[groups]
+adopt-nu-syntax = "error"
+annotate-types = "error"
+catch-runtime-failures = "error"
+document-interfaces = "error"
+follow-naming-conventions = "error"
+format-whitespace = "error"
+forward-parser-diagnostics = "error"
+isolate-side-effects = "error"
+migrate-deprecated-syntax = "error"
+parse-structured-data = "error"
+pipe-instead-of-loop = "error"
+reduce-complexity = "error"
+remove-dead-code = "error"
+replace-external-tools = "error"
+stream-in-process = "error"
+translate-bash-syntax = "error"
+
+[rules]
+normalize_pasted_whitespace = "off"
+remove_hat_not_builtin = "off"  # Conflicts with `add_hat_external_commands`, and nu-lint doesn't start with both on.

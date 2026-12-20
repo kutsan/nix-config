@@ -1,13 +1,7 @@
-let
-  sharedModule =
+{
+  flake.modules.homeManager.tokei =
     { pkgs, ... }:
     {
-      environment.systemPackages = with pkgs; [
-        tokei
-      ];
+      home.packages = [ pkgs.tokei ];
     };
-in
-{
-  flake.modules.nixos.tokei = sharedModule;
-  flake.modules.darwin.tokei = sharedModule;
 }

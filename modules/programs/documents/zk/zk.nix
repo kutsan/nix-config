@@ -1,13 +1,9 @@
-let
-  sharedModule =
-    { pkgs, ... }:
-    {
-      environment.systemPackages = with pkgs; [
-        zk
-      ];
-    };
-in
 {
-  flake.modules.nixos.zk = sharedModule;
-  flake.modules.darwin.zk = sharedModule;
+  flake.modules.homeManager.zk =
+    { lib, pkgs, ... }:
+    {
+      programs.zk.enable = true;
+
+      home.sessionVariables.ZK_SHELL = lib.getExe pkgs.dash;
+    };
 }

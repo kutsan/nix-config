@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 # shellcheck disable=SC1091,SC1090
 
 set -o errexit -o nounset -o pipefail

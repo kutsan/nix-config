@@ -1,13 +1,7 @@
-let
-  sharedModule =
+{
+  flake.modules.homeManager.nmap =
     { pkgs, ... }:
     {
-      environment.systemPackages = with pkgs; [
-        nmap
-      ];
+      home.packages = [ pkgs.nmap ];
     };
-in
-{
-  flake.modules.nixos.nmap = sharedModule;
-  flake.modules.darwin.nmap = sharedModule;
 }

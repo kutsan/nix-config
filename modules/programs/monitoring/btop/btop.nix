@@ -1,13 +1,5 @@
-let
-  sharedModule =
-    { pkgs, ... }:
-    {
-      environment.systemPackages = with pkgs; [
-        btop
-      ];
-    };
-in
 {
-  flake.modules.nixos.btop = sharedModule;
-  flake.modules.darwin.btop = sharedModule;
+  flake.modules.homeManager.btop = {
+    programs.btop.enable = true;
+  };
 }

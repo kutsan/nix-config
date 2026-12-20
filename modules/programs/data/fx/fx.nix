@@ -1,13 +1,7 @@
-let
-  sharedModule =
+{
+  flake.modules.homeManager.fx =
     { pkgs, ... }:
     {
-      environment.systemPackages = with pkgs; [
-        fx
-      ];
+      home.packages = [ pkgs.fx ];
     };
-in
-{
-  flake.modules.nixos.fx = sharedModule;
-  flake.modules.darwin.fx = sharedModule;
 }

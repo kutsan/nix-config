@@ -3,10 +3,6 @@ let
   poisonbloom = inputs.poisonbloom.lib.themes.ghostty;
 in
 {
-  flake.modules.darwin.ghostty = {
-    home-manager.sharedModules = [ inputs.self.modules.homeManager.ghostty ];
-  };
-
   flake.modules.homeManager.ghostty =
     {
       config,
@@ -21,7 +17,6 @@ in
       programs.ghostty = {
         enable = true;
         package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin pkgs.ghostty-bin;
-        enableZshIntegration = false;
 
         settings = {
           # Font families

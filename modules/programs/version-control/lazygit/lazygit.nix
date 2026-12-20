@@ -1,9 +1,24 @@
 {
   flake.modules.homeManager.lazygit =
-    { config, lib, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       programs.lazygit = {
         enable = true;
+
+        # lazygit runs its sh commands in the shell from `SHELL` and has no setting for it.
+        package = pkgs.symlinkJoin {
+          inherit (pkgs.lazygit) name meta;
+          paths = [ pkgs.lazygit ];
+          nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
+          postBuild = ''
+            wrapProgram "$out/bin/lazygit" --set SHELL ${lib.getExe pkgs.dash}
+          '';
+        };
 
         settings = {
           gui = {

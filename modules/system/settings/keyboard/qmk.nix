@@ -1,7 +1,6 @@
-{ inputs, ... }:
 {
-  flake.modules.darwin.qmk = {
-    home-manager.sharedModules = [ inputs.self.modules.homeManager.qmk ];
+  flake.modules.nixos.qmk = {
+    hardware.keyboard.qmk.enable = true;
   };
 
   flake.modules.homeManager.qmk =

@@ -1,13 +1,7 @@
-let
-  sharedModule =
+{
+  flake.modules.homeManager.devcontainer =
     { pkgs, ... }:
     {
-      environment.systemPackages = with pkgs; [
-        devcontainer
-      ];
+      home.packages = [ pkgs.devcontainer ];
     };
-in
-{
-  flake.modules.nixos.devcontainer = sharedModule;
-  flake.modules.darwin.devcontainer = sharedModule;
 }

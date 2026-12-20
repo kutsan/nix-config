@@ -1,13 +1,7 @@
-let
-  sharedModule =
+{
+  flake.modules.homeManager.trippy =
     { pkgs, ... }:
     {
-      environment.systemPackages = with pkgs; [
-        trippy
-      ];
+      home.packages = [ pkgs.trippy ];
     };
-in
-{
-  flake.modules.nixos.trippy = sharedModule;
-  flake.modules.darwin.trippy = sharedModule;
 }

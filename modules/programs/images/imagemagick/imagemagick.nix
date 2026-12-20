@@ -1,13 +1,7 @@
-let
-  sharedModule =
+{
+  flake.modules.homeManager.imagemagick =
     { pkgs, ... }:
     {
-      environment.systemPackages = with pkgs; [
-        imagemagick
-      ];
+      home.packages = [ pkgs.imagemagick ];
     };
-in
-{
-  flake.modules.nixos.imagemagick = sharedModule;
-  flake.modules.darwin.imagemagick = sharedModule;
 }

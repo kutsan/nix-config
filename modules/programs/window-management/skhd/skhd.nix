@@ -9,13 +9,23 @@
   };
 
   flake.modules.homeManager.skhd =
-    { osConfig, pkgs, ... }:
     {
-      manualSetup.skhd = [ "Run `skhd --start-service`." ];
+      lib,
+      osConfig,
+      pkgs,
+      ...
+    }:
+    {
+      manualSetup.skhd = [ "Run `${osConfig.homebrew.prefix}/bin/skhd --start-service`." ];
 
       xdg.configFile.skhd = {
         source = pkgs.linkFarm "skhd-config" {
-          skhdrc = ./skhdrc;
+          skhdrc = pkgs.concatText "skhdrc" [
+            (pkgs.writeText "skhdrc-shell" ''
+              .shell "${lib.getExe pkgs.dash}"
+            '')
+            ./skhdrc
+          ];
           config = ./config;
         };
         onChange = ''

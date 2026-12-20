@@ -1,13 +1,7 @@
-let
-  sharedModule =
+{
+  flake.modules.homeManager.google-cloud-sql-proxy =
     { pkgs, ... }:
     {
-      environment.systemPackages = with pkgs; [
-        google-cloud-sql-proxy
-      ];
+      home.packages = [ pkgs.google-cloud-sql-proxy ];
     };
-in
-{
-  flake.modules.nixos.google-cloud-sql-proxy = sharedModule;
-  flake.modules.darwin.google-cloud-sql-proxy = sharedModule;
 }

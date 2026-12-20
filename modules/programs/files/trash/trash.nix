@@ -5,6 +5,7 @@
       # macOS comes with its own `trash` command.
       home.packages = lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.trash-cli;
 
-      home.shellAliases.rm = "trash";
+      programs.zsh.shellAliases.rm = "trash";
+      programs.nushell.shellAliases.rm = "rm --trash";
     };
 }

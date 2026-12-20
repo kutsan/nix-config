@@ -1,19 +1,4 @@
-{ inputs, ... }:
-let
-  sharedModule =
-    { pkgs, ... }:
-    {
-      environment.systemPackages = with pkgs; [
-        git
-      ];
-
-      home-manager.sharedModules = [ inputs.self.modules.homeManager.git ];
-    };
-in
 {
-  flake.modules.nixos.git = sharedModule;
-  flake.modules.darwin.git = sharedModule;
-
   flake.modules.homeManager.git =
     {
       config,
@@ -31,7 +16,6 @@ in
     {
       programs.git = {
         enable = true;
-        package = null;
 
         signing = {
           format = "ssh";

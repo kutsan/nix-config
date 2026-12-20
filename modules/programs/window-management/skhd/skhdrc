@@ -1,5 +1,3 @@
-.shell "/bin/dash"
-
 .path "/run/current-system/sw/bin"
 
 .load "config/aliases.skhd"

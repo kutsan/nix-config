@@ -40,6 +40,7 @@
           "--no-bold"
           "--bind=ctrl-f:half-page-down"
           "--bind=ctrl-b:half-page-up"
+          "--with-shell='${lib.getExe pkgs.dash} -c'"
         ];
       };
 

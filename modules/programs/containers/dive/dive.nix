@@ -1,13 +1,7 @@
-let
-  sharedModule =
+{
+  flake.modules.homeManager.dive =
     { pkgs, ... }:
     {
-      environment.systemPackages = with pkgs; [
-        dive
-      ];
+      home.packages = [ pkgs.dive ];
     };
-in
-{
-  flake.modules.nixos.dive = sharedModule;
-  flake.modules.darwin.dive = sharedModule;
 }

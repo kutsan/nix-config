@@ -32,9 +32,8 @@ in
     {
       imports = [
         sharedModule
-        inputs.self.modules.darwin.default-applications
+        inputs.self.modules.darwin.determinate
         inputs.self.modules.darwin.locale
-        inputs.self.modules.darwin.login
       ];
 
       system.systemBuilderArgs.passedChecks = builtins.concatStringsSep " " (

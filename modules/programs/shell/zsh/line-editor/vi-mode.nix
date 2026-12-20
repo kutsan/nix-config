@@ -13,8 +13,6 @@
     zsh.keyBindings = {
       # Insert Mode
       viins = {
-        "^K" = "up-history";
-        "^J" = "down-history";
         "^P" = "up-history";
         "^N" = "down-history";
         "^F" = "vi-forward-char";

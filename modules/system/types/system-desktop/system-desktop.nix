@@ -5,9 +5,8 @@
       system-cli
 
       fonts
-      github
       proxyman
-      sbx
+      qmk
       zed
     ];
 
@@ -30,14 +29,12 @@
       blender
       claude
       datagrip
+      default-applications
       desktop-environment
       discord
-      docker-desktop
       figma
       file-manager
       fonts
-      ghostty
-      github
       goodlinks
       google-chrome
       hand-mirror
@@ -49,16 +46,13 @@
       keyboard
       ledger-wallet
       mas
-      mole-cleaner
       neodisk
       netnewswire
       obs
       orcaslicer
       parachute-backup
       proxyman
-      qmk
       rex
-      sbx
       screenshots
       sf-symbols
       sketchybar
@@ -97,6 +91,8 @@
 
   flake.modules.homeManager.system-desktop = {
     imports = with inputs.self.modules.homeManager; [
+      ghostty
+      qmk
       wallpapers
     ];
 

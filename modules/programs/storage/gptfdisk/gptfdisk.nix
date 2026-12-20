@@ -1,13 +1,7 @@
-let
-  sharedModule =
+{
+  flake.modules.homeManager.gptfdisk =
     { pkgs, ... }:
     {
-      environment.systemPackages = with pkgs; [
-        gptfdisk
-      ];
+      home.packages = [ pkgs.gptfdisk ];
     };
-in
-{
-  flake.modules.nixos.gptfdisk = sharedModule;
-  flake.modules.darwin.gptfdisk = sharedModule;
 }

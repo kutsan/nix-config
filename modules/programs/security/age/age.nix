@@ -1,13 +1,7 @@
-let
-  sharedModule =
+{
+  flake.modules.homeManager.age =
     { pkgs, ... }:
     {
-      environment.systemPackages = with pkgs; [
-        age
-      ];
+      home.packages = [ pkgs.age ];
     };
-in
-{
-  flake.modules.nixos.age = sharedModule;
-  flake.modules.darwin.age = sharedModule;
 }

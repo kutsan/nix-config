@@ -1,9 +1,7 @@
 {
-  flake.modules.darwin.mole-cleaner =
+  flake.modules.homeManager.mole-cleaner =
     { pkgs, ... }:
     {
-      environment.systemPackages = with pkgs; [
-        mole-cleaner
-      ];
+      home.packages = [ pkgs.mole-cleaner ];
     };
 }

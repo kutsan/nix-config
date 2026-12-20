@@ -1,13 +1,7 @@
-let
-  sharedModule =
+{
+  flake.modules.homeManager.ffmpeg =
     { pkgs, ... }:
     {
-      environment.systemPackages = with pkgs; [
-        ffmpeg
-      ];
+      home.packages = [ pkgs.ffmpeg ];
     };
-in
-{
-  flake.modules.nixos.ffmpeg = sharedModule;
-  flake.modules.darwin.ffmpeg = sharedModule;
 }

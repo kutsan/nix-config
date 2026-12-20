@@ -1,13 +1,7 @@
-let
-  sharedModule =
+{
+  flake.modules.homeManager.exiftool =
     { pkgs, ... }:
     {
-      environment.systemPackages = with pkgs; [
-        exiftool
-      ];
+      home.packages = [ pkgs.exiftool ];
     };
-in
-{
-  flake.modules.nixos.exiftool = sharedModule;
-  flake.modules.darwin.exiftool = sharedModule;
 }

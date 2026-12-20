@@ -1,0 +1,23 @@
+{
+  flake.modules.homeManager.starship = {
+    programs.starship = {
+      enable = true;
+
+      # Zsh has its own prompt.
+      enableZshIntegration = false;
+
+      presets = [ "pure-preset" ];
+
+      settings = {
+        format = "$username$hostname$directory$git_branch$git_state$git_status$cmd_duration$line_break$python$nix_shell$character";
+
+        character.success_symbol = "[❯](bright-white)";
+
+        nix_shell = {
+          format = "([$name]($style) )";
+          style = "bright-black";
+        };
+      };
+    };
+  };
+}
