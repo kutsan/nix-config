@@ -1,0 +1,13 @@
+diff --git a/src/unix.rs b/src/unix.rs
+index 5c8672cabea5..5140b2381749 100644
+--- a/src/unix.rs
++++ b/src/unix.rs
+@@ -449,7 +449,7 @@ pub fn poll_impl(pfd: &mut [pollfd], duration: Option<Duration>) -> Result<usize
+             pfd.as_mut_ptr(),
+             pfd.len() as _,
+             duration
+-                .map(|wait| wait.as_millis() as libc::c_int)
++                .map(|wait| wait.as_micros().div_ceil(1000) as libc::c_int)
+                 .unwrap_or(-1),
+         )
+     };

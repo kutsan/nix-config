@@ -15,9 +15,9 @@ in
     {
       imports = [ sharedModule ];
 
-      environment.systemPackages = [ pkgs.nushell ];
-      environment.shells = [ pkgs.nushell ];
-      users.users.${config.systemConstants.primaryUser.username}.shell = pkgs.nushell;
+      environment.systemPackages = [ pkgs.local.nushell ];
+      environment.shells = [ pkgs.local.nushell ];
+      users.users.${config.systemConstants.primaryUser.username}.shell = pkgs.local.nushell;
     };
 
   flake.modules.darwin.nushell =
@@ -34,8 +34,8 @@ in
       # macOS starts login shells without XDG variables, and Nushell resolves its folders before
       # reading any config.
       nushell = pkgs.symlinkJoin {
-        inherit (pkgs.nushell) name passthru;
-        paths = [ pkgs.nushell ];
+        inherit (pkgs.local.nushell) name passthru;
+        paths = [ pkgs.local.nushell ];
         nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
         postBuild = ''
           wrapProgram "$out/bin/nu" \
@@ -94,7 +94,7 @@ in
         (pkgs.runCommand "check-nushell-config"
           {
             nativeBuildInputs = with pkgs; [
-              nushell
+              local.nushell
               writableTmpDirAsHomeHook
             ];
           }
