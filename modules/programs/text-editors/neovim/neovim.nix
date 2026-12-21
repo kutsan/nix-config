@@ -114,6 +114,10 @@
           shellcheck
           shfmt
 
+          # Nushell
+          nu-lint
+          nufmt
+
           # Lua
           local.lua-3p-language-servers
           lua-language-server

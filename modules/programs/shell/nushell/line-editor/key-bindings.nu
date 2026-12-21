@@ -17,6 +17,14 @@ $env.config.keybindings ++= [
 			]
 		}
 	}
+	# Ctrl-Alt-F accepts the next word of the suggestion.
+	{
+		name: forward_word
+		modifier: control_alt
+		keycode: char_f
+		mode: vi_insert
+		event: {send: historyhintwordcomplete}
+	}
 	# Ctrl-U deletes to the start of the line.
 	{
 		name: backward_kill_line

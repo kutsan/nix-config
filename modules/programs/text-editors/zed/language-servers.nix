@@ -1,6 +1,11 @@
 {
   flake.modules.homeManager.zed =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       javascriptLanguageServers = [
         "typescript-ls"
@@ -81,6 +86,18 @@
           bash-language-server.binary = {
             path = lib.getExe pkgs.bash-language-server;
             arguments = [ "start" ];
+          };
+
+          # Nushell
+          nu.binary = {
+            path = lib.getExe pkgs.local.nushell;
+            arguments = [ "--lsp" ];
+            # macOS starts apps without XDG variables, and Nushell then looks for its config elsewhere.
+            env.XDG_CONFIG_HOME = config.xdg.configHome;
+          };
+          nu-lint.binary = {
+            path = lib.getExe pkgs.nu-lint;
+            arguments = [ "lsp" ];
           };
 
           # Lua

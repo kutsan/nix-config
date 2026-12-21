@@ -11,6 +11,10 @@ vim.lsp.enable({
 	-- Shell
 	'bashls',
 
+	-- Nushell
+	'nushell',
+	'nu_lint',
+
 	-- Lua
 	'lua_ls',
 	'selene3p_ls',

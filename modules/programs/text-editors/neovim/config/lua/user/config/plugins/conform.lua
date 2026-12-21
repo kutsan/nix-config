@@ -1,4 +1,5 @@
 local conform = require('conform')
+local util = require('conform.util')
 
 local opts = {
 	formatters_by_ft = {
@@ -17,12 +18,17 @@ local opts = {
 		sh = { 'shfmt' },
 		bash = { 'shfmt' },
 		zsh = { 'shfmt' },
+		nu = { 'nufmt' },
 		python = { 'ruff_format' },
 		nix = { 'nixfmt' },
 	},
 	formatters = {
 		nixfmt = {
 			args = { '--filename', '$FILENAME', '-' },
+		},
+		nufmt = {
+			-- nufmt reads `nufmt.nuon` from its working directory, not from the file's.
+			cwd = util.root_file({ 'nufmt.nuon' }),
 		},
 	},
 	format_on_save = {

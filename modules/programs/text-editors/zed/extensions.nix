@@ -32,6 +32,8 @@ in
         "lua"
         "markdown-oxide"
         "nix"
+        "nu"
+        "nu-lint"
         "rumdl"
         "stylelint"
         "symbols"

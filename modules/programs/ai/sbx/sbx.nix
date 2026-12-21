@@ -73,7 +73,8 @@ in
         kits = [
           "docker.io/sbx/git-identity:1.0.0@sha256:3f8eff6e6c9129c9a491abecfd828896d167e5572e9abd3521d54ad381685b3a"
           "docker.io/sbx/git-ssh-sign:1.0.4@sha256:4525b226a253a07a230823d6ae627488d0a2d1e9c6170f57821572bf788e701c"
-          "docker.io/sbx/\${{ env.args.agent }}-acp:latest"
+          "docker.io/sbx/neovim:0.12.5@sha256:07c7fe45073774d270e88abb8a9b14492876ac7d526d04c5eec19a1e7c192a1a"
+          "docker.io/sbx/claude-acp:0.119.0@sha256:c165fb0a803d489def184b80824a308cf29bd568c1e29b8a01fa35b7c6b3d985"
         ]
         ++ lib.mapAttrsToList (kitName: kit: "${mkKitDirectory kitName kit}/${kitName}") config.sbx.kits;
 

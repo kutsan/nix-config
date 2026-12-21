@@ -16,6 +16,7 @@
         "^P" = "up-history";
         "^N" = "down-history";
         "^F" = "vi-forward-char";
+        "^[^F" = "vi-forward-word";
         "^U" = "backward-kill-line";
         "^?" = "backward-delete-char";
         "^[[3~" = "delete-char";

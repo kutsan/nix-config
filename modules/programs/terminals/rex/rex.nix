@@ -8,6 +8,8 @@
       environment.systemPackages = [ pkgs.local.rex-terminal ];
 
       system.defaults.CustomUserPreferences."com.superlogical.rex" = {
+        RexAppUpdateAutomation = "notify";
+        SUAutomaticallyUpdate = false;
         SUEnableAutomaticChecks = false;
         "Workspace.terminalFontName" =
           builtins.head
@@ -22,8 +24,10 @@
         "Workspace.tabStyle" = "vertical";
         "Workspace.tabBarEdge" = "bottom";
         "Workspace.toolbarBehavior" = "onHover";
+        "Workspace.paneDensity" = "compact";
         "Workspace.paneHeaderVisibility" = "onHover";
         "Workspace.showsPaneHeaders" = false;
+        "Workspace.shellIconTheme" = "themed";
       };
 
       home-manager.sharedModules = [ inputs.self.modules.homeManager.rex ];

@@ -14,4 +14,5 @@ $env.config.color_config = $env.config.color_config | merge (
 	| transpose --header-row --as-record
 )
 
-$env.config.color_config.shape_garbage.attr = "n"
+# Show errors as red text, without the background.
+$env.config.color_config.shape_garbage = "red"

@@ -1,5 +1,10 @@
 { pkgs }:
-pkgs.nushell.overrideAttrs (previousAttrs: {
+let
+  nushell = pkgs.nushell.override {
+    additionalFeatures = features: features ++ [ "system-clipboard" ];
+  };
+in
+nushell.overrideAttrs (previousAttrs: {
   version = "0.118.0";
   src = previousAttrs.src.override { hash = "sha256-DdOtEMsPtjeKjaywPPIncMerh2obOda1AKGTJFK92Kc="; };
   cargoHash = "sha256-1qEJoOjA+OjSn6dMWnyIjbCkl91citQjCDz7XL4jvfY=";

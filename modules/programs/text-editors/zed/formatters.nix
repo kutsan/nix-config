@@ -35,6 +35,10 @@
             "-"
           ];
         };
+        Nu.formatter.external = {
+          command = lib.getExe pkgs.nufmt;
+          arguments = [ "--stdin" ];
+        };
         "Shell Script".formatter.external = {
           command = lib.getExe pkgs.shfmt;
           arguments = [

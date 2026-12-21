@@ -1,5 +1,49 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 let
+  darwinModifiers = {
+    ctrl = 262144;
+    option = 524288;
+    cmd = 1048576;
+  };
+
+  darwinKeys = {
+    d = {
+      character = 100;
+      code = 2;
+    };
+    m = {
+      character = 109;
+      code = 46;
+    };
+    space = {
+      character = 32;
+      code = 49;
+    };
+    escape = {
+      character = 65535;
+      code = 53;
+    };
+  };
+
+  darwinShortcut =
+    { keys, enabled }:
+    let
+      names = lib.splitString "+" keys;
+      key = darwinKeys.${lib.last names};
+      modifiers = lib.foldl' (sum: name: sum + darwinModifiers.${name}) 0 (lib.init names);
+    in
+    {
+      inherit enabled;
+      value = {
+        parameters = [
+          key.character
+          key.code
+          modifiers
+        ];
+        type = "standard";
+      };
+    };
+
   darwinSystemDefaults = {
     NSGlobalDomain.AppleKeyboardUIMode = 2;
     hitoolbox.AppleFnUsageType = "Do Nothing";
@@ -23,56 +67,30 @@ let
       };
 
       "com.apple.symbolichotkeys".AppleSymbolicHotKeys = {
-        # Dock > Turn Dock hiding on/off, Cmd + Option + D
-        "52" = {
+        # Dock > Turn Dock hiding on/off
+        "52" = darwinShortcut {
+          keys = "cmd+option+d";
           enabled = false;
-          value = {
-            parameters = [
-              100
-              2
-              1572864
-            ];
-            type = "standard";
-          };
         };
-
-        # Input Sources > Select the previous input source, Ctrl + Space
-        "60" = {
+        # Input Sources > Select the previous input source
+        "60" = darwinShortcut {
+          keys = "ctrl+space";
           enabled = false;
-          value = {
-            parameters = [
-              32
-              49
-              262144
-            ];
-            type = "standard";
-          };
         };
-
-        # Input Sources > Select next source in Input menu, Ctrl + Option + Space
-        "61" = {
+        # Input Sources > Select next source in Input menu
+        "61" = darwinShortcut {
+          keys = "ctrl+option+space";
           enabled = false;
-          value = {
-            parameters = [
-              32
-              49
-              786432
-            ];
-            type = "standard";
-          };
         };
-
-        # Cmd + M
-        "233" = {
+        # Windows > Minimize
+        "233" = darwinShortcut {
+          keys = "cmd+m";
           enabled = false;
-          value = {
-            parameters = [
-              109
-              46
-              1048576
-            ];
-            type = "standard";
-          };
+        };
+        # Mission Control > Game Overlay
+        "260" = darwinShortcut {
+          keys = "cmd+escape";
+          enabled = false;
         };
       };
     };

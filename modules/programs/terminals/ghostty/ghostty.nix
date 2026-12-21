@@ -21,9 +21,6 @@ in
         settings = {
           # Font families
           font-family = monospaceFont;
-          font-family-bold = monospaceFont;
-          font-family-italic = monospaceFont;
-          font-family-bold-italic = monospaceFont;
           window-title-font-family = monospaceFont;
 
           # Font size in points
@@ -56,7 +53,7 @@ in
           window-padding-balance = true;
 
           # Cursor
-          adjust-cursor-height = 17;
+          adjust-cursor-height = "35%";
           adjust-cursor-thickness = 5;
 
           # Colors
@@ -69,11 +66,6 @@ in
           mouse-hide-while-typing = true;
           macos-option-as-alt = "left";
 
-          # Quick terminal
-          quick-terminal-position = "center";
-          quick-terminal-size = "70%,90%";
-          quick-terminal-animation-duration = 0;
-
           # macOS settings
           macos-titlebar-style = "hidden";
           auto-update = "off";
@@ -85,7 +77,6 @@ in
 
           keybind = [
             # Common keybindings
-            "performable:super+c=copy_to_clipboard"
             "super+shift+;=toggle_command_palette"
 
             # Prompt navigation keybindings
@@ -95,8 +86,8 @@ in
             # Split navigation keybindings
             "super+z=toggle_split_zoom"
             "super+h=goto_split:left"
-            "super+j=goto_split:bottom"
-            "super+k=goto_split:top"
+            "super+j=goto_split:down"
+            "super+k=goto_split:up"
             "super+l=goto_split:right"
 
             # Split management keybindings
@@ -122,6 +113,29 @@ in
             "resize/escape=deactivate_key_table"
             "resize/catch_all=ignore"
             "super+r=activate_key_table:resize"
+
+            # Scrollback navigation keybindings
+            "scrollback/j=scroll_page_lines:1"
+            "scrollback/k=scroll_page_lines:-1"
+            "scrollback/d=scroll_page_fractional:0.5"
+            "scrollback/u=scroll_page_fractional:-0.5"
+            "scrollback/ctrl+d=scroll_page_fractional:0.5"
+            "scrollback/ctrl+u=scroll_page_fractional:-0.5"
+            "scrollback/f=scroll_page_down"
+            "scrollback/b=scroll_page_up"
+            "scrollback/g>g=scroll_to_top"
+            "scrollback/shift+g=scroll_to_bottom"
+            "scrollback/[=jump_to_prompt:-1"
+            "scrollback/]=jump_to_prompt:1"
+            "scrollback/slash=start_search"
+            "scrollback/n=navigate_search:next"
+            "scrollback/shift+n=navigate_search:previous"
+            "scrollback/super+c=copy_to_clipboard"
+            "scrollback/escape=deactivate_key_table"
+            "scrollback/q=deactivate_key_table"
+            "scrollback/i=deactivate_key_table"
+            "scrollback/catch_all=ignore"
+            "super+escape=activate_key_table:scrollback"
 
             # Disable default keybindings
             "super+shift+d=ignore"

@@ -51,6 +51,8 @@ in
 
     home.stateVersion = "26.11";
 
+    nix.registry.nixpkgs.flake = inputs.nixpkgs;
+
     xdg.enable = true;
     xdg.localBinInPath = true;
   };
