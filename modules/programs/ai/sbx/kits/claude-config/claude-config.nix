@@ -5,9 +5,11 @@
       settings = {
         model = "opus";
         effortLevel = "xhigh";
+        autoCompactWindow = 1000000;
         tui = "fullscreen";
         theme = "auto";
         editorMode = "vim";
+        timeFormat = "24-hour";
 
         attribution = {
           commit = "";

@@ -4,7 +4,12 @@ let
 in
 {
   flake.modules.homeManager.bat =
-    { lib, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       programs.bat = {
         enable = true;
@@ -19,5 +24,20 @@ in
           file = "${name}.tmTheme";
         });
       };
+
+      home.checks = [
+        (pkgs.runCommand "check-bat-config"
+          {
+            nativeBuildInputs = [
+              config.programs.bat.package
+              pkgs.writableTmpDirAsHomeHook
+            ];
+          }
+          ''
+            echo x | BAT_CONFIG_PATH=${config.xdg.configFile."bat/config".source} bat > /dev/null
+            touch -- "$out"
+          ''
+        )
+      ];
     };
 }

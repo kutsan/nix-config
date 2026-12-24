@@ -6,7 +6,13 @@
         enable = true;
 
         settings = {
-          logo.type = "small";
+          logo = {
+            type = "small";
+            padding = {
+              top = 1;
+              left = 2;
+            };
+          };
 
           display = {
             separator = "  ";
@@ -15,6 +21,7 @@
           };
 
           modules = [
+            "break"
             {
               type = "os";
               key = "os";
@@ -32,8 +39,16 @@
               key = "shell";
             }
             {
+              type = "editor";
+              key = "editor";
+            }
+            {
               type = "terminal";
               key = "term";
+            }
+            {
+              type = "terminalfont";
+              key = "font";
             }
             {
               type = "wm";
