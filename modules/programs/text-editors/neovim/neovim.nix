@@ -173,10 +173,7 @@ in
         ];
       };
 
-      xdg.configFile.nvim.source = lib.fileset.toSource {
-        root = ./config;
-        fileset = lib.fileset.fileFilter (file: !lib.hasPrefix "." file.name) ./config;
-      };
+      xdg.configFile.nvim.source = ./config;
 
       home.checks = [
         (pkgs.runCommand "check-neovim-config"
