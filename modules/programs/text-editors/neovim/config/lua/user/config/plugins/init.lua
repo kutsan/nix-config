@@ -13,7 +13,6 @@ vim.g.loaded_remote_plugins = true
 local plugins = {
 	-- Completion & Tooling
 	{ 'blink_cmp' },
-	{ 'schema_store' },
 	{ 'conform' },
 
 	-- Git
@@ -24,7 +23,6 @@ local plugins = {
 	{ 'bufferline', requires = { 'mini_icons' } },
 	{ 'flash' },
 	{ 'neo_tree', requires = { 'mini_icons' } },
-	{ 'scope' },
 
 	-- Search & Replace
 	{ 'grug_far' },
@@ -35,12 +33,11 @@ local plugins = {
 
 	-- Visual
 	{ 'mini_icons' },
-	{ 'highlight_colors' },
 	{ 'indent_blankline' },
+	{ 'mini_hipatterns' },
 	{ 'mini_indentscope' },
 	{ 'render_markdown' },
 	{ 'snacks' },
-	{ 'tiny_cmdline', requires = { 'blink_cmp' } },
 
 	-- AI
 	{ 'cursortab' },

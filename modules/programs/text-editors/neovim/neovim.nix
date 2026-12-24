@@ -10,13 +10,11 @@ let
       nvim-treesitter.withAllGrammars
       nvim-treesitter-context
       nvim-treesitter-textobjects
-      nvim-ts-autotag
 
       # Completion & Tooling
       blink-cmp
       conform-nvim
       nvim-lspconfig
-      SchemaStore-nvim
 
       # Git
       codediff-nvim
@@ -26,7 +24,6 @@ let
       bufferline-nvim
       flash-nvim
       neo-tree-nvim
-      scope-nvim
 
       # Search & Replace
       grug-far-nvim
@@ -37,12 +34,11 @@ let
 
       # Visual
       indent-blankline-nvim
+      mini-hipatterns
       mini-icons
       mini-indentscope
-      nvim-highlight-colors
       render-markdown-nvim
       snacks-nvim
-      tiny-cmdline-nvim
 
       # AI
       pkgs.local.cursortab-nvim

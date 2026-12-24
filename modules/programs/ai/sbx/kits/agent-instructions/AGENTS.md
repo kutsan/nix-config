@@ -12,3 +12,7 @@
 - A comment, doc comments included, answers _why_: an edge case, or a fact the code can't express (an SDK quirk, a platform constraint, the reason behind a workaround).
 - Comments describe the code as it is, not the change that produced it.
 - Keep existing comments; update or remove one only when the code it describes changes.
+
+## Config files
+
+- Reference the schema inside a config file when its tool publishes one, in the form the file format provides: `$schema` in JSON, `# yaml-language-server: $schema=<url>` in YAML, `#:schema <url>` in TOML.
