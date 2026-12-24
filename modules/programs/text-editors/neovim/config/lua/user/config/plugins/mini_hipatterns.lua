@@ -4,7 +4,7 @@ local opts = {
 	highlighters = {
 		hex_color = mini_hipatterns.gen_highlighter.hex_color({
 			style = 'inline',
-			inline_text = '',
+			inline_text = ' ',
 		}),
 	},
 }
