@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake.modules.homeManager.atuin =
-    { config, ... }:
+    { config, pkgs, ... }:
     {
       manualSetup.atuin = [ "Run `atuin login` and leave the encryption key blank." ];
 
@@ -46,5 +46,22 @@
       programs.nushell.extraConfig = "source ${./atuin.nu}";
 
       programs.fzf.historyWidget.command = "";
+
+      home.checks = [
+        (pkgs.runCommand "check-atuin-config"
+          {
+            nativeBuildInputs = [
+              config.programs.atuin.package
+              pkgs.writableTmpDirAsHomeHook
+            ];
+          }
+          ''
+            mkdir config
+            ln --symbolic ${config.xdg.configFile."atuin/config.toml".source} config/config.toml
+            ATUIN_CONFIG_DIR=config ATUIN_DATA_DIR=data atuin config check
+            touch -- "$out"
+          ''
+        )
+      ];
     };
 }

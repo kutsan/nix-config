@@ -96,7 +96,30 @@ in
     };
 
   flake.modules.nixos.llama-cpp =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      checkedFlags = map (
+        model:
+
+        lib.cli.toCommandLine
+          (optionName: {
+            option = "--${optionName}";
+            sep = null;
+            explicitBool = false;
+          })
+          (
+            removeAttrs (config.services.llama-cpp.settings // model) [
+              "models-preset"
+              "model"
+            ]
+          )
+      ) (lib.attrValues config.llamaCpp.models);
+    in
     {
       imports = [ sharedModule ];
 
@@ -107,5 +130,20 @@ in
           inherit pkgs;
         };
       };
+
+      home-manager.sharedModules = [
+        {
+          home.checks = [
+            (pkgs.runCommand "check-llama-cpp-config" { nativeBuildInputs = [ pkgs.llama-cpp ]; } ''
+              # `--version` makes llama-server exit once it has parsed the flags before it.
+              ${lib.concatMapStrings (flags: ''
+                llama-server ${lib.escapeShellArgs flags} --version
+              '') checkedFlags}
+
+              touch -- "$out"
+            '')
+          ];
+        }
+      ];
     };
 }

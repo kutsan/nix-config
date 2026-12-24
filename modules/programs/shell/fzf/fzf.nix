@@ -1,6 +1,11 @@
 {
   flake.modules.homeManager.fzf =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       colors = {
         fg = -1;
@@ -45,5 +50,18 @@
       };
 
       home.sessionVariables.FZF_DEFAULT_COLORS = colorOption;
+
+      home.checks = [
+        (pkgs.runCommand "check-fzf-config"
+          {
+            nativeBuildInputs = [ config.programs.fzf.package ];
+            env.FZF_DEFAULT_OPTS = config.home.sessionVariables.FZF_DEFAULT_OPTS;
+          }
+          ''
+            echo x | fzf --filter x > /dev/null
+            touch -- "$out"
+          ''
+        )
+      ];
     };
 }

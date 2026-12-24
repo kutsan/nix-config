@@ -151,5 +151,22 @@ in
       };
 
       xdg.configFile."ghostty/themes".source = poisonbloom.path;
+
+      home.checks = [
+        (pkgs.runCommand "check-ghostty-config"
+          {
+            nativeBuildInputs = [
+              config.programs.ghostty.package
+              pkgs.writableTmpDirAsHomeHook
+            ];
+          }
+          ''
+            mkdir --parents "$HOME/.config/ghostty"
+            ln --symbolic ${config.xdg.configFile."ghostty/themes".source} "$HOME/.config/ghostty/themes"
+            ghostty +validate-config --config-file=${config.xdg.configFile."ghostty/config".source}
+            touch -- "$out"
+          ''
+        )
+      ];
     };
 }

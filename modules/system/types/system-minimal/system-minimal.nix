@@ -6,6 +6,7 @@ let
       removeAttrs inputs.self.checks.${system} [
         "flake-darwin-evaluation"
         "flake-nixos-evaluation"
+        "nixos-home-checks"
       ]
     );
 

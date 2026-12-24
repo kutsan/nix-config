@@ -8,6 +8,8 @@
 
       presets = [ "pure-preset" ];
 
+      validateFiles.config = true;
+
       settings = {
         format = "($username$hostname )$directory$git_branch$git_commit$git_state$git_status$cmd_duration$line_break$python$mise$nix_shell$character";
 

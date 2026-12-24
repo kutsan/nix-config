@@ -74,5 +74,14 @@
           promptToReturnFromSubprocess = false;
         };
       };
+
+      home.checks = [
+        (pkgs.runCommand "check-lazygit-config" { nativeBuildInputs = [ pkgs.jsonschema-cli ]; } ''
+          # jsonschema-cli reads a file as YAML only when its name says so.
+          ln --symbolic ${config.home.file."${config.xdg.configHome}/lazygit/config.yml".source} config.yml
+          jsonschema-cli validate ${pkgs.lazygit.src}/schema/config.json --instance config.yml
+          touch -- "$out"
+        '')
+      ];
     };
 }

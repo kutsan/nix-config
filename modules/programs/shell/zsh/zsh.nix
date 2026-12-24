@@ -25,7 +25,12 @@ in
     };
 
   flake.modules.homeManager.zsh =
-    { lib, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       options.zsh.loadOrder = lib.mkOption {
         type = lib.types.attrsOf (lib.types.attrsOf lib.types.int);
@@ -54,6 +59,18 @@ in
           # The system module installs zsh, so the profile doesn't need a second copy.
           package = null;
         };
+
+        home.checks = [
+          (pkgs.runCommand "check-zsh-config" { nativeBuildInputs = [ pkgs.zsh ]; } ''
+            ${lib.concatMapStrings
+              (file: ''
+                zsh --no-exec ${file.source}
+              '')
+              (lib.filter (file: lib.hasPrefix ".z" (baseNameOf file.target)) (lib.attrValues config.home.file))
+            }
+            touch -- "$out"
+          '')
+        ];
       };
     };
 }

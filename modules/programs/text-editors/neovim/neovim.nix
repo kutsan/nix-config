@@ -63,6 +63,7 @@ in
 
   flake.modules.homeManager.neovim =
     {
+      config,
       lib,
       osConfig,
       pkgs,
@@ -180,5 +181,27 @@ in
         root = ./config;
         fileset = lib.fileset.fileFilter (file: !lib.hasPrefix "." file.name) ./config;
       };
+
+      home.checks = [
+        (pkgs.runCommand "check-neovim-config"
+          {
+            nativeBuildInputs = [
+              config.programs.neovim.finalPackage
+              pkgs.writableTmpDirAsHomeHook
+            ];
+          }
+          ''
+            mkdir --parents "$HOME/.config" "$HOME/.local/share/nvim/site/pack"
+            ln --symbolic ${config.xdg.configFile.nvim.source} "$HOME/.config/nvim"
+            ln --symbolic ${
+              config.xdg.dataFile."nvim/site/pack/hm".source
+            } "$HOME/.local/share/nvim/site/pack/hm"
+
+            # Neovim exits 0 after a startup error unless it is told to check for one.
+            nvim --headless -c 'lua os.exit(vim.v.errmsg == "" and 0 or 1)'
+            touch -- "$out"
+          ''
+        )
+      ];
     };
 }
