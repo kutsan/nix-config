@@ -1,10 +1,24 @@
 {
-	"$schema": "https://raw.githubusercontent.com/sumneko/vscode-lua/master/setting/schema.json",
+	"$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
 	"runtime": {
-		"version": "Lua 5.5"
+		"version": "Lua 5.5",
+		"path": ["?.lua", "plugins/?/main.lua"],
+		"pathStrict": true
 	},
 	"workspace": {
-		"checkThirdParty": false,
+		"checkThirdParty": "Disable",
 		"library": ["$YAZI_TYPES"]
+	},
+	"type": {
+		"castNumberToInteger": false,
+		"checkTableShape": true
+	},
+	"diagnostics": {
+		"groupFileStatus": {
+			"await": "Any",
+			"conventions": "Any",
+			"luadoc": "Any",
+			"strong": "Any"
+		}
 	}
 }

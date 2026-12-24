@@ -32,6 +32,8 @@ jobs:
             command: nix build .#checks.$CURRENT_SYSTEM.flake-nixos-evaluation --print-build-logs
           - name: JSON Format
             command: nix build .#checks.$CURRENT_SYSTEM.json-format --print-build-logs
+          - name: Lua Annotations
+            command: nix build .#checks.$CURRENT_SYSTEM.lua-annotations --print-build-logs
           - name: Lua Format
             command: nix build .#checks.$CURRENT_SYSTEM.lua-format --print-build-logs
           - name: Lua Lint

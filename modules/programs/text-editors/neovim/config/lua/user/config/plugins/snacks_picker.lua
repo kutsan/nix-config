@@ -1,3 +1,4 @@
+---@type snacks.Config
 local opts = {
 	picker = {
 		icons = {
@@ -52,6 +53,7 @@ local opts = {
 	},
 }
 
+---@param snacks Snacks
 local function after_setup(snacks)
 	local is_mac = vim.fn.has('mac') == 1
 

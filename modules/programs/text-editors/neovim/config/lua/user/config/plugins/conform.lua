@@ -1,6 +1,7 @@
 local conform = require('conform')
 local util = require('conform.util')
 
+---@type conform.setupOpts
 local opts = {
 	formatters_by_ft = {
 		lua = { 'stylua' },
@@ -47,12 +48,10 @@ vim.keymap.set('n', '\\f', function()
 end, { desc = 'Format buffer' })
 
 vim.keymap.set('x', '\\f', function()
-	local start_line = vim.fn.line('v')
-	local end_line = vim.fn.line('.')
-
-	if start_line > end_line then
-		start_line, end_line = end_line, start_line
-	end
+	local anchor_line = vim.fn.line('v')
+	local cursor_line = vim.fn.line('.')
+	local start_line = math.min(anchor_line, cursor_line)
+	local end_line = math.max(anchor_line, cursor_line)
 
 	local last_line = vim.api.nvim_buf_get_lines(0, end_line - 1, end_line, true)[1]
 

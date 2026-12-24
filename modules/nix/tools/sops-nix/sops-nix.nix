@@ -16,6 +16,7 @@
         Unit.ConditionPathExists = config.sops.age.keyFile;
       };
 
+      # FIX: Drop once sops-nix waits between unloading and loading the agent.
       # The original unloads and loads the agent without waiting in between, which can fail the activation.
       # https://github.com/Mic92/sops-nix/issues/997
       home.activation.sops-nix = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (

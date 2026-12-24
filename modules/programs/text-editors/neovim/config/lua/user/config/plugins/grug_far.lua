@@ -1,5 +1,6 @@
 local grug_far = require('grug-far')
 
+---@type grug.far.OptionsOverride
 local opts = {
 	headerMaxWidth = 80,
 }

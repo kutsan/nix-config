@@ -17,6 +17,7 @@ vim.lsp.enable({
 
 	-- Lua
 	'lua_ls',
+	'emmylua_ls',
 	'selene3p_ls',
 
 	-- Python

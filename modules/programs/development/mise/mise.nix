@@ -4,8 +4,9 @@
     {
       programs.mise.enable = true;
 
-      # mise's activation script passes `from csv` a flag that Nushell 0.118 deprecates, which
-      # warns in every new shell. The flag goes once home-manager has saved the script.
+      # FIX: Remove once nixpkgs has mise 2026.12.16 or newer.
+      # Older versions pass `from csv` a flag that Nushell 0.118 deprecates, which warns in
+      # every new shell. The flag goes once home-manager has saved the script.
       # https://github.com/jdx/mise/issues/17257
       programs.nushell.extraEnv = lib.mkAfter ''
         do {

@@ -38,6 +38,7 @@ in
       dive
       editorconfig
       exiftool
+      fastfetch
       fd
       ffmpeg
       fx

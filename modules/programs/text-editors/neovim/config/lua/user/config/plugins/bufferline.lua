@@ -1,5 +1,6 @@
 local bufferline = require('bufferline')
 
+---@type bufferline.UserConfig
 local opts = {
 	options = {
 		show_buffer_close_icons = false,

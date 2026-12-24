@@ -1,18 +1,26 @@
+---@class user.NixValues
+---@field shell string
+---@field edit_prediction_model { name: string, url: string, prompt_format: string }
+
 ---@param table_name string
----@param values table
----@return table
+---@param values table<string, any>
 local function error_on_missing_keys(table_name, values)
 	for key, value in pairs(values) do
 		if type(value) == 'table' then
-			values[key] = error_on_missing_keys(table_name .. '.' .. key, value)
+			error_on_missing_keys(table_name .. '.' .. key, value)
 		end
 	end
 
-	return setmetatable(values, {
+	setmetatable(values, {
 		__index = function(_, key)
 			error(table_name .. ' has no value named ' .. tostring(key) .. '.', 2)
 		end,
 	})
 end
 
-return error_on_missing_keys('user.nix', require('user.nix.values'))
+---@type user.NixValues
+local values = require('user.nix.values')
+
+error_on_missing_keys('user.nix', values)
+
+return values

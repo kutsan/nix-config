@@ -1,9 +1,64 @@
 { inputs, ... }:
+let
+  neovimPlugins =
+    pkgs: with pkgs.vimPlugins; [
+      # Colorschemes
+      pkgs.local.catppuccin-nvim
+      inputs.poisonbloom.packages.${pkgs.stdenv.hostPlatform.system}.nvim
+
+      # Treesitter
+      nvim-treesitter.withAllGrammars
+      nvim-treesitter-context
+      nvim-treesitter-textobjects
+      nvim-ts-autotag
+
+      # Completion & Tooling
+      blink-cmp
+      conform-nvim
+      nvim-lspconfig
+      SchemaStore-nvim
+
+      # Git
+      codediff-nvim
+      gitsigns-nvim
+
+      # Navigation & Buffers
+      bufferline-nvim
+      flash-nvim
+      neo-tree-nvim
+      scope-nvim
+
+      # Search & Replace
+      grug-far-nvim
+
+      # Editing & Text Objects
+      mini-pairs
+      mini-surround
+
+      # Visual
+      indent-blankline-nvim
+      mini-icons
+      mini-indentscope
+      nvim-highlight-colors
+      render-markdown-nvim
+      snacks-nvim
+      tiny-cmdline-nvim
+
+      # AI
+      pkgs.local.cursortab-nvim
+    ];
+in
 {
   perSystem =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
-      luaTypeDefinitions.VIMRUNTIME = "${pkgs.neovim-unwrapped}/share/nvim/runtime";
+      luaTypeDefinitions = {
+        NEOVIM_RUNTIME_FILES = "${pkgs.neovim-unwrapped}/share/nvim/runtime";
+        NEOVIM_PLUGINS = pkgs.symlinkJoin {
+          name = "neovim-plugins-lua";
+          paths = map (plugin: "${plugin.src}/lua") (neovimPlugins (pkgs // { local = config.packages; }));
+        };
+      };
     };
 
   flake.modules.homeManager.neovim =
@@ -24,7 +79,7 @@
         # config folder below.
         sideloadInitLua = true;
 
-        plugins = with pkgs.vimPlugins; [
+        plugins = [
           (pkgs.writeTextFile {
             name = "nvim-nix-values";
             destination = "/lua/user/nix/values.lua";
@@ -45,53 +100,8 @@
               }
             }\n";
           })
-
-          # Colorschemes
-          pkgs.local.catppuccin-nvim
-          inputs.poisonbloom.packages.${pkgs.stdenv.hostPlatform.system}.nvim
-
-          # Treesitter
-          nvim-treesitter.withAllGrammars
-          nvim-treesitter-context
-          nvim-treesitter-textobjects
-          nvim-ts-autotag
-
-          # Completion & Tooling
-          blink-cmp
-          conform-nvim
-          lazydev-nvim
-          nvim-lspconfig
-          SchemaStore-nvim
-
-          # Git
-          codediff-nvim
-          gitsigns-nvim
-
-          # Navigation & Buffers
-          bufferline-nvim
-          flash-nvim
-          neo-tree-nvim
-          scope-nvim
-
-          # Search & Replace
-          grug-far-nvim
-
-          # Editing & Text Objects
-          mini-pairs
-          mini-surround
-
-          # Visual
-          indent-blankline-nvim
-          mini-icons
-          mini-indentscope
-          nvim-highlight-colors
-          render-markdown-nvim
-          snacks-nvim
-          tiny-cmdline-nvim
-
-          # AI
-          pkgs.local.cursortab-nvim
-        ];
+        ]
+        ++ neovimPlugins pkgs;
 
         extraPackages = with pkgs; [
           # Plugin Dependencies
@@ -120,6 +130,7 @@
 
           # Lua
           local.lua-3p-language-servers
+          emmylua-ls
           lua-language-server
           selene
           stylua

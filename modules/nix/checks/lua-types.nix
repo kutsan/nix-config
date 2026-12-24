@@ -24,7 +24,7 @@
           ''
             ${lib.concatMapStrings
               (luaLanguageServerConfigFile: ''
-                lua-language-server --check "${dirOf luaLanguageServerConfigFile}"
+                lua-language-server --check "${dirOf luaLanguageServerConfigFile}" --checklevel=Hint
               '')
               (
                 lib.filter (file: baseNameOf file == ".luarc.json") (

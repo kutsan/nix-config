@@ -25,6 +25,7 @@ in
     let
       extensionNames = [
         "dockerfile"
+        "emmylua"
         "git-firefly"
         "github-actions"
         "harper"

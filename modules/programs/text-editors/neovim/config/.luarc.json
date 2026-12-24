@@ -1,10 +1,29 @@
 {
-	"$schema": "https://raw.githubusercontent.com/sumneko/vscode-lua/master/setting/schema.json",
+	"$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
 	"runtime": {
-		"version": "LuaJIT"
+		"version": "LuaJIT",
+		"path": ["lua/?.lua", "lua/?/init.lua", "?.lua", "?/init.lua"],
+		"pathStrict": true
 	},
 	"workspace": {
-		"checkThirdParty": false,
-		"library": ["$VIMRUNTIME/lua", "${3rd}/luv/library"]
+		"checkThirdParty": "Disable",
+		"library": [
+			"$NEOVIM_RUNTIME_FILES/lua",
+			"$NEOVIM_RUNTIME_FILES/pack/dist/opt/nvim.undotree/lua",
+			"${3rd}/luv/library",
+			"$NEOVIM_PLUGINS"
+		]
+	},
+	"type": {
+		"castNumberToInteger": false,
+		"checkTableShape": true
+	},
+	"diagnostics": {
+		"groupFileStatus": {
+			"await": "Any",
+			"conventions": "Any",
+			"luadoc": "Any",
+			"strong": "Any"
+		}
 	}
 }

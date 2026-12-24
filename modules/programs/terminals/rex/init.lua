@@ -1,5 +1,6 @@
 local directions = { h = 'left', j = 'down', k = 'up', l = 'right' }
 
+---@return boolean
 local function ignore()
 	return true
 end

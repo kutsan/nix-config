@@ -3,10 +3,11 @@
 --- @param loader fun(name: string)
 local function load(plugins, loader)
 	--- @type table<string, { [1]: string, requires?: string[] }>
-	local plugins_by_name = vim.iter(plugins):fold({}, function(acc, plugin)
-		acc[plugin[1]] = plugin
-		return acc
-	end)
+	local plugins_by_name = {}
+
+	for _, plugin in ipairs(plugins) do
+		plugins_by_name[plugin[1]] = plugin
+	end
 
 	--- @type table<string, boolean>
 	local loaded = {}

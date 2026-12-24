@@ -1,6 +1,7 @@
 local catppuccin = require('catppuccin')
 local poisonbloom = require('poisonbloom')
 
+---@type CatppuccinOptions
 local opts = {
 	flavour = 'auto',
 	background = {
@@ -65,6 +66,8 @@ local opts = {
 	integrations = {
 		treesitter = true,
 		treesitter_context = true,
+		-- The type requires `style`, which catppuccin fills in itself.
+		---@diagnostic disable-next-line: missing-fields
 		blink_cmp = {
 			enabled = true,
 		},

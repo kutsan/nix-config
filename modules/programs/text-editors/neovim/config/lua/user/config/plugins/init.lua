@@ -12,8 +12,7 @@ vim.g.loaded_remote_plugins = true
 
 local plugins = {
 	-- Completion & Tooling
-	{ 'blink_cmp', requires = { 'lazydev' } },
-	{ 'lazydev' },
+	{ 'blink_cmp' },
 	{ 'schema_store' },
 	{ 'conform' },
 

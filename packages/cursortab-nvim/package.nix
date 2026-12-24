@@ -7,8 +7,8 @@
 let
   version = "0.8.1-unstable-2026-12-08";
 
+  # FIX: Move to the next tag once there is one.
   # Pinned to a commit after v0.8.1 for `partial_accept()` in the Lua API and one server per Neovim.
-  # Move to the next tag once there is one.
   src = fetchFromGitHub {
     owner = "cursortab";
     repo = "cursortab.nvim";

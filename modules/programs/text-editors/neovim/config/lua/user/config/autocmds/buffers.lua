@@ -106,9 +106,14 @@ local shada_ignored_dirs = { '.git', 'node_modules' }
 
 vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {
 	group = vim.api.nvim_create_augroup('user.buffer.shada_ignored_dirs', { clear = true }),
-	pattern = vim.tbl_map(function(dir)
-		return '*/' .. dir .. '/*'
-	end, shada_ignored_dirs),
+	pattern = vim.tbl_map(
+		---@param dir string
+		---@return string
+		function(dir)
+			return '*/' .. dir .. '/*'
+		end,
+		shada_ignored_dirs
+	),
 	desc = 'Disable shada marks for ignored directory paths.',
 	---@param args { match: string }
 	callback = function(args)

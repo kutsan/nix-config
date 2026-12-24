@@ -3,7 +3,9 @@ local formatters = require('codediff.ui.explorer.formatters')
 local mini_icons = require('mini.icons')
 
 --- @param ctx table
+--- @return table
 local function format_folder(ctx)
+	--- @type string, string
 	local glyph, highlight = mini_icons.get('directory', ctx.name)
 
 	return formatters.folder(vim.tbl_extend('force', ctx, {
@@ -49,12 +51,10 @@ vim.keymap.set('n', '<Space>gl', function()
 end, { silent = true, desc = 'File history (current file)' })
 
 vim.keymap.set('x', '<Space>gl', function()
-	local first_line = vim.fn.line('v')
-	local last_line = vim.fn.line('.')
-
-	if first_line > last_line then
-		first_line, last_line = last_line, first_line
-	end
+	local anchor_line = vim.fn.line('v')
+	local cursor_line = vim.fn.line('.')
+	local first_line = math.min(anchor_line, cursor_line)
+	local last_line = math.max(anchor_line, cursor_line)
 
 	vim.cmd({
 		cmd = 'CodeDiff',

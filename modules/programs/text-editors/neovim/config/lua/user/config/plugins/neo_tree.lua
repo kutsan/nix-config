@@ -6,6 +6,7 @@ local neo_tree_command = require('neo-tree.command')
 --- @param node table
 local function apply_icon(icon, node)
 	local category = node.type == 'directory' and 'directory' or 'file'
+	--- @type string, string
 	local glyph, highlight = mini_icons.get(category, node.name)
 	local is_empty = node.loaded and not node:has_children()
 
@@ -39,6 +40,7 @@ local function run_on_selection_or_node(command)
 		local selected_nodes = vim
 			.iter(vim.tbl_keys(state.selected))
 			:map(function(id)
+				--- @type table
 				local node = state.tree:get_node(id)
 
 				return node
@@ -230,6 +232,7 @@ local mappings = {
 	},
 }
 
+--- @type neotree.Config
 local opts = {
 	enable_diagnostics = false,
 	enable_modified_markers = false,
@@ -237,6 +240,8 @@ local opts = {
 	use_popups_for_input = false,
 	use_default_mappings = false,
 	default_component_configs = {
+		-- The type describes the resolved component, where `default` is required.
+		--- @diagnostic disable-next-line: missing-fields
 		icon = {
 			folder_closed = '󰉋', -- U+F024B
 			folder_open = '󰝰', -- U+F0770
@@ -334,6 +339,7 @@ vim.api.nvim_create_autocmd('QuitPre', {
 			return
 		end
 
+		--- @type integer[]
 		local other_windows = vim
 			.iter(vim.api.nvim_tabpage_list_wins(0))
 			:filter(function(window)

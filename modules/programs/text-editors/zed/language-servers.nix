@@ -14,10 +14,74 @@
         "!tailwindcss-language-server"
         "..."
       ];
+
+      # Zed cannot filter diagnostics, so every EmmyLua rule except
+      # `incomplete-signature-doc` is disabled by name.
+      emmyluaOtherRules = [
+        "access-invisible"
+        "annotation-usage-error"
+        "assign-type-mismatch"
+        "attribute-missing-parameter"
+        "attribute-param-type-mismatch"
+        "attribute-redundant-parameter"
+        "await-in-sync"
+        "call-non-callable"
+        "cast-type-mismatch"
+        "circle-doc-class"
+        "code-style-check"
+        "deprecated"
+        "discard-returns"
+        "doc-syntax-error"
+        "duplicate-doc-field"
+        "duplicate-index"
+        "duplicate-require"
+        "duplicate-set-field"
+        "duplicate-type"
+        "enum-value-mismatch"
+        "generic-constraint-mismatch"
+        "global-in-non-module"
+        "inconsistent-type-access-modifier"
+        "inject-field"
+        "invert-if"
+        "iter-variable-reassign"
+        "local-const-reassign"
+        "missing-fields"
+        "missing-global-doc"
+        "missing-parameter"
+        "missing-return"
+        "missing-return-value"
+        "missing-type-argument"
+        "need-check-nil"
+        "non-literal-expressions-in-assert"
+        "param-type-mismatch"
+        "preferred-local-alias"
+        "read-only"
+        "redefined-label"
+        "redefined-local"
+        "redundant-parameter"
+        "redundant-return-value"
+        "require-module-not-visible"
+        "return-type-mismatch"
+        "syntax-error"
+        "type-not-found"
+        "unbalanced-assignments"
+        "undefined-doc-param"
+        "undefined-field"
+        "undefined-global"
+        "unknown-doc-tag"
+        "unnecessary-assert"
+        "unnecessary-if"
+        "unreachable-code"
+        "unresolved-require"
+        "unused"
+      ];
     in
     {
       programs.zed-editor.userSettings = {
         node.path = lib.getExe pkgs.nodejs;
+
+        # The EmmyLua extension also claims `.lua` files, for a language of its own.
+        file_types.Lua = [ "lua" ];
 
         languages = {
           JavaScript.language_servers = javascriptLanguageServers;
@@ -33,6 +97,11 @@
           ];
           Dockerfile.language_servers = [
             "!dockerfile-language-server"
+            "..."
+          ];
+          Lua.language_servers = [
+            "lua-language-server"
+            "emmylua"
             "..."
           ];
           Python.language_servers = [
@@ -102,6 +171,24 @@
 
           # Lua
           lua-language-server.binary.path = lib.getExe pkgs.lua-language-server;
+          emmylua = {
+            binary.path = lib.getExe pkgs.emmylua-ls;
+            # lua-language-server provides these features.
+            settings.emmylua = {
+              diagnostics = {
+                enables = [ "incomplete-signature-doc" ];
+                disable = emmyluaOtherRules;
+              };
+              codeLens.enable = false;
+              completion.enable = false;
+              documentColor.enable = false;
+              hint.enable = false;
+              hover.enable = false;
+              inlineValues.enable = false;
+              references.enable = false;
+              semanticTokens.enable = false;
+            };
+          };
 
           # Python
           ty.binary = {

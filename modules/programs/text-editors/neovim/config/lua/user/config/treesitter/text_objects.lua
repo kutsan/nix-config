@@ -24,6 +24,8 @@ local text_objects_move = require('nvim-treesitter-textobjects.move')
 local text_objects_select_lib = require('nvim-treesitter-textobjects.select')
 local text_objects_swap = require('nvim-treesitter-textobjects.swap')
 
+---@param query string
+---@return fun()
 local function text_objects_select(query)
 	return function()
 		text_objects_select_lib.select_textobject(query, 'textobjects')

@@ -1,5 +1,6 @@
 local ibl = require('ibl')
 
+---@type ibl.config
 local opts = {
 	indent = {
 		char = '│',

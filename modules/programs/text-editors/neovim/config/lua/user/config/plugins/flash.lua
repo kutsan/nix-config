@@ -1,5 +1,6 @@
 local flash = require('flash')
 
+---@type Flash.Config
 local opts = {
 	search = {
 		multi_window = false,

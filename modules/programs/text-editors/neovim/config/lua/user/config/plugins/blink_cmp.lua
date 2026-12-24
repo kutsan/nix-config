@@ -1,5 +1,6 @@
 local blink_cmp = require('blink.cmp')
 
+---@type blink.cmp.Config
 local opts = {
 	keymap = {
 		preset = 'none',
@@ -42,14 +43,7 @@ local opts = {
 		enabled = true,
 	},
 	sources = {
-		default = { 'lazydev', 'lsp', 'path', 'buffer' },
-		providers = {
-			lazydev = {
-				name = 'LazyDev',
-				module = 'lazydev.integrations.blink',
-				score_offset = 100,
-			},
-		},
+		default = { 'lsp', 'path', 'buffer' },
 	},
 }
 
