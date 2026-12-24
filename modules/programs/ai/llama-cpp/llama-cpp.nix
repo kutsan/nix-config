@@ -116,6 +116,8 @@ in
             removeAttrs (config.services.llama-cpp.settings // model) [
               "models-preset"
               "model"
+              "load-on-startup"
+              "stop-timeout"
             ]
           )
       ) (lib.attrValues config.llamaCpp.models);

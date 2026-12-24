@@ -198,7 +198,14 @@ in
             } "$HOME/.local/share/nvim/site/pack/hm"
 
             # Neovim exits 0 after a startup error unless it is told to check for one.
-            nvim --headless -c 'lua os.exit(vim.v.errmsg == "" and 0 or 1)'
+            nvim --headless -c 'lua
+              if vim.v.errmsg ~= "" then
+                io.stderr:write(vim.v.errmsg .. "\n")
+                os.exit(1)
+              end
+
+              os.exit(0)
+            '
             touch -- "$out"
           ''
         )
