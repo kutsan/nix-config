@@ -50,6 +50,7 @@ jobs:
             command: nix build .#checks.$CURRENT_SYSTEM.nix-lint --print-build-logs
           - name: NixOS Home Checks
             command: nix build .#checks.$CURRENT_SYSTEM.nixos-home-checks --print-build-logs
+            cache: true
           - name: Nu Format
             command: nix build .#checks.$CURRENT_SYSTEM.nu-format --print-build-logs
           - name: Nu Lint
@@ -84,11 +85,12 @@ jobs:
           diagnostic-endpoint: ''
           summarize: false
 
-      - name: Cache Nix builds
-        uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7 # v15
+      - name: Restore and save the Nix store
+        if: ${{ matrix.cache }}
+        uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
         with:
-          diagnostic-endpoint: ''
-          use-flakehub: false
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock', 'packages/**') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
 
       - name: ${{ matrix.name }}
         env:
