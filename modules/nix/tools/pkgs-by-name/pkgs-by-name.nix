@@ -8,6 +8,7 @@
       _module.args.pkgs = import inputs.nixpkgs {
         inherit system;
         config.allowUnfreePackages = [
+          "figma"
           "rex-terminal"
           "tldraw"
           "ukelele"

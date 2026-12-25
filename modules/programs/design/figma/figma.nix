@@ -1,15 +1,17 @@
 {
-  flake.modules.darwin.figma = {
-    homebrew.casks = [
-      "figma"
-    ];
+  flake.modules.darwin.figma =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ pkgs.local.figma ];
 
-    home-manager.sharedModules = [
-      {
-        manualSetup.figma = [
-          "Sign in to Figma."
-        ];
-      }
-    ];
-  };
+      system.defaults.CustomUserPreferences."com.figma.Desktop".DisableUpdater = true;
+
+      home-manager.sharedModules = [
+        {
+          manualSetup.figma = [
+            "Sign in to Figma."
+          ];
+        }
+      ];
+    };
 }
