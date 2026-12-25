@@ -9,6 +9,7 @@
         inherit system;
         config.allowUnfreePackages = [
           "rex-terminal"
+          "tldraw"
           "ukelele"
         ];
       };
