@@ -1,12 +1,25 @@
 { inputs, ... }:
 {
-  flake.modules.darwin.claude = {
-    homebrew.casks = [
-      "claude"
-    ];
+  flake.modules.darwin.claude =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    {
+      # Claude replaces its own bundle when it updates, so the copy belongs to the login user
+      # and is only placed when it is missing.
+      system.activationScripts.applications.text = lib.mkAfter ''
+        if [[ ! -e "/Applications/Claude.app" ]]; then
+          echo "seeding /Applications/Claude.app..." >&2
+          ${lib.getExe pkgs.rsync} --archive --chmod=u+w --chown=${config.system.primaryUser}:admin \
+            ${pkgs.local.claude}/Applications/Claude.app/ "/Applications/Claude.app"
+        fi
+      '';
 
-    home-manager.sharedModules = [ inputs.self.modules.homeManager.claude ];
-  };
+      home-manager.sharedModules = [ inputs.self.modules.homeManager.claude ];
+    };
 
   flake.modules.homeManager.claude =
     {
