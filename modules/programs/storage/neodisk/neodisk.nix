@@ -1,7 +1,9 @@
 {
-  flake.modules.darwin.neodisk = {
-    homebrew.casks = [
-      "neodisk"
-    ];
-  };
+  flake.modules.darwin.neodisk =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ pkgs.local.neodisk ];
+
+      system.defaults.CustomUserPreferences."com.lucastakayasu.Neodisk".SUEnableAutomaticChecks = false;
+    };
 }

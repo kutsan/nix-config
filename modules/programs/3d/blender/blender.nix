@@ -1,7 +1,7 @@
 {
-  flake.modules.darwin.blender = {
-    homebrew.casks = [
-      "blender"
-    ];
-  };
+  flake.modules.darwin.blender =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ pkgs.local.blender ];
+    };
 }

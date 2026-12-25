@@ -31,7 +31,7 @@ in
           "/System/Applications/Calendar.app"
           "/System/Applications/Messages.app"
           "/System/Applications/Mail.app"
-          "/Applications/NetNewsWire.app"
+          "/Applications/Nix Apps/NetNewsWire.app"
           "/Applications/GoodLinks.app"
           "/System/Applications/Music.app"
           "/Applications/Nix Apps/Zed.app"

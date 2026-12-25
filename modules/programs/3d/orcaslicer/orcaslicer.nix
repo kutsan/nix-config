@@ -1,7 +1,7 @@
 {
-  flake.modules.darwin.orcaslicer = {
-    homebrew.casks = [
-      "orcaslicer"
-    ];
-  };
+  flake.modules.darwin.orcaslicer =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ pkgs.local.orcaslicer ];
+    };
 }

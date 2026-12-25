@@ -7,7 +7,10 @@
     {
       _module.args.pkgs = import inputs.nixpkgs {
         inherit system;
-        config.allowUnfreePackages = [ "rex-terminal" ];
+        config.allowUnfreePackages = [
+          "rex-terminal"
+          "ukelele"
+        ];
       };
 
       pkgsDirectory = inputs.self + "/packages";

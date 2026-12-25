@@ -1,7 +1,7 @@
 {
-  flake.modules.darwin.audacity = {
-    homebrew.casks = [
-      "audacity"
-    ];
-  };
+  flake.modules.darwin.audacity =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ pkgs.local.audacity ];
+    };
 }
