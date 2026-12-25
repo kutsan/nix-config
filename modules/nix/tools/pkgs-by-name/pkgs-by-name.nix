@@ -9,7 +9,9 @@
         inherit system;
         config.allowUnfreePackages = [
           "claude"
+          "discord"
           "figma"
+          "google-chrome"
           "rex-terminal"
           "tldraw"
           "ukelele"

@@ -1,17 +1,22 @@
 {
-  flake.modules.darwin.google-chrome = {
-    homebrew.casks = [
-      "google-chrome"
-    ];
+  flake.modules.darwin.google-chrome =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    {
+      # Chrome replaces its own bundle when it updates, so the copy belongs to the login user
+      # and is only placed when it is missing.
+      system.activationScripts.applications.text = lib.mkAfter ''
+        if [[ ! -e "/Applications/Google Chrome.app" ]]; then
+          echo "seeding /Applications/Google Chrome.app..." >&2
+          ${lib.getExe pkgs.rsync} --archive --chmod=u+w --chown=${config.system.primaryUser}:admin \
+            "${pkgs.local.google-chrome}/Applications/Google Chrome.app/" "/Applications/Google Chrome.app"
+        fi
+      '';
 
-    defaultApplications.webBrowser = "com.google.Chrome";
-
-    home-manager.sharedModules = [
-      {
-        manualSetup.google-chrome = [
-          "Sign in to Google Chrome."
-        ];
-      }
-    ];
-  };
+      defaultApplications.webBrowser = "com.google.Chrome";
+    };
 }
