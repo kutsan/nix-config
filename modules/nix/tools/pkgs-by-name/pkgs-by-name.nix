@@ -13,6 +13,7 @@
           "figma"
           "google-chrome"
           "rex-terminal"
+          "sf-symbols"
           "tldraw"
           "ukelele"
         ];
