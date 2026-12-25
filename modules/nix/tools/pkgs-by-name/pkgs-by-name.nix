@@ -10,6 +10,7 @@
         config.allowUnfreePackages = [
           "claude"
           "discord"
+          "docker-desktop"
           "figma"
           "google-chrome"
           "insta360-link-controller"
