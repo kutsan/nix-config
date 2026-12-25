@@ -1,23 +1,20 @@
 { inputs, ... }:
 {
-  flake.modules.darwin.skhd = {
-    homebrew.casks = [
-      "jackielii/tap/skhd-zig"
-    ];
+  flake.modules.darwin.skhd =
+    { pkgs, ... }:
+    {
+      launchd.user.agents.skhd.serviceConfig = {
+        ProgramArguments = [ "${pkgs.local.skhd-zig}/Applications/skhd.app/Contents/MacOS/skhd" ];
+        KeepAlive = true;
+        ProcessType = "Interactive";
+      };
 
-    home-manager.sharedModules = [ inputs.self.modules.homeManager.skhd ];
-  };
+      home-manager.sharedModules = [ inputs.self.modules.homeManager.skhd ];
+    };
 
   flake.modules.homeManager.skhd =
+    { lib, pkgs, ... }:
     {
-      lib,
-      osConfig,
-      pkgs,
-      ...
-    }:
-    {
-      manualSetup.skhd = [ "Run `${osConfig.homebrew.prefix}/bin/skhd --start-service`." ];
-
       xdg.configFile.skhd = {
         source = pkgs.linkFarm "skhd-config" {
           skhdrc = pkgs.concatText "skhdrc" [
@@ -28,10 +25,9 @@
           ];
           config = ./config;
         };
+        # SIGUSR1 makes skhd read its config again
         onChange = ''
-          if /usr/bin/pgrep -qx skhd; then
-            PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" ${osConfig.homebrew.prefix}/bin/skhd --restart-service
-          fi
+          /usr/bin/pkill -USR1 -x skhd || true
         '';
       };
     };
