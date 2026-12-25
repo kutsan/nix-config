@@ -79,8 +79,10 @@ jobs:
         with:
           persist-credentials: false
 
+      # FIX: Move past 3.24.5 once cache-nix-action merges the store database of newer versions.
+      # https://github.com/nix-community/cache-nix-action/issues/372
       - name: Install Nix
-        uses: DeterminateSystems/determinate-nix-action@d7938fe2aac02e4b32c5bbe01c7d508b2479ecdb # v3.26.0
+        uses: DeterminateSystems/determinate-nix-action@d807decd753207f0fad037e6bef17ded35c92b04 # v3.24.5
         with:
           diagnostic-endpoint: ''
           summarize: false
