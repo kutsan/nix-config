@@ -4,7 +4,12 @@
     {
       environment.systemPackages = [ pkgs.local.netnewswire ];
 
-      system.defaults.CustomUserPreferences."com.ranchero.NetNewsWire-Evergreen".SUEnableAutomaticChecks =
-        false;
+      home-manager.sharedModules = [
+        {
+          manualSetup.netnewswire = [
+            "In **NetNewsWire > Settings > Advanced**, turn off **Check automatically**."
+          ];
+        }
+      ];
     };
 }

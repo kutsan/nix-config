@@ -4,6 +4,12 @@
     {
       environment.systemPackages = [ pkgs.local.handbrake ];
 
-      system.defaults.CustomUserPreferences."fr.handbrake.HandBrake".SUEnableAutomaticChecks = false;
+      home-manager.sharedModules = [
+        {
+          manualSetup.handbrake = [
+            "In **HandBrake > Settings > General**, turn off **Automatically check for updates weekly**."
+          ];
+        }
+      ];
     };
 }
