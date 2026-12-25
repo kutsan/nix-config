@@ -22,7 +22,6 @@
       [
         system-minimal
         home-manager
-        homebrew
         login
         networking
         primary-user

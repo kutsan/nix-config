@@ -33,19 +33,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Homebrew
-    nix-homebrew = {
-      url = "github:zhaofengli/nix-homebrew";
-    };
-    homebrew-cask = {
-      url = "github:Homebrew/homebrew-cask";
-      flake = false;
-    };
-    homebrew-jackielii = {
-      url = "github:jackielii/homebrew-tap";
-      flake = false;
-    };
-
     # Personal
     kutsan-fonts = {
       url = "github:kutsan/fonts";

@@ -25,7 +25,6 @@
       apple-quicktime-player
       asimov
       audacity
-      backblaze
       blender
       claude
       datagrip
