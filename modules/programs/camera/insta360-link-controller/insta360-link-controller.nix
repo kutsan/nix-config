@@ -1,7 +1,7 @@
 {
-  flake.modules.darwin.insta360-link-controller = {
-    homebrew.casks = [
-      "insta360-link-controller"
-    ];
-  };
+  flake.modules.darwin.insta360-link-controller =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ pkgs.local.insta360-link-controller ];
+    };
 }

@@ -12,6 +12,7 @@
           "discord"
           "figma"
           "google-chrome"
+          "insta360-link-controller"
           "rex-terminal"
           "sf-symbols"
           "tldraw"
