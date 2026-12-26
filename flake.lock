@@ -233,11 +233,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796735834,
-        "narHash": "sha256-+8cnRc9hVxokZF6D9z536gcl47Gt8pkO5F7vI8/Yfbg=",
+        "lastModified": 1798321747,
+        "narHash": "sha256-lAYHui25xNGUxwwR9P4uQcTbYOvk+sQw63oiPmg4iZY=",
         "owner": "kutsan",
         "repo": "fonts",
-        "rev": "6461c04f56f9d4b503104ae8e58dfa160362a745",
+        "rev": "49c9d77ca5ffbe3a19fabdb2bae473e1e479ca01",
         "type": "github"
       },
       "original": {
@@ -253,11 +253,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796514376,
-        "narHash": "sha256-83pg04I5yFABhKOC5uFr3bHrgR0yBCllSt99hOveEAI=",
+        "lastModified": 1798320253,
+        "narHash": "sha256-AfyXEzOKcqTbFnaoNQewW+qUwTG0SJYP7c21M6howP8=",
         "owner": "kutsan",
         "repo": "skills",
-        "rev": "f14cfeb231c52f680c28e415884f1e458a3df615",
+        "rev": "033af59916da0a11186cfc4573c1645a63d92173",
         "type": "github"
       },
       "original": {

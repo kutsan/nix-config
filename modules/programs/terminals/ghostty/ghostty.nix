@@ -26,24 +26,6 @@ in
           # Font size in points
           font-size = 17;
 
-          # Font features
-          font-feature = [
-            "cv01"
-            "cv02"
-            "cv03"
-            "cv04"
-            "cv05"
-            "cv08"
-            "cv09"
-            "cv10"
-            "cv11"
-            "cv12"
-            "dlig"
-            "ss04"
-            "ss13"
-            "zero"
-          ];
-
           # Modify font characteristics
           adjust-underline-position = "25%";
           adjust-cell-height = "35%";

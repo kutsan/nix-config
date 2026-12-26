@@ -43,7 +43,7 @@ in
     in
     {
       fonts.fontconfig.defaultFonts = {
-        monospace = [ "MonoLisaCode" ];
+        monospace = [ "MonoLisaCode" ]; # cv01, cv02, cv03, cv04, cv05, cv08, cv09, cv10, cv11, cv12, dlig, ss04, ss13, zero
         sansSerif = [ "MonoLisaText" ];
       };
 

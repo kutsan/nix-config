@@ -35,22 +35,6 @@
         buffer_font_family = builtins.head defaultFonts.monospace;
         buffer_font_size = 16.0;
         buffer_line_height.custom = 1.8;
-        buffer_font_features = {
-          cv01 = true;
-          cv02 = true;
-          cv03 = true;
-          cv04 = true;
-          cv05 = true;
-          cv08 = true;
-          cv09 = true;
-          cv10 = true;
-          cv11 = true;
-          cv12 = true;
-          dlig = true;
-          ss04 = true;
-          ss13 = true;
-          zero = true;
-        };
         markdown_preview.font_family = builtins.head defaultFonts.sansSerif;
 
         # Interface
