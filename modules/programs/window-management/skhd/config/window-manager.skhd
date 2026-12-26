@@ -1,9 +1,12 @@
 # Definitions
 .define focus_space : yabai --message space --focus {{1}}
+.define focus_display_next : yabai --message display --focus next || yabai --message display --focus first
 .define focus_window : yabai --message window --focus {{1}}
 .define swap_window : yabai --message window --swap {{1}}
 .define warp_window : yabai --message window --warp {{1}}
 .define stack_window : yabai --message window --stack {{1}}
+.define move_window_to_space : yabai --message window --space {{1}}
+.define close_window : yabai --message window --close
 .define focus_stack_next : yabai --message window --focus stack.next || yabai --message window --focus stack.first
 .define focus_stack_prev : yabai --message window --focus stack.prev || yabai --message window --focus stack.last
 .define resize_west : yabai --message window --resize left:-{{1}}:0 || yabai --message window --resize right:-{{1}}:0
@@ -27,6 +30,11 @@ lalt - 7 : @focus_space("7")
 lalt - 8 : @focus_space("8")
 lalt - 9 : @focus_space("9")
 lalt - tab : @focus_space("recent")
+lalt + shift + ctrl - $left_bracket : @focus_space("prev")
+lalt + shift + ctrl - $right_bracket : @focus_space("next")
+
+# Focus display
+lalt - m : @focus_display_next
 
 # Focus window
 lalt - h : @focus_window("west")
@@ -56,14 +64,28 @@ lalt + shift + ctrl - j : @stack_window("south")
 lalt + shift + ctrl - k : @stack_window("north")
 lalt + shift + ctrl - l : @stack_window("east")
 
+# Move window to space
+lalt + shift - 1 : @move_window_to_space("1")
+lalt + shift - 2 : @move_window_to_space("2")
+lalt + shift - 3 : @move_window_to_space("3")
+lalt + shift - 4 : @move_window_to_space("4")
+lalt + shift - 5 : @move_window_to_space("5")
+lalt + shift - 6 : @move_window_to_space("6")
+lalt + shift - 7 : @move_window_to_space("7")
+lalt + shift - 8 : @move_window_to_space("8")
+lalt + shift - 9 : @move_window_to_space("9")
+
+# Close window
+lalt - q : @close_window
+
 # Balance
 lalt + ctrl - 0 : @balance_space
 
 # Zoom fullscreen
-lalt - z : @toggle_window("zoom-fullscreen")
+lalt - f : @toggle_window("zoom-fullscreen")
 
 # Zoom parent
-lalt + shift - z : @toggle_window("zoom-parent")
+lalt + shift - f : @toggle_window("zoom-parent")
 
 # Resize mode
 :: resize @
@@ -83,7 +105,7 @@ resize < right : @resize_east("10")
 resize < escape ; default
 
 # Toggle float
-lalt - f : @float_window("2:1:8:10")
+lalt - v : @float_window("2:1:8:10")
 
 # Float snap mode
 :: float @

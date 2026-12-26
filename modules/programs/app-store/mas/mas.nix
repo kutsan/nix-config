@@ -6,7 +6,6 @@ let
     GarageBand = 682658836;
     GoodLinks = 1474335294;
     "Hand Mirror" = 1502839586;
-    HomePass = 1330266650;
     Hyperduck = 6444667067;
     "iA Writer" = 775737590;
     iMovie = 408981434;

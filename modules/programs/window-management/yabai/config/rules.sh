@@ -17,7 +17,7 @@ yabai --message rule --add manage=off grid="$center" \
 	app="^Mail$"
 
 yabai --message rule --add manage=off grid="$center" \
-	app="^(IINA|HandBrake|HomePass)$"
+	app="^(IINA|HandBrake)$"
 yabai --message rule --add manage=off grid="$center" \
 	app="^(Pearcleaner|Parachute Backup|Blackmagic Disk Speed Test)$"
 yabai --message rule --add manage=off grid="$center" \

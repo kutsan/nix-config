@@ -6,6 +6,9 @@ lalt - return : @new_terminal_window
 .define clean_clipboard : pbpaste | pbcopy && osascript -e 'display notification "Formatting cleared" with title "Clipboard"'
 shift + alt + ctrl - c : @clean_clipboard
 
+# Lock screen
+lalt + shift - q | ctrl + cmd - q
+
 # Reload hotkey daemon service
-.define reload_hotkey_daemon_service : /Applications/skhd.app/Contents/MacOS/skhd --restart-service
+.define reload_hotkey_daemon_service : launchctl kickstart -k "gui/$(id -u)/org.nixos.skhd"
 hyper - k : @reload_hotkey_daemon_service

@@ -1,50 +1,72 @@
 { inputs, lib, ... }:
 let
-  darwinModifiers = {
-    ctrl = 262144;
-    option = 524288;
-    cmd = 1048576;
+  darwinShortcutKeys = {
+    modifiers = {
+      shift = 131072;
+      ctrl = 262144;
+      option = 524288;
+      cmd = 1048576;
+    };
+    keys = {
+      n = {
+        character = 110;
+        code = 45;
+      };
+    };
   };
 
-  darwinKeys = {
-    d = {
-      character = 100;
-      code = 2;
+  darwinSymbolicHotkeyIds = {
+    missionControl = {
+      showNotificationCenter = 163;
+      quickNote = 190;
+      gameOverlay = 260;
     };
-    m = {
-      character = 109;
-      code = 46;
+    dock.toggleDockHiding = 52;
+    windows.minimize = 233;
+    inputSources = {
+      selectPreviousInputSource = 60;
+      selectNextSourceInInputMenu = 61;
     };
-    space = {
-      character = 32;
-      code = 49;
+  };
+
+  darwinSymbolicHotkeys = {
+    missionControl = {
+      showNotificationCenter = "option+shift+n";
+      quickNote = null;
+      gameOverlay = null;
     };
-    escape = {
-      character = 65535;
-      code = 53;
+    dock.toggleDockHiding = null;
+    windows.minimize = null;
+    inputSources = {
+      selectPreviousInputSource = null;
+      selectNextSourceInInputMenu = null;
     };
   };
 
   darwinShortcut =
-    { keys, enabled }:
-    let
-      names = lib.splitString "+" keys;
-      key = darwinKeys.${lib.last names};
-      modifiers = lib.foldl' (sum: name: sum + darwinModifiers.${name}) 0 (lib.init names);
-    in
-    {
-      inherit enabled;
-      value = {
-        parameters = [
-          key.character
-          key.code
-          modifiers
-        ];
-        type = "standard";
+    keys:
+    if keys == null then
+      { enabled = false; }
+    else
+      let
+        names = lib.splitString "+" keys;
+        key = darwinShortcutKeys.keys.${lib.last names};
+        modifiers = lib.foldl' (sum: name: sum + darwinShortcutKeys.modifiers.${name}) 0 (lib.init names);
+      in
+      {
+        enabled = true;
+        value = {
+          parameters = [
+            key.character
+            key.code
+            modifiers
+          ];
+          type = "standard";
+        };
       };
-    };
 
   darwinSystemDefaults = {
+    # Tab moves focus through every control, not only text fields and lists.
     NSGlobalDomain.AppleKeyboardUIMode = 2;
     hitoolbox.AppleFnUsageType = "Do Nothing";
 
@@ -66,33 +88,17 @@ let
         AppleCurrentKeyboardLayoutInputSourceID = "org.unknown.keylayout.ABC–User";
       };
 
-      "com.apple.symbolichotkeys".AppleSymbolicHotKeys = {
-        # Dock > Turn Dock hiding on/off
-        "52" = darwinShortcut {
-          keys = "cmd+option+d";
-          enabled = false;
-        };
-        # Input Sources > Select the previous input source
-        "60" = darwinShortcut {
-          keys = "ctrl+space";
-          enabled = false;
-        };
-        # Input Sources > Select next source in Input menu
-        "61" = darwinShortcut {
-          keys = "ctrl+option+space";
-          enabled = false;
-        };
-        # Windows > Minimize
-        "233" = darwinShortcut {
-          keys = "cmd+m";
-          enabled = false;
-        };
-        # Mission Control > Game Overlay
-        "260" = darwinShortcut {
-          keys = "cmd+escape";
-          enabled = false;
-        };
-      };
+      "com.apple.symbolichotkeys".AppleSymbolicHotKeys = lib.listToAttrs (
+        lib.concatLists (
+          lib.mapAttrsToList (
+            category:
+            lib.mapAttrsToList (
+              action: keys:
+              lib.nameValuePair (toString darwinSymbolicHotkeyIds.${category}.${action}) (darwinShortcut keys)
+            )
+          ) darwinSymbolicHotkeys
+        )
+      );
     };
   };
 in

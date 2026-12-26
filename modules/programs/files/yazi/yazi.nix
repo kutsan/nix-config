@@ -192,6 +192,7 @@ in
           (bind [ "g" "f" ] "follow")
 
           # Bookmarks
+          (bind [ "b" "/" ] "cd /")
           (bind [ "b" "h" ] "cd ~")
           (bind [ "b" "e" ] "cd $XDG_DESKTOP_DIR")
           (bind [ "b" "d" ] "cd $XDG_DOCUMENTS_DIR")
