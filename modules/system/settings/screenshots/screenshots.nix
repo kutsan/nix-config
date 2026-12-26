@@ -4,8 +4,14 @@
     let
       inherit (config.home-manager.users.${config.systemConstants.primaryUser.username}.xdg) userDirs;
 
+      screenshotsFolder = "${userDirs.pictures}/Screenshots";
+
       darwinSystemDefaults = {
-        screencapture.location = "${userDirs.pictures}/Screenshots";
+        screencapture.location = screenshotsFolder;
+        CustomUserPreferences."com.apple.screencapture" = {
+          location-screenshot = screenshotsFolder;
+          location-screenrecording = screenshotsFolder;
+        };
       };
     in
     {
@@ -13,7 +19,7 @@
 
       home-manager.sharedModules = [
         {
-          home.file."${darwinSystemDefaults.screencapture.location}/.keep".text = "";
+          home.file."${screenshotsFolder}/.keep".text = "";
 
           xdg.stateFile."nix-config/darwin-system-defaults/screenshots.json" = {
             text = builtins.toJSON darwinSystemDefaults;
