@@ -25,7 +25,7 @@ yabai --message rule --add manage=off grid="$center" \
 yabai --message rule --add manage=off grid="$center" \
 	app="^(iD|Insta360 Link Controller|Ukelele)$"
 yabai --message rule --add manage=off grid="$center" \
-	app="^(WireGuard|Ledger Live)$"
+	app="^(WireGuard|Ledger Wallet)$"
 
 yabai --message rule --add manage=off \
 	app="^Google Chrome$" title="^Meet - "

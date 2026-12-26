@@ -26,7 +26,7 @@ vim.api.nvim_create_autocmd('BufReadPost', {
 	---@param args { buf: integer }
 	callback = function(args)
 		-- Skip if the buffer is not a normal file or a git commit.
-		if vim.bo.buftype == '' or vim.tbl_contains({ 'diff', 'gitcommit' }, vim.bo.filetype) then
+		if vim.bo.buftype ~= '' or vim.tbl_contains({ 'diff', 'gitcommit' }, vim.bo.filetype) then
 			return
 		end
 
@@ -59,13 +59,17 @@ vim.api.nvim_create_autocmd('FileType', {
 	end,
 })
 
+---@type string
+local temp_dir = vim.uv.os_tmpdir() or '/tmp'
+
 -- Disable persistent undo for sensitive files
 ---@type string[]
 local sensitive_patterns = {
 	-- Temp directories
 	'/tmp/*',
 	'/private/tmp/*', -- macOS
-	'$TMPDIR/*',
+	temp_dir .. '/*',
+	(vim.uv.fs_realpath(temp_dir) or temp_dir) .. '/*', -- macOS reaches it through a link
 	'/var/tmp/*',
 
 	-- Environment files

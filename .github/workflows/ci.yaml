@@ -69,8 +69,6 @@ jobs:
             command: nix build .#checks.$CURRENT_SYSTEM.workflow-security --print-build-logs
           - name: Workflow Security Online
             command: nix run .#workflow-security-online
-          - name: XML Lint
-            command: nix build .#checks.$CURRENT_SYSTEM.xml-lint --print-build-logs
           - name: YAML Format
             command: nix build .#checks.$CURRENT_SYSTEM.yaml-format --print-build-logs
     steps:

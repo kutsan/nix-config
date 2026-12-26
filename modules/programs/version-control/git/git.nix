@@ -74,10 +74,12 @@
             conflictStyle = "zdiff3";
           };
 
-          mergetool.nvimmerge = {
-            cmd = "${nvim} -d $LOCAL $BASE $REMOTE $MERGED -c '$wincmd w' -c 'wincmd J'";
+          mergetool = {
             keepBackup = false;
-            trustexitcode = true;
+            nvimmerge = {
+              cmd = "${nvim} -d $LOCAL $BASE $REMOTE $MERGED -c '$wincmd w' -c 'wincmd J'";
+              trustexitcode = true;
+            };
           };
 
           commit.verbose = true;
