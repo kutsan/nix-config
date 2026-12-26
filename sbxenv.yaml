@@ -1,4 +1,4 @@
 schemaVersion: "1"
 
 kits:
-  - docker.io/matthisk/nix-direnv-kit:0.2.0
+  - docker.io/matthisk/nix-direnv-kit:0.2.0@sha256:c5865d25e0d0f3ab949b15da8eb7d81a2ddc7852beed3dff8212ce94e795491e
