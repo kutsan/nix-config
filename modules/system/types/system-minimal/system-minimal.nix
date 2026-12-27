@@ -18,7 +18,10 @@ in
   flake.modules.nixos.system-minimal =
     { pkgs, ... }:
     {
-      imports = [ sharedModule ];
+      imports = [
+        sharedModule
+        inputs.self.modules.nixos.nh
+      ];
 
       system.checks = selectStaticChecks pkgs.stdenv.hostPlatform.system;
 
