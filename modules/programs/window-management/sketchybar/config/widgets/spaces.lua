@@ -2,7 +2,8 @@ local components = require('components')
 local sbar = require('sketchybar')
 local styles = require('styles')
 
-local space_count = 9
+-- sketchybar tracks spaces in a 32-bit mask and only draws the ones that exist
+local max_space_count = 31
 
 ---@type layout.Widget
 return function(placement)
@@ -16,7 +17,7 @@ return function(placement)
 
 	sbar.add('item', 'spaces.inset_left', inset)
 
-	for index = 1, space_count do
+	for index = 1, max_space_count do
 		local space = sbar.add('space', 'spaces.' .. index, {
 			position = placement.position,
 			space = index,
