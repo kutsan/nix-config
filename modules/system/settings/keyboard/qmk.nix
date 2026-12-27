@@ -4,21 +4,26 @@
   };
 
   flake.modules.homeManager.qmk =
-    { config, ... }:
     {
-      xdg.configFile = {
-        "qmk/qmk.ini".text = ''
-          [user]
-          qmk_home = ${config.xdg.dataHome}/qmk-firmware
-          overlay_dir = ${config.xdg.configHome}/qmk-userspace
-          keyboard = keychron/v4/ansi
-          keymap = main
-        '';
-
-        qmk-userspace = {
-          source = ./userspace;
-          recursive = true;
-        };
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      firmwareDirectory = "${config.xdg.dataHome}/qmk-firmware";
+    in
+    {
+      xdg.configFile."qmk/qmk.ini".source = (pkgs.formats.ini { }).generate "qmk.ini" {
+        user.qmk_home = firmwareDirectory;
       };
+
+      # QMK writes its build output into its own folder, so the pinned source is copied out of
+      # the store.
+      home.activation.qmkFirmware = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run ${lib.getExe' pkgs.coreutils "mkdir"} --parents -- ${lib.escapeShellArg firmwareDirectory}
+        run ${lib.getExe pkgs.rsync} ''${VERBOSE_ARG:+"$VERBOSE_ARG"} --archive --delete --chmod=u+w -- \
+          ${pkgs.local.qmk-firmware}/ ${lib.escapeShellArg firmwareDirectory}/
+      '';
     };
 }

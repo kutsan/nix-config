@@ -1,0 +1,4 @@
+# Firmware files
+*.bin
+*.hex
+*.uf2
