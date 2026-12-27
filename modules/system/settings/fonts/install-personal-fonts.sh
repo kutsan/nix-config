@@ -15,20 +15,29 @@ decrypt_archive() {
 }
 
 extract_archive() {
-	local -r tarball_path=$1 output_directory=$2
+	local -r tarball_path=$1 output_directory=$2 verbose_argument=$3
 
 	mkdir -- "$output_directory"
-	tar --extract --gzip --file "$tarball_path" --directory "$output_directory"
+	tar ${verbose_argument:+"$verbose_argument"} --extract --gzip --file "$tarball_path" \
+		--directory "$output_directory"
 }
 
 replace_fonts() {
-	local -r source_directory=$1 install_directory=$2
+	local -r source_directory=$1 install_directory=$2 verbose_argument=$3
 
 	mkdir -p -- "$install_directory"
-	rsync --archive --delete -- "$source_directory/" "$install_directory/"
+	rsync ${verbose_argument:+"$verbose_argument"} --archive --delete -- \
+		"$source_directory/" "$install_directory/"
 }
 
 main() {
+	local verbose_argument=''
+
+	if [[ $1 == --verbose ]]; then
+		verbose_argument=$1
+		shift
+	fi
+
 	local -r archive_path=$1 key_file_path=$2 install_directory=$3
 	local -r stamp_path="$install_directory/.source"
 
@@ -55,8 +64,8 @@ main() {
 			exit 0
 		fi
 
-		extract_archive "$tarball_path" "$fonts_directory"
-		replace_fonts "$fonts_directory" "$install_directory"
+		extract_archive "$tarball_path" "$fonts_directory" "$verbose_argument"
+		replace_fonts "$fonts_directory" "$install_directory" "$verbose_argument"
 
 		printf '%s\n' "$archive_path" >"$stamp_path"
 		printf 'Installed the personal fonts into %s.\n' "$install_directory"
