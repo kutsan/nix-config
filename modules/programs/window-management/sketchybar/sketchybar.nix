@@ -16,6 +16,7 @@
       programs.sketchybar = {
         enable = true;
         configType = "lua";
+        sbarLuaPackage = pkgs.local.sbarlua;
         config = {
           source = pkgs.symlinkJoin {
             name = "sketchybar-config";
