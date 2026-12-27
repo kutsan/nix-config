@@ -17,7 +17,6 @@ concurrency:
 
 jobs:
   flake-evaluation:
-    name: Flake Evaluation
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -28,7 +27,6 @@ jobs:
         run: nix flake check --no-build --all-systems
 
   list-checks:
-    name: List Checks
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
@@ -72,7 +70,6 @@ jobs:
             nix build ".#checks.$system.$CHECK_NAME" --print-build-logs
 
   workflow-security-online:
-    name: Workflow Security Online
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
