@@ -44,7 +44,7 @@ function pill.add(properties)
 		icon = properties.has_icon and {
 			highlight_color = styles.palette.critical,
 			padding_left = pill.padding,
-			padding_right = styles.spacing.small,
+			padding_right = styles.spacing.medium,
 		} or { drawing = false },
 		label = {
 			highlight_color = styles.palette.critical,

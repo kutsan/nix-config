@@ -4,6 +4,7 @@ import EventKit
 let usage = """
     usage: macos-query display list
            macos-query calendar next-event --lookahead-minutes <minutes>
+                                           [--started-within-minutes <minutes>]
     """
 
 struct Display: Encodable {
@@ -92,7 +93,7 @@ func hasCalendarAccess(_ store: EKEventStore) -> Bool {
     return authorization.wait(timeout: .now() + 10) == .success && isAuthorized
 }
 
-func findNextEvent(lookaheadMinutes: Int) -> Event? {
+func findNextEvent(lookaheadMinutes: Int, startedWithinMinutes: Int) -> Event? {
     let store = EKEventStore()
 
     guard hasCalendarAccess(store) else {
@@ -101,11 +102,13 @@ func findNextEvent(lookaheadMinutes: Int) -> Event? {
 
     let now = Date()
     let horizon = now.addingTimeInterval(TimeInterval(lookaheadMinutes * 60))
+    let earliestStart = now.addingTimeInterval(TimeInterval(-startedWithinMinutes * 60))
     let predicate = store.predicateForEvents(withStart: now, end: horizon, calendars: nil)
 
     let upcoming = store.events(matching: predicate)
         .filter { !$0.isAllDay }
         .filter { $0.endDate > now }
+        .filter { $0.startDate > earliestStart }
         .filter { $0.status != .canceled }
         .filter { !isDeclined($0) }
         .sorted { $0.startDate < $1.startDate }
@@ -118,6 +121,25 @@ func findNextEvent(lookaheadMinutes: Int) -> Event? {
         startAt: Int(next.startDate.timeIntervalSince1970),
         endAt: Int(next.endDate.timeIntervalSince1970)
     )
+}
+
+func parseOptions(_ arguments: [String], allowed: Set<String>) -> [String: Int]? {
+    var options: [String: Int] = [:]
+    var index = 0
+
+    while index < arguments.count {
+        guard index + 1 < arguments.count,
+              allowed.contains(arguments[index]),
+              let value = Int(arguments[index + 1]),
+              value >= 0 else {
+            return nil
+        }
+
+        options[arguments[index]] = value
+        index += 2
+    }
+
+    return options
 }
 
 let arguments = Array(CommandLine.arguments.dropFirst())
@@ -134,14 +156,21 @@ case ["display", "list"]:
     printJSON(DisplayList(displays: listDisplays()))
 
 case ["calendar", "next-event"]:
-    guard arguments.count == 4,
-          arguments[2] == "--lookahead-minutes",
-          let lookaheadMinutes = Int(arguments[3]),
+    guard let options = parseOptions(
+              Array(arguments.dropFirst(2)),
+              allowed: ["--lookahead-minutes", "--started-within-minutes"]
+          ),
+          let lookaheadMinutes = options["--lookahead-minutes"],
           lookaheadMinutes > 0 else {
         fail(usage, status: 2)
     }
 
-    printJSON(NextEvent(nextEvent: findNextEvent(lookaheadMinutes: lookaheadMinutes)))
+    let nextEvent = findNextEvent(
+        lookaheadMinutes: lookaheadMinutes,
+        startedWithinMinutes: options["--started-within-minutes"] ?? 0
+    )
+
+    printJSON(NextEvent(nextEvent: nextEvent))
 
 default:
     fail(usage, status: 2)

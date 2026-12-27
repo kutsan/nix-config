@@ -1,13 +1,21 @@
 local components = require('components')
 local sbar = require('sketchybar')
 
-local lookahead_minutes = 720
-local imminent_minutes = 15
+local options = {
+	lookahead_minutes = 720,
+	imminent_minutes = 10,
+	started_within_minutes = 5,
+}
+
 local seconds_per_minute = 60
 local minutes_per_hour = 60
 local minutes_per_day = 1440
 local calendar_icon = '􀉉'
-local read_command = 'macos-query calendar next-event --lookahead-minutes ' .. lookahead_minutes
+local read_command = string.format(
+	'macos-query calendar next-event --lookahead-minutes %d --started-within-minutes %d',
+	options.lookahead_minutes,
+	options.started_within_minutes
+)
 
 ---@class widgets.NextEvent
 ---@field startAt integer
@@ -52,7 +60,7 @@ local function describe_next_event(query, now)
 	return {
 		icon = calendar_icon,
 		label = format_countdown(minutes),
-		is_highlighted = minutes <= imminent_minutes,
+		is_highlighted = minutes <= options.imminent_minutes,
 	}
 end
 

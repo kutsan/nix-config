@@ -1,9 +1,11 @@
 local components = require('components')
 local sbar = require('sketchybar')
 
-local visible_below = 60
-local critical_below = 40
-local empty_below = 20
+local options = {
+	visible_below = 60,
+	critical_below = 40,
+	empty_below = 20,
+}
 
 local icons = {
 	charging = '􀋦',
@@ -20,11 +22,11 @@ local function pick_icon(percentage, is_charging)
 		return icons.charging
 	end
 
-	if percentage < empty_below then
+	if percentage < options.empty_below then
 		return icons.empty
 	end
 
-	if percentage < critical_below then
+	if percentage < options.critical_below then
 		return icons.low
 	end
 
@@ -36,7 +38,7 @@ end
 local function describe_battery(report)
 	local percentage = math.tointeger(tonumber(report:match('(%d+)%%')))
 
-	if not percentage or percentage >= visible_below then
+	if not percentage or percentage >= options.visible_below then
 		return nil
 	end
 
@@ -45,7 +47,7 @@ local function describe_battery(report)
 	return {
 		icon = pick_icon(percentage, is_charging),
 		label = percentage .. '%',
-		is_highlighted = percentage < critical_below and not is_charging,
+		is_highlighted = percentage < options.critical_below and not is_charging,
 	}
 end
 
