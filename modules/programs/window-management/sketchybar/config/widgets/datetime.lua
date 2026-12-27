@@ -1,23 +1,17 @@
-local pill = require('components.pill')
-local sbar = require('sketchybar')
+local components = require('components')
 
----@type widgets.Widget
-return function(position)
-	local item = sbar.add('item', 'datetime.now', {
-		position = position,
+---@type layout.Widget
+return function(placement)
+	local item = components.pill.add({
+		name = 'datetime',
+		position = placement.position,
 		update_freq = 10,
-		icon = { drawing = false },
-		label = { padding_left = pill.padding, padding_right = pill.padding },
 	})
 
 	item:subscribe({ 'routine', 'forced' }, function()
 		-- `os.date` only returns a table for a format that starts with `*t`
-		item:set({
-			label = {
-				string = os.date('%a %Y-%m-%d %H:%M') --[[@as string]],
-			},
-		})
-	end)
+		local now = os.date('%a %Y-%m-%d %H:%M') --[[@as string]]
 
-	pill.add('datetime')
+		item:set(components.pill.build_properties({ label = now }))
+	end)
 end

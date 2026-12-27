@@ -1,15 +1,15 @@
-local pill = require('components.pill')
+local components = require('components')
 local sbar = require('sketchybar')
 local styles = require('styles')
 
 local space_count = 9
 
----@type widgets.Widget
-return function(position)
+---@type layout.Widget
+return function(placement)
 	---@type sketchybar.ItemProperties
 	local inset = {
-		position = position,
-		width = pill.padding - styles.spacing.medium,
+		position = placement.position,
+		width = components.pill.padding - styles.spacing.medium,
 		icon = { drawing = false },
 		label = { drawing = false },
 	}
@@ -18,7 +18,7 @@ return function(position)
 
 	for index = 1, space_count do
 		local space = sbar.add('space', 'spaces.' .. index, {
-			position = position,
+			position = placement.position,
 			space = index,
 			icon = {
 				string = tostring(index),
@@ -37,5 +37,5 @@ return function(position)
 	end
 
 	sbar.add('item', 'spaces.inset_right', inset)
-	pill.add('spaces')
+	components.pill.wrap({ name = 'spaces' })
 end

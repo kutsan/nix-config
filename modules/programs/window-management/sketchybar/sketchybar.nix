@@ -33,8 +33,9 @@
         };
         extraPackages = [
           osConfig.services.yabai.package
-          pkgs.local.macos-next-calendar-event
+          pkgs.local.macos-query
         ];
+        extraLuaPackages = luaPackages: [ luaPackages.dkjson ];
       };
 
       xdg.configFile.sketchybar.onChange = ''

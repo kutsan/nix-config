@@ -1,6 +1,6 @@
-local appearance = require('styles.appearance')
+local system = require('system')
 
-local current_appearance = appearance.current()
+local current_appearance = system.appearance.read()
 
 ---@class styles.Palette
 ---@field surface integer
@@ -15,11 +15,11 @@ local current_appearance = appearance.current()
 ---@field large integer
 
 ---@class styles.Style
----@field appearance styles.Appearance
+---@field appearance system.Appearance
 ---@field palette styles.Palette
 ---@field spacing styles.Spacing
 
----@type table<styles.Appearance, styles.Palette>
+---@type table<system.Appearance, styles.Palette>
 local palettes = {
 	dark = {
 		surface = 0xff121212,

@@ -1,4 +1,5 @@
-local indicator = require('components.indicator')
+local components = require('components')
+local sbar = require('sketchybar')
 
 local visible_below = 60
 local critical_below = 40
@@ -31,8 +32,8 @@ local function pick_icon(percentage, is_charging)
 end
 
 ---@param report string
----@return components.IndicatorContent?
-local function view(report)
+---@return components.PillContent?
+local function describe_battery(report)
 	local percentage = math.tointeger(tonumber(report:match('(%d+)%%')))
 
 	if not percentage or percentage >= visible_below then
@@ -46,14 +47,26 @@ local function view(report)
 	}
 end
 
----@type widgets.Widget
-return function(position)
-	indicator.add({
-		name = 'battery.level',
-		position = position,
+---@type layout.Widget
+return function(placement)
+	local item = components.pill.add({
+		name = 'battery',
+		position = placement.position,
+		display = placement.display,
 		update_freq = 60,
-		events = { 'power_source_change', 'system_woke' },
-		command = 'pmset -g batt',
-		view = view,
+		has_icon = true,
+		has_margin = true,
 	})
+
+	---@param output string | table
+	---@param exit_code integer
+	local function draw(output, exit_code)
+		local content = exit_code == 0 and type(output) == 'string' and describe_battery(output) or nil
+
+		item:set(components.pill.build_properties(content))
+	end
+
+	item:subscribe({ 'routine', 'forced', 'power_source_change', 'system_woke' }, function()
+		sbar.exec('pmset -g batt', draw)
+	end)
 end
