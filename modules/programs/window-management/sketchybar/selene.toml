@@ -1,3 +1,2 @@
 std = "lua53"
-# The stub declares functions whose parameters exist only for their types.
 exclude = ["types/*"]

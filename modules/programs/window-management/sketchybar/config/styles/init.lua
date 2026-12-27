@@ -1,5 +1,7 @@
 local appearance = require('styles.appearance')
 
+local current_appearance = appearance.current()
+
 ---@class styles.Palette
 ---@field surface integer
 ---@field content integer
@@ -13,6 +15,7 @@ local appearance = require('styles.appearance')
 ---@field large integer
 
 ---@class styles.Style
+---@field appearance styles.Appearance
 ---@field palette styles.Palette
 ---@field spacing styles.Spacing
 
@@ -39,6 +42,7 @@ local spacing = { small = 4, medium = 8, large = 12 }
 
 ---@type styles.Style
 return {
-	palette = palettes[appearance.current()],
+	appearance = current_appearance,
+	palette = palettes[current_appearance],
 	spacing = spacing,
 }
