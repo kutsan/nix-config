@@ -19,11 +19,17 @@ format_countdown() {
 	elif ((minutes < 60)); then
 		printf 'in %dm' "$minutes"
 	elif ((minutes < minutes_per_day)); then
-		printf 'in %dh%02dm' "$((minutes / 60))" "$((minutes % 60))"
+		printf 'in %dh' "$((minutes / 60))"
+
+		if ((minutes % 60 > 0)); then
+			printf '%02dm' "$((minutes % 60))"
+		fi
 	else
-		printf 'in %dd%dh' \
-			"$((minutes / minutes_per_day))" \
-			"$((minutes % minutes_per_day / 60))"
+		printf 'in %dd' "$((minutes / minutes_per_day))"
+
+		if ((minutes % minutes_per_day >= 60)); then
+			printf '%dh' "$((minutes % minutes_per_day / 60))"
+		fi
 	fi
 }
 
