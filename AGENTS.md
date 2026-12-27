@@ -1,5 +1,7 @@
 # AGENTS.md
 
+The exceptions to these rules are listed in [docs/known-gaps.md](docs/known-gaps.md). Read it before treating one as a mistake, and update it when a change adds or removes one.
+
 ## Declarative
 
 - Write a program as a home-manager module. Add a system module only for what needs the system: login shells, system services, privileged setup and apps installed system-wide.
