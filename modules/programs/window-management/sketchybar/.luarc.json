@@ -1,0 +1,24 @@
+{
+	"$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+	"runtime": {
+		"version": "Lua 5.5",
+		"path": ["config/?.lua", "config/?/init.lua"],
+		"pathStrict": true
+	},
+	"workspace": {
+		"checkThirdParty": "Disable",
+		"library": ["types"]
+	},
+	"type": {
+		"castNumberToInteger": false,
+		"checkTableShape": true
+	},
+	"diagnostics": {
+		"groupFileStatus": {
+			"await": "Any",
+			"conventions": "Any",
+			"luadoc": "Any",
+			"strong": "Any"
+		}
+	}
+}

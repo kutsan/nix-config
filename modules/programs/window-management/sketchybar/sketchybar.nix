@@ -1,34 +1,43 @@
+{ inputs, ... }:
 {
-  flake.modules.darwin.sketchybar =
+  flake.modules.darwin.sketchybar = {
+    home-manager.sharedModules = [ inputs.self.modules.homeManager.sketchybar ];
+  };
+
+  flake.modules.homeManager.sketchybar =
     {
       config,
       lib,
+      osConfig,
       pkgs,
       ...
     }:
-    let
-      configDirectory = pkgs.stdenvNoCC.mkDerivation {
-        name = "sketchybar-config";
-        src = lib.fileset.toSource {
-          root = ./.;
-          fileset = lib.fileset.difference ./. ./sketchybar.nix;
-        };
-        buildInputs = [ pkgs.bashNonInteractive ];
-        installPhase = ''cp --recursive -- . "$out"'';
-      };
-    in
     {
-      services.sketchybar = {
+      programs.sketchybar = {
         enable = true;
-        config = "${configDirectory}/sketchybarrc.sh";
+        configType = "lua";
+        config = {
+          source = pkgs.symlinkJoin {
+            name = "sketchybar-config";
+            paths = [
+              ./config
+              (pkgs.writeTextDir "nix/values.lua" "return ${
+                lib.generators.toLua { } {
+                  font_family = builtins.head config.fonts.fontconfig.defaultFonts.monospace;
+                }
+              }\n")
+            ];
+          };
+          recursive = true;
+        };
         extraPackages = [
-          config.services.yabai.package
+          osConfig.services.yabai.package
           pkgs.local.macos-next-calendar-event
         ];
       };
 
-      launchd.user.agents.sketchybar.environment.MONOSPACE_FONT_FAMILY =
-        builtins.head
-          config.home-manager.users.${config.systemConstants.primaryUser.username}.fonts.fontconfig.defaultFonts.monospace;
+      xdg.configFile.sketchybar.onChange = ''
+        ${lib.getExe config.programs.sketchybar.package} --reload
+      '';
     };
 }

@@ -1,0 +1,59 @@
+local indicator = require('components.indicator')
+
+local visible_below = 60
+local critical_below = 40
+local empty_below = 20
+
+local icons = {
+	charging = '􀋦',
+	medium = '􀺶',
+	low = '􀛩',
+	empty = '􀛪',
+}
+
+---@param percentage integer
+---@param is_charging boolean
+---@return string
+local function pick_icon(percentage, is_charging)
+	if is_charging then
+		return icons.charging
+	end
+
+	if percentage < empty_below then
+		return icons.empty
+	end
+
+	if percentage < critical_below then
+		return icons.low
+	end
+
+	return icons.medium
+end
+
+---@param report string
+---@return components.IndicatorContent?
+local function view(report)
+	local percentage = math.tointeger(tonumber(report:match('(%d+)%%')))
+
+	if not percentage or percentage >= visible_below then
+		return nil
+	end
+
+	return {
+		icon = pick_icon(percentage, report:find('AC Power', 1, true) ~= nil),
+		label = percentage .. '%',
+		is_highlighted = percentage < critical_below,
+	}
+end
+
+---@type widgets.Widget
+return function(position)
+	indicator.add({
+		name = 'battery.level',
+		position = position,
+		update_freq = 60,
+		events = { 'power_source_change', 'system_woke' },
+		command = 'pmset -g batt',
+		view = view,
+	})
+end
