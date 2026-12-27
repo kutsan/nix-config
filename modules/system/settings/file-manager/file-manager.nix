@@ -7,6 +7,7 @@ let
       FXDefaultSearchScope = "SCcf";
       FXPreferredViewStyle = "Nlsv";
       FXRemoveOldTrashItems = true;
+      ShowPathbar = true;
       ShowExternalHardDrivesOnDesktop = false;
       ShowRemovableMediaOnDesktop = false;
       _FXSortFoldersFirst = true;

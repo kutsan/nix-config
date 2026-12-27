@@ -4,6 +4,8 @@ let
       autohide = true;
       mineffect = "scale";
       mru-spaces = false;
+      # The bottom right corner opens a Quick Note by default
+      wvous-br-corner = 1;
     };
 
     WindowManager.EnableStandardClickToShowDesktop = false;
