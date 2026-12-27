@@ -12,9 +12,9 @@
             ];
           }
           ''
-            cd ${inputs.self}
+            cd -- "${inputs.self}"
             pinact run --fix=false --no-api
-            touch "$out"
+            touch -- "$out"
           '';
 
       apps.workflow-pins-update = {
@@ -26,7 +26,14 @@
           ];
           inheritPath = false;
           text = ''
-            cd "$(git rev-parse --show-toplevel)"
+            shopt -s inherit_errexit nullglob
+            IFS=$'\n\t'
+
+            export LC_ALL=C TZ=UTC
+            unset CDPATH
+            umask u=rwx,go=rx
+
+            cd -- "$(git rev-parse --show-toplevel)"
             pinact run --update
           '';
         };

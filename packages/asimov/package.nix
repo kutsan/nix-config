@@ -20,10 +20,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    install -D bin/asimov $out/bin/asimov
-    mkdir -p $out/libexec $out/share/asimov
-    cp -R lib/asimov $out/libexec/asimov
-    cp data/* $out/share/asimov/
+    install -D -- bin/asimov "$out/bin/asimov"
+    mkdir --parents -- "$out/libexec" "$out/share/asimov"
+    cp --recursive -- lib/asimov "$out/libexec/asimov"
+    cp -- data/* "$out/share/asimov/"
 
     runHook postInstall
   '';

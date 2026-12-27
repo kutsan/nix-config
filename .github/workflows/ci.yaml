@@ -16,87 +16,70 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  flake-evaluation:
+    name: Flake Evaluation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Setup environment
+        uses: $/.github/actions/setup-environment
+
+      - name: Evaluate the flake
+        run: nix flake check --no-build --all-systems
+
+  list-checks:
+    name: List Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      check-names: ${{ steps.list-checks.outputs.check-names }}
+    steps:
+      - name: Setup environment
+        uses: $/.github/actions/setup-environment
+
+      - name: List the checks
+        id: list-checks
+        run: |
+          system="$(nix config show system)" &&
+            check_names="$(nix eval --json ".#checks.$system" --apply builtins.attrNames)" &&
+            printf 'check-names=%s\n' "$check_names" >> "$GITHUB_OUTPUT"
+
   checks:
-    name: ${{ matrix.name }}
+    name: ${{ matrix.check }}
+    needs: list-checks
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - name: Flake Darwin Evaluation
-            command: nix build .#checks.$CURRENT_SYSTEM.flake-darwin-evaluation --print-build-logs
-          - name: Flake Evaluation
-            command: nix flake check --no-build --all-systems
-          - name: Flake NixOS Evaluation
-            command: nix build .#checks.$CURRENT_SYSTEM.flake-nixos-evaluation --print-build-logs
-          - name: JSON Format
-            command: nix build .#checks.$CURRENT_SYSTEM.json-format --print-build-logs
-          - name: Lua Annotations
-            command: nix build .#checks.$CURRENT_SYSTEM.lua-annotations --print-build-logs
-          - name: Lua Format
-            command: nix build .#checks.$CURRENT_SYSTEM.lua-format --print-build-logs
-          - name: Lua Lint
-            command: nix build .#checks.$CURRENT_SYSTEM.lua-lint --print-build-logs
-          - name: Lua Types
-            command: nix build .#checks.$CURRENT_SYSTEM.lua-types --print-build-logs
-          - name: Markdown Format
-            command: nix build .#checks.$CURRENT_SYSTEM.markdown-format --print-build-logs
-          - name: Markdown Lint
-            command: nix build .#checks.$CURRENT_SYSTEM.markdown-lint --print-build-logs
-          - name: Nix Format
-            command: nix build .#checks.$CURRENT_SYSTEM.nix-format --print-build-logs
-          - name: Nix Lint
-            command: nix build .#checks.$CURRENT_SYSTEM.nix-lint --print-build-logs
-          - name: NixOS Home Checks
-            command: nix build .#checks.$CURRENT_SYSTEM.nixos-home-checks --print-build-logs
-            cache: true
-          - name: Nu Format
-            command: nix build .#checks.$CURRENT_SYSTEM.nu-format --print-build-logs
-          - name: Nu Lint
-            command: nix build .#checks.$CURRENT_SYSTEM.nu-lint --print-build-logs
-          - name: Shell Format
-            command: nix build .#checks.$CURRENT_SYSTEM.shell-format --print-build-logs
-          - name: Shell Lint
-            command: nix build .#checks.$CURRENT_SYSTEM.shell-lint --print-build-logs
-          - name: TOML Format
-            command: nix build .#checks.$CURRENT_SYSTEM.toml-format --print-build-logs
-          - name: Workflow Lint
-            command: nix build .#checks.$CURRENT_SYSTEM.workflow-lint --print-build-logs
-          - name: Workflow Pins
-            command: nix build .#checks.$CURRENT_SYSTEM.workflow-pins --print-build-logs
-          - name: Workflow Security
-            command: nix build .#checks.$CURRENT_SYSTEM.workflow-security --print-build-logs
-          - name: Workflow Security Online
-            command: nix run .#workflow-security-online
-          - name: YAML Format
-            command: nix build .#checks.$CURRENT_SYSTEM.yaml-format --print-build-logs
+        check: ${{ fromJSON(needs.list-checks.outputs.check-names) }}
     steps:
-      - name: Checkout code
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          persist-credentials: false
-
-      # FIX: Move past 3.24.5 once cache-nix-action merges the store database of newer versions.
-      # https://github.com/nix-community/cache-nix-action/issues/372
-      - name: Install Nix
-        uses: DeterminateSystems/determinate-nix-action@d807decd753207f0fad037e6bef17ded35c92b04 # v3.24.5
-        with:
-          diagnostic-endpoint: ''
-          summarize: false
+      - name: Setup environment
+        uses: $/.github/actions/setup-environment
 
       - name: Restore and save the Nix store
-        if: ${{ matrix.cache }}
+        if: ${{ matrix.check == 'nixos-home-checks' }}
         uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
         with:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock', 'packages/**') }}
           restore-prefixes-first-match: nix-${{ runner.os }}-
 
-      - name: ${{ matrix.name }}
+      - name: Build the check
         env:
-          COMMAND: ${{ matrix.command }}
-          GITHUB_TOKEN: ${{ github.token }}
+          CHECK_NAME: ${{ matrix.check }}
         run: |
-          CURRENT_SYSTEM=$(nix config show system)
-          export CURRENT_SYSTEM
-          eval "$COMMAND"
+          system="$(nix config show system)" &&
+            nix build ".#checks.$system.$CHECK_NAME" --print-build-logs
+
+  workflow-security-online:
+    name: Workflow Security Online
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Setup environment
+        uses: $/.github/actions/setup-environment
+
+      - name: Audit the workflows
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: nix run .#workflow-security-online

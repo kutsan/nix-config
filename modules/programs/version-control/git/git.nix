@@ -153,7 +153,7 @@
             s = "status --short";
             sm = "submodule";
             sw = "switch";
-            fixup = "!git log -n 50 --pretty=format:'%h %s' --no-merges | ${fzf} | ${cut} -c -7 | ${xargs} -o git commit --fixup";
+            fixup = "!git log --max-count=50 --pretty=format:'%h %s' --no-merges | ${fzf} | ${cut} --characters=-7 | ${xargs} --open-tty git commit --fixup";
           };
         };
 

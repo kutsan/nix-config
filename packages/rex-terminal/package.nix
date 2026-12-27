@@ -32,14 +32,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preInstall
 
     app="$out/Applications/${finalAttrs.meta.mainDarwinApp}"
-    mkdir -p "$app" "$out/bin"
-    cp -R . "$app"
+    mkdir --parents -- "$app" "$out/bin"
+    cp --recursive -- . "$app"
 
     cat > "$out/bin/rex-terminal" <<EOF
     #!${stdenvNoCC.shell}
     exec /usr/bin/open -a "$app" --args "\$@"
     EOF
-    chmod +x "$out/bin/rex-terminal"
+    chmod u=rwx,go=rx -- "$out/bin/rex-terminal"
 
     runHook postInstall
   '';

@@ -183,9 +183,9 @@ in
             ];
           }
           ''
-            mkdir --parents "$HOME/.config" "$HOME/.local/share/nvim/site/pack"
-            ln --symbolic ${config.xdg.configFile.nvim.source} "$HOME/.config/nvim"
-            ln --symbolic ${
+            mkdir --parents -- "$HOME/.config" "$HOME/.local/share/nvim/site/pack"
+            ln --symbolic -- ${config.xdg.configFile.nvim.source} "$HOME/.config/nvim"
+            ln --symbolic -- ${
               config.xdg.dataFile."nvim/site/pack/hm".source
             } "$HOME/.local/share/nvim/site/pack/hm"
 

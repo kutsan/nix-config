@@ -143,8 +143,8 @@ in
             ];
           }
           ''
-            mkdir --parents "$HOME/.config/ghostty"
-            ln --symbolic ${config.xdg.configFile."ghostty/themes".source} "$HOME/.config/ghostty/themes"
+            mkdir --parents -- "$HOME/.config/ghostty"
+            ln --symbolic -- ${config.xdg.configFile."ghostty/themes".source} "$HOME/.config/ghostty/themes"
             ghostty +validate-config --config-file=${config.xdg.configFile."ghostty/config".source}
             touch -- "$out"
           ''

@@ -1,11 +1,21 @@
 #!/usr/bin/env bash
 
 set -o errexit -o nounset -o pipefail
+shopt -s inherit_errexit nullglob
 IFS=$'\n\t'
 
-readonly config_dir="${0%/*}/config"
+export LC_ALL=C TZ=UTC
+unset CDPATH
+umask u=rwx,go=rx
 
-for name in settings rules signals; do
-	# shellcheck source=/dev/null
-	source "$config_dir/$name.sh"
-done
+main() {
+	local -r config_directory="$1"
+	local name
+
+	for name in settings rules signals; do
+		# shellcheck source=/dev/null
+		source "$config_directory/$name.sh"
+	done
+}
+
+main "${0%/*}/config"

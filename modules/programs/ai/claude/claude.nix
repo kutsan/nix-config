@@ -12,8 +12,8 @@
       # and is only placed when it is missing.
       system.activationScripts.applications.text = lib.mkAfter ''
         if [[ ! -e "/Applications/Claude.app" ]]; then
-          echo "seeding /Applications/Claude.app..." >&2
-          ${lib.getExe pkgs.rsync} --archive --chmod=u+w --chown=${config.system.primaryUser}:admin \
+          printf '%s\n' "seeding /Applications/Claude.app..." >&2
+          ${lib.getExe pkgs.rsync} --archive --chmod=u+w --chown=${config.system.primaryUser}:admin -- \
             ${pkgs.local.claude}/Applications/Claude.app/ "/Applications/Claude.app"
         fi
       '';

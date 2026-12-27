@@ -13,9 +13,9 @@
     in
     {
       checks.markdown-lint = pkgs.runCommand "check-markdown-lint" { nativeBuildInputs = [ rumdl ]; } ''
-        cd ${inputs.self}
+        cd -- "${inputs.self}"
         rumdl check --no-cache --deny-config-warnings .
-        touch "$out"
+        touch -- "$out"
       '';
     };
 }

@@ -53,7 +53,7 @@ in
         in
         # Docker's kit builder can't follow links into the Nix store.
         pkgs.runCommand "sbx-kit-${kitName}" { } ''
-          cp --recursive --dereference ${linkedKitFiles} "$out"
+          cp --recursive --dereference -- ${linkedKitFiles} "$out"
         '';
 
       environmentFile = (pkgs.formats.yaml { }).generate "sbxenv.yaml" {

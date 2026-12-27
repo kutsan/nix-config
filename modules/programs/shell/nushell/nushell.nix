@@ -103,7 +103,7 @@ in
               --config ${startupFile "config.nu"} \
               --env-config ${startupFile "env.nu"} \
               --commands ""
-            touch "$out"
+            touch -- "$out"
           ''
         )
       ];

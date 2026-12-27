@@ -1,0 +1,6 @@
+paths:
+  .github/workflows/**/*.yaml:
+    ignore:
+      # FIX: Drop once actionlint knows the `$/` self-repository syntax.
+      # https://github.com/rhysd/actionlint/pull/732
+      - 'specifying action "\$/.+" in invalid format because ref is missing'

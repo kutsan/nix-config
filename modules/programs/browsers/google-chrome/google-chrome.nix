@@ -11,8 +11,8 @@
       # and is only placed when it is missing.
       system.activationScripts.applications.text = lib.mkAfter ''
         if [[ ! -e "/Applications/Google Chrome.app" ]]; then
-          echo "seeding /Applications/Google Chrome.app..." >&2
-          ${lib.getExe pkgs.rsync} --archive --chmod=u+w --chown=${config.system.primaryUser}:admin \
+          printf '%s\n' "seeding /Applications/Google Chrome.app..." >&2
+          ${lib.getExe pkgs.rsync} --archive --chmod=u+w --chown=${config.system.primaryUser}:admin -- \
             "${pkgs.local.google-chrome}/Applications/Google Chrome.app/" "/Applications/Google Chrome.app"
         fi
       '';

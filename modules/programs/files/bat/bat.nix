@@ -34,7 +34,7 @@ in
             ];
           }
           ''
-            echo x | BAT_CONFIG_PATH=${config.xdg.configFile."bat/config".source} bat > /dev/null
+            printf '%s\n' x | BAT_CONFIG_PATH=${config.xdg.configFile."bat/config".source} bat > /dev/null
             touch -- "$out"
           ''
         )

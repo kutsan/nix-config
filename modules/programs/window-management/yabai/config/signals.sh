@@ -1,15 +1,12 @@
-set -o errexit -o nounset -o pipefail
-IFS=$'\n\t'
+readonly SCRIPTS_DIR="${BASH_SOURCE[0]%/config/*}/scripts"
 
-readonly scripts_dir="${BASH_SOURCE[0]%/config/*}/scripts"
-
-readonly recover_focus='yabai --message query --windows --window &> /dev/null || yabai --message window --focus mouse'
+readonly RECOVER_FOCUS='yabai --message query --windows --window > /dev/null 2>&1 || yabai --message window --focus mouse'
 
 yabai --message signal \
-	--add event=window_destroyed action="$recover_focus"
+	--add event=window_destroyed action="$RECOVER_FOCUS"
 yabai --message signal \
-	--add event=application_terminated action="$recover_focus"
+	--add event=application_terminated action="$RECOVER_FOCUS"
 
 yabai --message signal \
 	--add event=window_focused \
-	action="$scripts_dir/auto-unzoom.sh \$YABAI_WINDOW_ID"
+	action="$SCRIPTS_DIR/auto-unzoom.sh \$YABAI_WINDOW_ID"

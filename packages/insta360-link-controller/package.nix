@@ -48,8 +48,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    mkdir --parents "$out/Applications"
-    cp --recursive . "$out/Applications/${finalAttrs.meta.mainDarwinApp}"
+    mkdir --parents -- "$out/Applications"
+    cp --recursive -- . "$out/Applications/${finalAttrs.meta.mainDarwinApp}"
 
     runHook postInstall
   '';

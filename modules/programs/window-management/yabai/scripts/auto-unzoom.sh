@@ -1,5 +1,9 @@
-set -o errexit -o nounset -o pipefail
+shopt -s inherit_errexit nullglob
 IFS=$'\n\t'
+
+export LC_ALL=C TZ=UTC
+unset CDPATH
+umask u=rwx,go=rx
 
 parse_windows() {
 	jq --raw-output '
@@ -12,11 +16,11 @@ parse_windows() {
 }
 
 frame_of() {
-	local -r target=$1
+	local -r target="$1"
 	local id frame fullscreen parent
 
 	while IFS=$'\t' read -r id frame fullscreen parent; do
-		if [[ $id == "$target" ]]; then
+		if [[ "$id" == "$target" ]]; then
 			printf '%s\n' "$frame"
 			return 0
 		fi
@@ -26,11 +30,11 @@ frame_of() {
 }
 
 exclude_node() {
-	local -r node=$1
+	local -r node="$1"
 	local id frame fullscreen parent
 
 	while IFS=$'\t' read -r id frame fullscreen parent; do
-		if [[ -n $node && $frame == "$node" ]]; then
+		if [[ -n "$node" && "$frame" == "$node" ]]; then
 			continue
 		fi
 
@@ -43,7 +47,7 @@ dedupe_nodes() {
 	local id frame fullscreen parent
 
 	while IFS=$'\t' read -r id frame fullscreen parent; do
-		case $seen in
+		case "$seen" in
 		*$'\n'"$frame"$'\n'*)
 			continue
 			;;
@@ -58,9 +62,9 @@ plan_unzoom() {
 	local id frame fullscreen parent
 
 	while IFS=$'\t' read -r id frame fullscreen parent; do
-		if [[ $fullscreen == true ]]; then
+		if [[ "$fullscreen" == true ]]; then
 			printf '%s\t%s\n' "$id" zoom-fullscreen
-		elif [[ $parent == true ]]; then
+		elif [[ "$parent" == true ]]; then
 			printf '%s\t%s\n' "$id" zoom-parent
 		fi
 	done
@@ -75,12 +79,13 @@ apply_unzoom() {
 }
 
 main() {
-	local -r focused_id=${1:-0}
+	local -r focused_id="${1:-0}"
 	local windows rows focused_frame
 
-	windows=$(yabai --message query --windows --space)
-	rows=$(parse_windows <<<"$windows")
-	focused_frame=$(frame_of "$focused_id" <<<"$rows")
+	windows="$(yabai --message query --windows --space)"
+	rows="$(parse_windows <<<"$windows")"
+	focused_frame="$(frame_of "$focused_id" <<<"$rows")"
+	readonly windows rows focused_frame
 
 	printf '%s\n' "$rows" |
 		exclude_node "$focused_frame" |

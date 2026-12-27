@@ -32,7 +32,7 @@ vimUtils.buildVimPlugin {
   # The plugin starts the server from `server/cursortab` in its own folder, so only the binary is
   # kept there, in place of the Go sources.
   postInstall = ''
-    rm -r -- "$out/server"
+    rm --recursive -- "$out/server"
     install -D -- ${lib.getExe' server "cursortab"} "$out/server/cursortab"
   '';
 

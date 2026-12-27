@@ -58,7 +58,7 @@
             env.FZF_DEFAULT_OPTS = config.home.sessionVariables.FZF_DEFAULT_OPTS;
           }
           ''
-            echo x | fzf --filter x > /dev/null
+            printf '%s\n' x | fzf --filter x > /dev/null
             touch -- "$out"
           ''
         )

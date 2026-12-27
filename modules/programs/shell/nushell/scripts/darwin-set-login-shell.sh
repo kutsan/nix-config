@@ -1,6 +1,9 @@
-set -o errexit -o nounset -o pipefail
-shopt -s inherit_errexit
+shopt -s inherit_errexit nullglob
 IFS=$'\n\t'
+
+export LC_ALL=C TZ=UTC
+unset CDPATH
+umask u=rwx,go=rx
 
 has_login_shell() {
 	local -r user_record_path="$1" login_shell="$2"

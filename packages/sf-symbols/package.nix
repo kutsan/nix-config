@@ -48,11 +48,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    mkdir --parents "$out/Applications"
-    cp --recursive "Applications/${finalAttrs.meta.mainDarwinApp}" "$out/Applications"
+    mkdir --parents -- "$out/Applications"
+    cp --recursive -- "Applications/${finalAttrs.meta.mainDarwinApp}" "$out/Applications"
 
-    install -D --mode=u=rw,go=r --target-directory="$fonts/share/fonts/opentype" Library/Fonts/*.otf
-    install -D --mode=u=rw,go=r --target-directory="$fonts/share/fonts/truetype" Library/Fonts/*.ttf
+    install -D --mode=u=rw,go=r --target-directory="$fonts/share/fonts/opentype" -- Library/Fonts/*.otf
+    install -D --mode=u=rw,go=r --target-directory="$fonts/share/fonts/truetype" -- Library/Fonts/*.ttf
 
     runHook postInstall
   '';
