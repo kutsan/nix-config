@@ -102,7 +102,6 @@ in
 
         extraPackages = with pkgs; [
           # Plugin Dependencies
-          codediff-watcher
           curl
           fd
           git
