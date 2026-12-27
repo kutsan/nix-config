@@ -39,6 +39,8 @@
       };
     in
     {
+      programs.git.ignores = [ "**/.claude/settings.local.json" ];
+
       sbx.kits.claude-config = {
         descriptor = {
           displayName = "Claude Code configuration";
