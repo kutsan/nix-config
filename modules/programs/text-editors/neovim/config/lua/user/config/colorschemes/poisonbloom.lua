@@ -38,6 +38,9 @@ local opts = {
 					fg = colors.text,
 				},
 
+				-- Macro recording banner
+				MacroRecordingBanner = { fg = colors.base, bg = colors.red },
+
 				-- Plugin `mini.indentscope`
 				MiniIndentscopeSymbol = {
 					fg = utils.darken(colors.overlay0, 0.4, colors.base),
