@@ -34,7 +34,6 @@ end
 
 local keymap = vim.keymap
 
--- Select
 keymap.set(
 	{ 'x', 'o' },
 	'is',
@@ -84,7 +83,6 @@ keymap.set(
 	{ desc = 'Inner parameter' }
 )
 
--- Swap
 keymap.set('n', 'g>a', function()
 	text_objects_swap.swap_next('@parameter.inner')
 end, { desc = 'Swap next parameter' })
@@ -104,7 +102,6 @@ keymap.set('n', 'g<f', function()
 	text_objects_swap.swap_previous('@function.outer')
 end, { desc = 'Swap previous function' })
 
--- Move
 keymap.set({ 'n', 'x', 'o' }, ']f', function()
 	text_objects_move.goto_next_start('@function.outer', 'textobjects')
 end, { desc = 'Next function start' })

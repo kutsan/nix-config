@@ -2,51 +2,41 @@ local keymap = vim.keymap
 
 local is_mac = vim.fn.has('mac') == 1
 
--- Disable built-in snippet navigation keymaps.
 keymap.set({ 'i', 's' }, '<Tab>', function()
 	return '<Tab>'
-end, { expr = true, silent = true })
+end, { expr = true, silent = true, desc = 'Tab without the built-in snippet navigation' })
 keymap.set({ 'i', 's' }, '<S-Tab>', function()
 	return '<S-Tab>'
-end, { expr = true, silent = true })
+end, { expr = true, silent = true, desc = 'Shift-Tab without the built-in snippet navigation' })
 
--- Save file.
 keymap.set('n', '\\w', function()
 	vim.cmd.write({
 		mods = { silent = true },
 	})
-end, { silent = true })
+end, { silent = true, desc = 'Save file' })
 
--- Set <C-i> to itself to support separate mappings for <Tab> and <C-i>.
-keymap.set('n', '<C-i>', '<C-i>')
+keymap.set('n', '<C-i>', '<C-i>', { desc = 'Keep <C-i> separate from <Tab>' })
 
--- Jump back and forward.
-keymap.set('n', is_mac and '<D-[>' or '<A-Left>', '<C-o>')
-keymap.set('n', is_mac and '<D-]>' or '<A-Right>', '<C-i>')
+keymap.set('n', is_mac and '<D-[>' or '<A-Left>', '<C-o>', { desc = 'Jump back' })
+keymap.set('n', is_mac and '<D-]>' or '<A-Right>', '<C-i>', { desc = 'Jump forward' })
 
--- Pane navigation.
-keymap.set('n', '<C-j>', '<C-w>j')
-keymap.set('n', '<C-k>', '<C-w>k')
-keymap.set('n', '<C-h>', '<C-w>h')
-keymap.set('n', '<C-l>', '<C-w>l')
+keymap.set('n', '<C-j>', '<C-w>j', { desc = 'Focus window below' })
+keymap.set('n', '<C-k>', '<C-w>k', { desc = 'Focus window above' })
+keymap.set('n', '<C-h>', '<C-w>h', { desc = 'Focus window to the left' })
+keymap.set('n', '<C-l>', '<C-w>l', { desc = 'Focus window to the right' })
 
--- Close the current tab page.
 keymap.set('n', '<C-w>C', function()
 	vim.cmd.tabclose()
-end, { silent = true })
+end, { silent = true, desc = 'Close the current tab page' })
 
--- Close every tab page but the current one.
 keymap.set('n', '<C-w>O', function()
 	vim.cmd.tabonly()
-end, { silent = true })
+end, { silent = true, desc = 'Close every tab page but the current one' })
 
--- Toggle folds.
-keymap.set('n', '<Tab>', 'za')
+keymap.set('n', '<Tab>', 'za', { desc = 'Toggle fold' })
 
--- Always send contents of a `x` command to the black hole register.
-keymap.set('n', 'x', '"_x')
+keymap.set('n', 'x', '"_x', { desc = 'Delete character without yanking it' })
 
--- Refactor word under cursor.
 keymap.set('n', 'c*', function()
 	local word_under_cursor = vim.fn.expand('<cword>')
 	local escaped_word = vim.fn.escape(word_under_cursor, '/\\')
@@ -55,7 +45,7 @@ keymap.set('n', 'c*', function()
 	vim.fn.setreg('/', pattern)
 
 	vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('cgn', true, false, true), 'n', false)
-end)
+end, { desc = 'Refactor word under cursor, forward' })
 keymap.set('n', 'c#', function()
 	local word_under_cursor = vim.fn.expand('<cword>')
 	local escaped_word = vim.fn.escape(word_under_cursor, '/\\')
@@ -64,58 +54,59 @@ keymap.set('n', 'c#', function()
 	vim.fn.setreg('/', pattern)
 
 	vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('cgN', true, false, true), 'n', false)
-end)
+end, { desc = 'Refactor word under cursor, backward' })
 
--- Snippet navigation.
 vim.keymap.set({ 'i', 's' }, '<C-j>', function()
 	if vim.snippet.active({ direction = 1 }) then
 		vim.snippet.jump(1)
 	end
-end, { silent = true })
+end, { silent = true, desc = 'Jump to the next snippet placeholder' })
 vim.keymap.set({ 'i', 's' }, '<C-k>', function()
 	if vim.snippet.active({ direction = -1 }) then
 		vim.snippet.jump(-1)
 	end
-end, { silent = true })
+end, { silent = true, desc = 'Jump to the previous snippet placeholder' })
 
--- Remap `j` and `k` for dealing with word wrap.
-keymap.set({ 'n', 'x' }, 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
-keymap.set({ 'n', 'x' }, 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
+keymap.set(
+	{ 'n', 'x' },
+	'k',
+	"v:count == 0 ? 'gk' : 'k'",
+	{ expr = true, silent = true, desc = 'Up, by display line when wrapped' }
+)
+keymap.set(
+	{ 'n', 'x' },
+	'j',
+	"v:count == 0 ? 'gj' : 'j'",
+	{ expr = true, silent = true, desc = 'Down, by display line when wrapped' }
+)
 
--- Copy to system clipboard.
-keymap.set({ 'n', 'x' }, '<D-c>', '"*y')
+keymap.set({ 'n', 'x' }, '<D-c>', '"*y', { desc = 'Copy to system clipboard' })
 
--- Scroll viewport faster.
-keymap.set('n', '<C-e>', '3<C-e>')
-keymap.set('n', '<C-y>', '3<C-y>')
+keymap.set('n', '<C-e>', '3<C-e>', { desc = 'Scroll down faster' })
+keymap.set('n', '<C-y>', '3<C-y>', { desc = 'Scroll up faster' })
 
--- Resize current window sizes.
-keymap.set('n', '<S-Up>', '2<C-w>+')
-keymap.set('n', '<S-Down>', '2<C-w>-')
-keymap.set('n', '<S-Right>', '2<C-w>>')
-keymap.set('n', '<S-Left>', '2<C-w><')
+keymap.set('n', '<S-Up>', '2<C-w>+', { desc = 'Increase window height' })
+keymap.set('n', '<S-Down>', '2<C-w>-', { desc = 'Decrease window height' })
+keymap.set('n', '<S-Right>', '2<C-w>>', { desc = 'Increase window width' })
+keymap.set('n', '<S-Left>', '2<C-w><', { desc = 'Decrease window width' })
 
--- Disable `J` to prevent accidental line joining.
-keymap.set('n', 'J', '<Nop>')
+keymap.set('n', 'J', '<Nop>', { desc = 'Disabled to prevent accidental line joining' })
 
--- Remove current buffer without losing window layout.
 keymap.set('n', '\\q', function()
 	local buffer = require('user.api.keymaps.buffer')
 	buffer.remove({ force = false })
-end, { silent = true })
+end, { silent = true, desc = 'Remove buffer, keeping the window layout' })
 keymap.set('n', '\\Q', function()
 	local buffer = require('user.api.keymaps.buffer')
 	buffer.remove({ force = true })
-end, { silent = true })
+end, { silent = true, desc = 'Force remove buffer, keeping the window layout' })
 
--- Open URL under cursor in browser or open path in GUI explorer.
 keymap.set('n', 'gb', function()
 	local url = vim.fn.expand('<cfile>')
 
 	vim.ui.open(url)
-end, { silent = true })
+end, { silent = true, desc = 'Open URL or path under cursor' })
 
--- Toggle common options.
 keymap.set('n', 'cos', function()
 	vim.o.spell = not vim.o.spell
 end, { desc = 'Toggle spell' })
@@ -132,10 +123,13 @@ keymap.set('n', 'coD', function()
 	vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end, { desc = 'Toggle diagnostics' })
 
--- Select last changed or yanked area.
-keymap.set('n', 'gV', "'`[' .. strpart(getregtype(), 0, 1) .. '`]'", { expr = true })
+keymap.set(
+	'n',
+	'gV',
+	"'`[' .. strpart(getregtype(), 0, 1) .. '`]'",
+	{ expr = true, desc = 'Select last changed or yanked area' }
+)
 
--- Open undo history.
 vim.keymap.set('n', '<Space>u', function()
 	vim.cmd.packadd('nvim.undotree')
 
