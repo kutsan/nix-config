@@ -7,5 +7,6 @@ IFS=$'\n\t'
 config_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 readonly config_dir
 
+source "$config_dir/styles/main.sh"
 (source "$config_dir/options/main.sh")
 (source "$config_dir/sections/main.sh")

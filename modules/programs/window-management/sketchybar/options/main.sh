@@ -7,3 +7,4 @@ script_dir="${BASH_SOURCE[0]%/*}"
 
 (source "$script_dir/bar.sh")
 (source "$script_dir/defaults.sh")
+(source "$script_dir/appearance/item.sh")

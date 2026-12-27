@@ -10,5 +10,10 @@ readonly style_loaded=1
 
 script_dir="${BASH_SOURCE[0]%/*}"
 
-source "$script_dir/themes/dark.sh"
+# macOS only sets this key, to `Dark`, while the appearance is dark
+appearance="$(/usr/bin/defaults read -globalDomain AppleInterfaceStyle 2>/dev/null || printf 'Light')"
+readonly appearance
+readonly theme="${appearance,,}"
+
+source "$script_dir/themes/$theme.sh"
 source "$script_dir/tokens.sh"
