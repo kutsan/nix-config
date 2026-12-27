@@ -7,9 +7,9 @@ let
   inherit (stdenv.hostPlatform) darwinArch darwinMinVersion;
 in
 swiftPackages.stdenv.mkDerivation {
-  name = "macos-next-calendar-event";
+  name = "macos-query";
 
-  src = ./next-calendar-event.swift;
+  src = ./macos-query.swift;
   dontUnpack = true;
 
   nativeBuildInputs = [ swiftPackages.swift ];
@@ -18,7 +18,7 @@ swiftPackages.stdenv.mkDerivation {
     runHook preBuild
 
     swiftc -O -target ${darwinArch}-apple-macosx${darwinMinVersion} \
-      -o next-calendar-event "$src"
+      -o macos-query "$src"
 
     runHook postBuild
   '';
@@ -26,14 +26,14 @@ swiftPackages.stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
 
-    install -D --target-directory="$out/bin" -- next-calendar-event
+    install -D --target-directory="$out/bin" -- macos-query
 
     runHook postInstall
   '';
 
   meta = {
-    description = "Print the minutes until the next macOS Calendar event and its title";
-    mainProgram = "next-calendar-event";
+    description = "Print facts about macOS as JSON";
+    mainProgram = "macos-query";
     platforms = lib.platforms.darwin;
   };
 }
