@@ -40,10 +40,12 @@ local function describe_battery(report)
 		return nil
 	end
 
+	local is_charging = report:find('AC Power', 1, true) ~= nil
+
 	return {
-		icon = pick_icon(percentage, report:find('AC Power', 1, true) ~= nil),
+		icon = pick_icon(percentage, is_charging),
 		label = percentage .. '%',
-		is_highlighted = percentage < critical_below,
+		is_highlighted = percentage < critical_below and not is_charging,
 	}
 end
 
