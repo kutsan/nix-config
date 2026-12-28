@@ -24,6 +24,7 @@
           # Search & Filter
           workspaces = true;
           filter_mode_shell_up_key_binding = "session";
+          search.shells = "all";
 
           # Behavior
           enter_accept = false;
