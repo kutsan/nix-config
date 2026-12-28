@@ -266,9 +266,12 @@
             binary.path = lib.getExe pkgs.typos-lsp;
             initialization_options.diagnosticSeverity = "Hint";
           };
-          harper-ls.binary = {
-            path = lib.getExe pkgs.harper;
-            arguments = [ "--stdio" ];
+          harper-ls = {
+            binary = {
+              path = lib.getExe pkgs.harper;
+              arguments = [ "--stdio" ];
+            };
+            settings.harper-ls.isolateEnglish = true;
           };
         };
       };
