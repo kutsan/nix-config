@@ -3,6 +3,15 @@ local running_through_sudo = vim.env.SUDO_USER ~= nil
 vim.o.modeline = false -- Ignore modelines in files.
 vim.o.confirm = true -- Ask to save instead of failing when leaving a modified buffer.
 vim.o.undolevels = 100000 -- Keep up to 100000 changes of undo history.
+vim.o.sessionoptions = {
+	'buffers', -- Hidden and unloaded buffers.
+	'curdir', -- The current directory.
+	'folds', -- Open and closed folds and local fold options.
+	'help', -- The help window.
+	'tabpages', -- All tab pages.
+	'winsize', -- Window sizes.
+	'terminal', -- Terminal windows.
+}
 
 if running_through_sudo then
 	vim.o.swapfile = false -- Don't write swap files under sudo.

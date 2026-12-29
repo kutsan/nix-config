@@ -82,3 +82,15 @@ vim.api.nvim_create_autocmd({ 'FileType', 'BufWinEnter' }, {
 		end)
 	end,
 })
+
+vim.api.nvim_create_autocmd('SessionWritePre', {
+	desc = 'Close CodeDiff tabs, which a session cannot restore.',
+	group = vim.api.nvim_create_augroup('user.plugin.codediff.session', { clear = true }),
+	callback = function()
+		for _, tabpage in ipairs(vim.api.nvim_list_tabpages()) do
+			if #vim.api.nvim_list_tabpages() > 1 and codediff.get_session(tabpage) then
+				vim.cmd.tabclose(vim.api.nvim_tabpage_get_number(tabpage))
+			end
+		end
+	end,
+})
