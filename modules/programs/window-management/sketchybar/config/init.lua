@@ -1,17 +1,18 @@
 local events = require('events')
 local layout = require('layout')
 local options = require('options')
-local sbar = require('sketchybar')
+local sketchybar = require('sketchybar')
+local styles = require('styles')
 local system = require('system')
 
-local current_main_display = system.main_display.read()
+local theme = styles.themes[system.appearance.read_sync()]
 
-sbar.begin_config()
+sketchybar.begin_config()
 
-sbar.bar(options.bar)
-sbar.default(options.defaults)
-layout.add({ main_display = current_main_display })
-events.watch({ main_display = current_main_display })
+sketchybar.bar(options.bar)
+sketchybar.default(options.build_defaults(theme))
+layout.render({ theme = theme })
+events.watch({ theme = theme })
 
-sbar.end_config()
-sbar.event_loop()
+sketchybar.end_config()
+sketchybar.event_loop()

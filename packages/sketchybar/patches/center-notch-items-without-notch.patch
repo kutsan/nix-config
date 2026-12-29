@@ -1,0 +1,41 @@
+--- a/src/bar.c
++++ b/src/bar.c
+@@ -223,14 +223,35 @@
+                                    -max(g_bar_manager.background.padding_right,
+                                           0                                  );
+ 
++  // Without a notch the centered items take its place, and the row of items
++  // left of it, centered and right of it is centered as one
++  int notch_row_shift = 0;
++  if (!has_notch) {
++    int center_left_length = bar_manager_length_for_bar_side(
++                                                         &g_bar_manager,
++                                                         bar,
++                                                         POSITION_CENTER_LEFT);
++
++    int center_right_length = bar_manager_length_for_bar_side(
++                                                        &g_bar_manager,
++                                                        bar,
++                                                        POSITION_CENTER_RIGHT);
++
++    notch_width = center_length;
++    notch_row_shift = (center_left_length - center_right_length) / 2;
++  }
++
+   uint32_t bar_center_first_item_x = (bar->window.frame.size.width
+-                                      - center_length) / 2;
++                                      - center_length) / 2
++                                     + notch_row_shift;
+ 
+   uint32_t bar_center_right_first_item_x = (bar->window.frame.size.width
+-                                            + notch_width) / 2;
++                                            + notch_width) / 2
++                                           + notch_row_shift;
+ 
+   uint32_t bar_center_left_first_item_x = (bar->window.frame.size.width
+-                                           - notch_width) / 2;
++                                           - notch_width) / 2
++                                          + notch_row_shift;
+ 
+   uint32_t* next_position = NULL;
+   uint32_t y = bar->window.frame.size.height / 2;

@@ -1,5 +1,5 @@
 local components = require('components')
-local sbar = require('sketchybar')
+local system = require('system')
 
 local options = {
 	visible_below = 60,
@@ -14,63 +14,49 @@ local icons = {
 	empty = '􀛪',
 }
 
----@param percentage integer
----@param is_charging boolean
+---@param battery system.Battery
 ---@return string
-local function pick_icon(percentage, is_charging)
-	if is_charging then
+local function pick_icon(battery)
+	if battery.is_charging then
 		return icons.charging
 	end
 
-	if percentage < options.empty_below then
+	if battery.percentage < options.empty_below then
 		return icons.empty
 	end
 
-	if percentage < options.critical_below then
+	if battery.percentage < options.critical_below then
 		return icons.low
 	end
 
 	return icons.medium
 end
 
----@param report string
----@return components.PillContent?
-local function describe_battery(report)
-	local percentage = math.tointeger(tonumber(report:match('(%d+)%%')))
-
-	if not percentage or percentage >= options.visible_below then
-		return nil
-	end
-
-	local is_charging = report:find('AC Power', 1, true) ~= nil
-
-	return {
-		icon = pick_icon(percentage, is_charging),
-		label = percentage .. '%',
-		is_highlighted = percentage < options.critical_below and not is_charging,
-	}
-end
-
 ---@type layout.Widget
-return function(placement)
-	local item = components.pill.add({
+return function(props)
+	local pill = components.pill.mount({
 		name = 'battery',
-		position = placement.position,
-		display = placement.display,
+		position = props.position,
+		theme = props.theme,
 		update_freq = 60,
-		has_icon = true,
-		has_margin = true,
 	})
 
-	---@param output string | table
-	---@param exit_code integer
-	local function draw(output, exit_code)
-		local content = exit_code == 0 and type(output) == 'string' and describe_battery(output) or nil
+	---@param battery? system.Battery
+	local function render(battery)
+		if not battery or battery.percentage >= options.visible_below then
+			pill.render(nil)
 
-		item:set(components.pill.build_properties(content))
+			return
+		end
+
+		pill.render({
+			icon = pick_icon(battery),
+			label = string.format('%d%%', battery.percentage),
+			is_highlighted = battery.percentage < options.critical_below and not battery.is_charging,
+		})
 	end
 
-	item:subscribe({ 'routine', 'forced', 'power_source_change', 'system_woke' }, function()
-		sbar.exec('pmset -g batt', draw)
+	pill.subscribe({ 'routine', 'forced', 'power_source_change', 'system_woke' }, function()
+		system.battery.read(render)
 	end)
 end

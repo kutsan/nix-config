@@ -15,6 +15,7 @@
     {
       programs.sketchybar = {
         enable = true;
+        package = pkgs.local.sketchybar;
         configType = "lua";
         sbarLuaPackage = pkgs.local.sbarlua;
         config = {
@@ -33,9 +34,8 @@
         };
         extraPackages = [
           osConfig.services.yabai.package
-          pkgs.local.macos-query
+          pkgs.local.ical-guy
         ];
-        extraLuaPackages = luaPackages: [ luaPackages.dkjson ];
       };
 
       xdg.configFile.sketchybar.onChange = ''

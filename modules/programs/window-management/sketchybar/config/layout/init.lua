@@ -3,48 +3,31 @@ local widgets = require('widgets')
 -- `q` and `e` are the positions left and right of the notch.
 ---@type layout.Entry[]
 local entries = {
-	{ widget = widgets.spaces, position = 'left', display = 'all' },
-	{ widget = widgets.calendar, position = 'q', display = 'main' },
-	{ widget = widgets.battery, position = 'e', display = 'main' },
-	{ widget = widgets.datetime, position = 'right', display = 'all' },
+	{ widget = widgets.spaces, position = 'left' },
+	{ widget = widgets.calendar, position = 'q' },
+	{ widget = widgets.battery, position = 'e' },
+	{ widget = widgets.datetime, position = 'right' },
 }
 
 ---@class layout.Entry
 ---@field widget layout.Widget
 ---@field position sketchybar.Position
----@field display 'all' | 'main'
 
----@class layout.Placement
+---@class layout.WidgetProps
 ---@field position sketchybar.Position
----@field display? integer
+---@field theme styles.Theme
 
----@alias layout.Widget fun(placement: layout.Placement)
+---@alias layout.Widget fun(props: layout.WidgetProps)
 
----@class layout.Properties
----@field main_display? system.MainDisplay Nothing when it could not be read.
+---@class layout.Props
+---@field theme styles.Theme
 
 local layout = {}
 
----@param entry layout.Entry
----@param main_display? system.MainDisplay
----@return layout.Placement
-local function place(entry, main_display)
-	if entry.display == 'all' or not main_display then
-		return { position = entry.position }
-	end
-
-	local is_beside_notch = entry.position == 'q' or entry.position == 'e'
-
-	return {
-		position = is_beside_notch and not main_display.has_notch and 'center' or entry.position,
-		display = main_display.display,
-	}
-end
-
----@param properties layout.Properties
-function layout.add(properties)
+---@param props layout.Props
+function layout.render(props)
 	for _, entry in ipairs(entries) do
-		entry.widget(place(entry, properties.main_display))
+		entry.widget({ position = entry.position, theme = props.theme })
 	end
 end
 

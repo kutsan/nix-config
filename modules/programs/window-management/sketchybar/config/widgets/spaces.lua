@@ -1,42 +1,32 @@
 local components = require('components')
-local sbar = require('sketchybar')
-local styles = require('styles')
+local sketchybar = require('sketchybar')
 
 -- sketchybar tracks spaces in a 32-bit mask and only draws the ones that exist
 local max_space_count = 31
 
 ---@type layout.Widget
-return function(placement)
-	---@type sketchybar.ItemProperties
-	local inset = {
-		position = placement.position,
-		width = components.pill.padding - styles.spacing.medium,
-		icon = { drawing = false },
-		label = { drawing = false },
-	}
+return function(props)
+	local pill_segments = components.pill.mount_segmented({
+		name = 'spaces',
+		position = props.position,
+		theme = props.theme,
+		segment_count = max_space_count,
+	})
 
-	sbar.add('item', 'spaces.inset_left', inset)
+	for index, pill_segment in ipairs(pill_segments) do
+		local function focus()
+			sketchybar.exec(string.format('yabai --message space --focus %d', index))
+		end
 
-	for index = 1, max_space_count do
-		local space = sbar.add('space', 'spaces.' .. index, {
-			position = placement.position,
-			space = index,
-			icon = {
-				string = tostring(index),
-				color = styles.palette.content_muted,
-				highlight_color = styles.palette.accent,
-				padding_left = styles.spacing.medium,
-				padding_right = styles.spacing.medium,
-			},
-			label = { drawing = false },
-			click_script = 'yabai --message space --focus ' .. index,
-		})
+		---@param is_selected boolean
+		local function render(is_selected)
+			pill_segment.render({ label = tostring(index), is_selected = is_selected, on_click = focus })
+		end
 
-		space:subscribe({ 'space_change', 'forced' }, function(env)
-			space:set({ icon = { highlight = env.SELECTED } })
+		render(false)
+
+		pill_segment.subscribe({ 'space_change', 'forced' }, function(env)
+			render(env.SELECTED == 'true')
 		end)
 	end
-
-	sbar.add('item', 'spaces.inset_right', inset)
-	components.pill.wrap({ name = 'spaces' })
 end

@@ -20,12 +20,10 @@
 
 ---@class sketchybar.ItemProperties
 ---@field position? sketchybar.Position
----@field display? integer
 ---@field drawing? boolean
 ---@field width? integer
 ---@field space? integer
 ---@field update_freq? integer
----@field click_script? string
 ---@field padding_left? integer
 ---@field padding_right? integer
 ---@field icon? sketchybar.Text
@@ -38,10 +36,6 @@
 ---@field padding_left? integer
 ---@field padding_right? integer
 ---@field color? integer
-
----@class sketchybar.Display
----@field ['arrangement-id'] integer
----@field DirectDisplayID integer
 
 ---@class sketchybar.Environment
 ---@field SELECTED? string
@@ -78,11 +72,6 @@ function sketchybar.default(properties) end
 ---@overload fun(kind: 'bracket', name: string, members: string[], properties: sketchybar.ItemProperties): sketchybar.Item
 ---@overload fun(kind: 'event', name: string, notification?: string)
 function sketchybar.add(kind, name, properties) end
-
----Nothing comes back when sketchybar does not answer.
----@param domain 'displays'
----@return sketchybar.Display[]?
-function sketchybar.query(domain) end
 
 ---Only a JSON array or object comes back as a table; any other output is a string.
 ---@param command string

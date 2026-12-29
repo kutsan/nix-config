@@ -1,14 +1,13 @@
-local sbar = require('sketchybar')
+local sketchybar = require('sketchybar')
 local watch_appearance_change = require('events.appearance_change')
-local watch_display_change = require('events.display_change')
 
----@class events.Properties
----@field main_display? system.MainDisplay Nothing when it could not be read.
+---@class events.WatchOptions
+---@field theme styles.Theme The theme the bar was rendered with.
 
 local events = {}
 
----@param properties events.Properties
-function events.watch(properties)
+---@param options events.WatchOptions
+function events.watch(options)
 	local is_reloading = false
 
 	-- macOS posts the appearance notification several times for one switch, and a second reload
@@ -19,11 +18,10 @@ function events.watch(properties)
 		end
 
 		is_reloading = true
-		sbar.exec('sketchybar --reload')
+		sketchybar.exec('sketchybar --reload')
 	end
 
-	watch_appearance_change({ reload = reload_once })
-	watch_display_change({ loaded = properties.main_display, reload = reload_once })
+	watch_appearance_change({ rendered = options.theme.appearance, reload = reload_once })
 end
 
 return events

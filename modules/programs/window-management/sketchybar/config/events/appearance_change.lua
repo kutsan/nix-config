@@ -1,28 +1,25 @@
-local sbar = require('sketchybar')
-local styles = require('styles')
+local sketchybar = require('sketchybar')
 local system = require('system')
 
----@class events.AppearanceChangeProperties
+---@class events.AppearanceChangeOptions
+---@field rendered system.Appearance The appearance the bar was rendered for.
 ---@field reload fun()
 
----@param properties events.AppearanceChangeProperties
-return function(properties)
+---@param options events.AppearanceChangeOptions
+return function(options)
 	-- macOS posts this notification whenever it switches between light and dark
-	sbar.add('event', 'appearance_change', 'AppleInterfaceThemeChangedNotification')
+	sketchybar.add('event', 'appearance_change', 'AppleInterfaceThemeChangedNotification')
 
-	local watcher = sbar.add('item', 'appearance', { position = 'left', drawing = false })
+	local watcher = sketchybar.add('item', 'appearance', { position = 'left', drawing = false })
 
-	---@param interface_style string | table
-	local function reload_if_changed(interface_style)
-		local is_unchanged = type(interface_style) == 'string'
-			and system.appearance.parse(interface_style) == styles.appearance
-
-		if not is_unchanged then
-			properties.reload()
+	---@param appearance? system.Appearance
+	local function reload_if_changed(appearance)
+		if appearance ~= options.rendered then
+			options.reload()
 		end
 	end
 
 	watcher:subscribe('appearance_change', function()
-		sbar.exec(system.appearance.read_command, reload_if_changed)
+		system.appearance.read(reload_if_changed)
 	end)
 end

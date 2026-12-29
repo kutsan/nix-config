@@ -1,4 +1,5 @@
 return {
 	appearance = require('system.appearance'),
-	main_display = require('system.main_display'),
+	battery = require('system.battery'),
+	calendar = require('system.calendar'),
 }

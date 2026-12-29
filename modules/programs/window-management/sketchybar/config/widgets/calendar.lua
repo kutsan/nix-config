@@ -1,5 +1,5 @@
 local components = require('components')
-local sbar = require('sketchybar')
+local system = require('system')
 
 local options = {
 	lookahead_minutes = 720,
@@ -11,17 +11,6 @@ local seconds_per_minute = 60
 local minutes_per_hour = 60
 local minutes_per_day = 1440
 local calendar_icon = '􀉉'
-local read_command = string.format(
-	'macos-query calendar next-event --lookahead-minutes %d --started-within-minutes %d',
-	options.lookahead_minutes,
-	options.started_within_minutes
-)
-
----@class widgets.NextEvent
----@field startAt integer
-
----@class widgets.NextEventQuery
----@field nextEvent? widgets.NextEvent
 
 ---@param minutes integer
 ---@return string
@@ -35,58 +24,65 @@ local function format_countdown(minutes)
 	end
 
 	if minutes < minutes_per_day then
+		local hours = math.floor(minutes / minutes_per_hour)
 		local remaining_minutes = minutes % minutes_per_hour
 
-		return string.format('in %dh', math.floor(minutes / minutes_per_hour))
-			.. (remaining_minutes > 0 and string.format('%02dm', remaining_minutes) or '')
+		return remaining_minutes > 0 and string.format('in %dh%02dm', hours, remaining_minutes)
+			or string.format('in %dh', hours)
 	end
 
+	local days = math.floor(minutes / minutes_per_day)
 	local remaining_hours = math.floor(minutes % minutes_per_day / minutes_per_hour)
 
-	return string.format('in %dd', math.floor(minutes / minutes_per_day))
-		.. (remaining_hours > 0 and string.format('%dh', remaining_hours) or '')
+	return remaining_hours > 0 and string.format('in %dd%dh', days, remaining_hours)
+		or string.format('in %dd', days)
 end
 
----@param query widgets.NextEventQuery What the read command prints.
----@param now integer
----@return components.PillContent?
-local function describe_next_event(query, now)
-	if not query.nextEvent then
-		return nil
+---@param events system.CalendarEvent[] In order of their start.
+---@return system.CalendarEvent?
+local function find_next_event(events)
+	for _, event in ipairs(events) do
+		local is_next = event.seconds_until_start > -options.started_within_minutes * seconds_per_minute
+			and event.seconds_until_start <= options.lookahead_minutes * seconds_per_minute
+
+		if is_next then
+			return event
+		end
 	end
 
-	local minutes = math.floor((query.nextEvent.startAt - now) / seconds_per_minute)
-
-	return {
-		icon = calendar_icon,
-		label = format_countdown(minutes),
-		is_highlighted = minutes <= options.imminent_minutes,
-	}
+	return nil
 end
 
 ---@type layout.Widget
-return function(placement)
-	local item = components.pill.add({
+return function(props)
+	local pill = components.pill.mount({
 		name = 'calendar',
-		position = placement.position,
-		display = placement.display,
+		position = props.position,
+		theme = props.theme,
 		update_freq = 60,
-		has_icon = true,
-		has_margin = true,
 	})
 
-	---@param query string | table
-	---@param exit_code integer
-	local function draw(query, exit_code)
-		local content = exit_code == 0
-				and type(query) == 'table'
-				and describe_next_event(query, os.time())
-			or nil
+	---@param events? system.CalendarEvent[]
+	local function render(events)
+		local event = events and find_next_event(events)
 
-		item:set(components.pill.build_properties(content))
+		if not event then
+			pill.render(nil)
+
+			return
+		end
+
+		local minutes = math.floor(event.seconds_until_start / seconds_per_minute)
+
+		pill.render({
+			icon = calendar_icon,
+			label = format_countdown(minutes),
+			is_highlighted = minutes <= options.imminent_minutes,
+			on_click = event.open,
+		})
 	end
 
-	item:subscribe({ 'routine', 'forced' }, function()
-		sbar.exec(read_command, draw)
+	pill.subscribe({ 'routine', 'forced' }, function()
+		system.calendar.read(render)
 	end)
 end
