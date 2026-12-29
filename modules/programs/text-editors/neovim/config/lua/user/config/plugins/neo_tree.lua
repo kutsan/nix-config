@@ -74,6 +74,11 @@ local function hide_status_column(window)
 	vim.wo[window][0].foldcolumn = '0'
 end
 
+--- @param window integer
+local function pin_window(window)
+	vim.wo[window][0].winpinned = true
+end
+
 --- @param state table
 local function open_with_default_app(state)
 	local _, error_message = vim.ui.open(state.tree:get_node().path)
@@ -300,6 +305,7 @@ local opts = {
 			event = 'neo_tree_window_after_open',
 			handler = function(args)
 				hide_status_column(args.winid)
+				pin_window(args.winid)
 			end,
 		},
 		{
