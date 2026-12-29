@@ -1,3 +1,4 @@
+-- editorconfig-checker-disable: the Nix expression keeps its own indentation
 local completion_sources_template = [[
 let
   projectFlake = builtins.getFlake %q;
@@ -31,6 +32,7 @@ in
   homeManagerOptions = homeConfiguration.options or homeManagerModuleOptions;
 }
 ]]
+-- editorconfig-checker-enable
 
 ---@param directory string
 ---@return boolean

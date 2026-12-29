@@ -64,9 +64,14 @@ in
           (pkgs.runCommand "check-zsh-config" { nativeBuildInputs = [ pkgs.zsh ]; } ''
             ${lib.concatMapStrings
               (file: ''
-                zsh --no-exec ${file.source}
+                zsh --no-exec ${file}
               '')
-              (lib.filter (file: lib.hasPrefix ".z" (baseNameOf file.target)) (lib.attrValues config.home.file))
+              (
+                map (file: file.source) (
+                  lib.filter (file: lib.hasPrefix ".z" (baseNameOf file.target)) (lib.attrValues config.home.file)
+                )
+                ++ lib.filter (file: lib.hasSuffix ".zsh" (baseNameOf file)) (lib.filesystem.listFilesRecursive ./.)
+              )
             }
             touch -- "$out"
           '')
