@@ -13,9 +13,11 @@
         if [[ ! -e "/Applications/Google Chrome.app" ]]; then
           printf '%s\n' "seeding /Applications/Google Chrome.app..." >&2
           ${lib.getExe pkgs.rsync} --archive --chmod=u+w --chown=${config.system.primaryUser}:admin -- \
-            "${pkgs.local.google-chrome}/Applications/Google Chrome.app/" "/Applications/Google Chrome.app"
+            "${pkgs.google-chrome}/Applications/Google Chrome.app/" "/Applications/Google Chrome.app"
         fi
       '';
+
+      nixpkgs.config.allowUnfreePackages = [ "google-chrome" ];
 
       defaultApplications.webBrowser = "com.google.Chrome";
     };

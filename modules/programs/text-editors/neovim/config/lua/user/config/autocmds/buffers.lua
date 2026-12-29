@@ -2,7 +2,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 	desc = 'Briefly highlight yanked region.',
 	group = vim.api.nvim_create_augroup('user.buffer.highlight_yank', { clear = true }),
 	callback = function()
-		vim.hl.on_yank({
+		vim.hl.hl_op({
 			higroup = 'Visual',
 			timeout = 100,
 			on_visual = false,
@@ -46,7 +46,7 @@ vim.api.nvim_create_autocmd('BufEnter', {
 	group = vim.api.nvim_create_augroup('user.buffer.quickfix_win_fix_buf', { clear = true }),
 	callback = function()
 		if vim.list_contains({ 'qf' }, vim.bo.filetype) then
-			vim.opt_local.winfixbuf = true
+			vim.wo[0][0].winfixbuf = true
 		end
 	end,
 })
@@ -55,7 +55,7 @@ vim.api.nvim_create_autocmd('FileType', {
 	desc = 'Disable automatic comment insertion on new lines.',
 	group = vim.api.nvim_create_augroup('user.buffer.auto_comment', { clear = true }),
 	callback = function()
-		vim.opt_local.formatoptions:remove({ 'c', 'r', 'o' })
+		vim.bo.formatoptions = vim.bo.formatoptions:gsub('[cro]', '')
 	end,
 })
 
@@ -134,12 +134,7 @@ vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {
 			local prefix = path:match('(.-/' .. vim.pesc(dir) .. '/)')
 
 			if prefix and not prefix:find(',', 1, true) then
-				---@type string
-				local entry = 'r' .. prefix
-
-				if not vim.list_contains(vim.opt.shada:get(), entry) then
-					vim.opt.shada:append(entry)
-				end
+				vim.api.nvim_set_option_value('shada', 'r' .. prefix, { operation = 'append' })
 			end
 		end
 	end,

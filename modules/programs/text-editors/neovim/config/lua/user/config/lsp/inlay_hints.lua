@@ -14,7 +14,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 					not vim.lsp.inlay_hint.is_enabled({ bufnr = args.buf }),
 					{ bufnr = args.buf }
 				)
-			end, { buffer = args.buf, silent = true, desc = 'Toggle Inlay Hints' })
+			end, { buf = args.buf, silent = true, desc = 'Toggle Inlay Hints' })
 		end
 	end,
 })

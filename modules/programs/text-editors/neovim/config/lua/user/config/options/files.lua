@@ -1,18 +1,24 @@
-local opt = vim.opt
-
 local running_through_sudo = vim.env.SUDO_USER ~= nil
 
-opt.modeline = false -- Ignore modelines in files.
-opt.confirm = true -- Ask to save instead of failing when leaving a modified buffer.
-opt.undolevels = 100000 -- Keep up to 100000 changes of undo history.
-opt.undofile = not running_through_sudo -- Keep undo history after closing a file, except under sudo.
-opt.swapfile = not running_through_sudo -- Write swap files, except under sudo.
-opt.writebackup = not running_through_sudo -- Back up a file while overwriting it, except under sudo.
+vim.o.modeline = false -- Ignore modelines in files.
+vim.o.confirm = true -- Ask to save instead of failing when leaving a modified buffer.
+vim.o.undolevels = 100000 -- Keep up to 100000 changes of undo history.
 
 if running_through_sudo then
+	vim.o.swapfile = false -- Don't write swap files under sudo.
+	vim.o.writebackup = false -- Don't back up a file while overwriting it under sudo.
 	vim.o.shada = '' -- Don't save history, marks or jumps under sudo.
 else
-	-- macOS stores /etc as /private/etc, which the default excludes, so exclude only its temporary folders.
-	opt.shada:remove('r/private/')
-	opt.shada:append({ 'r/private/tmp/', 'r/private/var/' })
+	vim.o.undofile = true -- Keep undo history after closing a file.
+	vim.o.shada = { -- What is kept between sessions.
+		'!', -- Global variables with all-uppercase names.
+		"'100", -- Marks of the last 100 edited files.
+		'<50', -- At most 50 lines of each register.
+		's10', -- No item larger than 10 KiB.
+		'h', -- Start with search highlighting off.
+		'r/tmp/', -- No marks for files under /tmp.
+		-- macOS stores /etc as /private/etc, which the default excludes, so exclude only its temporary folders.
+		'r/private/tmp/',
+		'r/private/var/',
+	}
 end

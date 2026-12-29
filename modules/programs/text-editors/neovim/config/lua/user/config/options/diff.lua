@@ -1,6 +1,4 @@
-local opt = vim.opt
-
-opt.diffopt = { -- How diff mode compares and shows files.
+vim.o.diffopt = { -- How diff mode compares and shows files.
 	'filler', -- Show filler lines to keep both sides aligned.
 	'vertical', -- Start diff mode with vertical splits.
 	'hiddenoff', -- Turn diff mode off for a buffer when it becomes hidden.

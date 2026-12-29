@@ -20,6 +20,7 @@
           show_help = false;
           show_tabs = false;
           show_preview = false;
+          show_whats_new = false;
 
           # Search & Filter
           workspaces = true;
@@ -29,9 +30,6 @@
           # Behavior
           enter_accept = false;
           keymap_mode = "vim-insert";
-
-          # AI
-          ai.enabled = false;
 
           # Storage
           data_dir = "${config.xdg.dataHome}/atuin";

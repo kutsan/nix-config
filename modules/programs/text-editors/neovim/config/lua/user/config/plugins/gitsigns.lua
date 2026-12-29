@@ -6,7 +6,7 @@ local opts = {
 			'n',
 			'<Space>gb',
 			gitsigns.blame,
-			{ buffer = bufnr, silent = true, desc = 'Git blame' }
+			{ buf = bufnr, silent = true, desc = 'Git blame' }
 		)
 	end,
 }

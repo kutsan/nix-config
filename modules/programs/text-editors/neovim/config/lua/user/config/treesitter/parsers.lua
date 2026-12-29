@@ -12,10 +12,10 @@ vim.api.nvim_create_autocmd('FileType', {
 		vim.treesitter.start(buf, lang)
 
 		vim.wo[0][0].foldmethod = 'expr'
-		vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+		vim.wo[0][0].foldexpr = vim.treesitter.foldexpr
 
 		if #vim.treesitter.query.get_files(lang, 'indents') > 0 then
-			vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+			vim.bo[buf].indentexpr = require('nvim-treesitter').indentexpr
 		end
 	end,
 })

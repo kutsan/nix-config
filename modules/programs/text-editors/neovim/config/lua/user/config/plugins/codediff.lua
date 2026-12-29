@@ -77,7 +77,7 @@ vim.api.nvim_create_autocmd({ 'FileType', 'BufWinEnter' }, {
 
 		vim.schedule(function()
 			for _, window in ipairs(vim.fn.win_findbuf(event.buf)) do
-				vim.wo[window].winhighlight = 'Normal:CursorColumn,NormalNC:CursorColumn'
+				vim.wo[window][0].winhighlight = 'Normal:CursorColumn,NormalNC:CursorColumn'
 			end
 		end)
 	end,

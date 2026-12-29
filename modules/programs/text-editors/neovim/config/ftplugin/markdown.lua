@@ -1,8 +1,5 @@
-local opt_local = vim.opt_local
-
--- Disable all line numbers.
-opt_local.number = false
-opt_local.relativenumber = false
+-- Disable line numbers.
+vim.wo[0][0].number = false
 
 -- Soft wrap long lines.
-opt_local.wrap = true
+vim.wo[0][0].wrap = true

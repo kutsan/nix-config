@@ -72,6 +72,8 @@
           notARepository = "quit";
 
           promptToReturnFromSubprocess = false;
+
+          update.days = 0;
         };
       };
 

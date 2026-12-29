@@ -89,8 +89,8 @@ local function after_setup(snacks)
 		group = vim.api.nvim_create_augroup('user.plugin.snacks.lsp_keymaps', { clear = true }),
 		---@param args { buf: integer }
 		callback = function(args)
-			---@type { buffer: integer, silent: boolean }
-			local map_opts = { buffer = args.buf, silent = true }
+			---@type { buf: integer, silent: boolean }
+			local map_opts = { buf = args.buf, silent = true }
 
 			vim.keymap.set(
 				'n',
@@ -124,13 +124,7 @@ local function after_setup(snacks)
 			)
 			vim.keymap.set(
 				'n',
-				'gs',
-				snacks.picker.lsp_symbols,
-				vim.tbl_extend('force', map_opts, { desc = 'LSP document symbols' })
-			)
-			vim.keymap.set(
-				'n',
-				'gO',
+				{ 'gs', 'gO' },
 				snacks.picker.lsp_symbols,
 				vim.tbl_extend('force', map_opts, { desc = 'LSP document symbols' })
 			)

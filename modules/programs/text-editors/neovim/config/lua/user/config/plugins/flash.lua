@@ -28,6 +28,4 @@ local opts = {
 
 flash.setup(opts)
 
-vim.keymap.set({ 'n', 'x', 'o' }, 'grv', flash.treesitter, { desc = 'Flash treesitter selection' })
-
 vim.keymap.set({ 'n', 'x', 'o' }, '<C-/>', flash.jump, { desc = 'Flash jump' })

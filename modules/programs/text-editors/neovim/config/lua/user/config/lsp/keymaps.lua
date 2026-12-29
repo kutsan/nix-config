@@ -3,8 +3,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
 	group = vim.api.nvim_create_augroup('user.lsp.keymaps', { clear = true }),
 	---@param args { buf: integer }
 	callback = function(args)
-		---@type { buffer: integer, silent: boolean }
-		local map_opts = { buffer = args.buf, silent = true }
+		---@type { buf: integer, silent: boolean }
+		local map_opts = { buf = args.buf, silent = true }
 
 		vim.keymap.set(
 			'n',

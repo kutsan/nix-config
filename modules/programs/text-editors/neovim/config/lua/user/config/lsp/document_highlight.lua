@@ -67,17 +67,17 @@ end
 ---@param position_encoding 'utf-8'|'utf-16'|'utf-32'
 local function apply_highlights(bufnr, results, position_encoding)
 	for _, item in ipairs(results) do
-		local range = item.range
-
 		-- Convert LSP offsets to byte offsets for extmarks.
+		local range = vim.range.lsp(bufnr, item.range, position_encoding)
+
 		vim.api.nvim_buf_set_extmark(
 			bufnr,
 			document_highlight_namespace,
-			range.start.line,
-			vim.lsp.util._get_line_byte_from_position(bufnr, range.start, position_encoding),
+			range.start_row,
+			range.start_col,
 			{
-				end_line = range['end'].line,
-				end_col = vim.lsp.util._get_line_byte_from_position(bufnr, range['end'], position_encoding),
+				end_line = range.end_row,
+				end_col = range.end_col,
 				hl_group = kind_to_hl[item.kind] or 'LspReferenceText',
 				priority = vim.hl.priorities.user,
 			}
@@ -164,13 +164,13 @@ vim.api.nvim_create_autocmd('LspAttach', {
 		-- Clear existing autocmds for this buffer in case another client
 		-- already attached and registered them.
 		vim.api.nvim_clear_autocmds({
-			buffer = bufnr,
+			buf = bufnr,
 			group = document_highlight_autocmd_group,
 		})
 
 		vim.api.nvim_create_autocmd('CursorMoved', {
 			group = document_highlight_autocmd_group,
-			buffer = bufnr,
+			buf = bufnr,
 			callback = function()
 				local mode = vim.api.nvim_get_mode().mode
 
@@ -189,7 +189,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
 		vim.api.nvim_create_autocmd('InsertEnter', {
 			group = document_highlight_autocmd_group,
-			buffer = bufnr,
+			buf = bufnr,
 			callback = function()
 				clear_highlight(bufnr)
 				cancel_pending()
@@ -198,7 +198,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
 		vim.api.nvim_create_autocmd('ModeChanged', {
 			group = document_highlight_autocmd_group,
-			buffer = bufnr,
+			buf = bufnr,
 			callback = function(event)
 				local new_mode = event.match:match(':(.+)$')
 
@@ -213,7 +213,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
 		vim.api.nvim_create_autocmd('LspDetach', {
 			group = document_highlight_autocmd_group,
-			buffer = bufnr,
+			buf = bufnr,
 			callback = function()
 				clear_highlight(bufnr)
 				cancel_pending()

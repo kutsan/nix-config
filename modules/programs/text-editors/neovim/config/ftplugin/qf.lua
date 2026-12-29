@@ -14,4 +14,4 @@ local qf_statusline = {
 }
 
 -- Set statusline.
-vim.opt_local.statusline = table.concat(qf_statusline)
+vim.wo[0][0].statusline = table.concat(qf_statusline)

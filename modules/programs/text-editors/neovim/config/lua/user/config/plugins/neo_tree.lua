@@ -37,15 +37,15 @@ end
 --- @return fun(state: table)
 local function run_on_selection_or_node(command)
 	return function(state)
-		local selected_nodes = vim
-			.iter(vim.tbl_keys(state.selected))
-			:map(function(id)
-				--- @type table
-				local node = state.tree:get_node(id)
-
-				return node
-			end)
-			:totable()
+		--- @type table[]
+		local selected_nodes = vim.tbl_map(
+			--- @param id string
+			--- @return table
+			function(id)
+				return state.tree:get_node(id)
+			end,
+			vim.tbl_keys(state.selected)
+		)
 
 		if #selected_nodes == 0 then
 			state.commands[command](state)
@@ -342,14 +342,22 @@ vim.api.nvim_create_autocmd('QuitPre', {
 		--- @type integer[]
 		local other_windows = vim
 			.iter(vim.api.nvim_tabpage_list_wins(0))
-			:filter(function(window)
-				return window ~= current_window and vim.api.nvim_win_get_config(window).relative == ''
-			end)
+			:filter(
+				--- @param window integer
+				--- @return boolean
+				function(window)
+					return window ~= current_window and vim.api.nvim_win_get_config(window).relative == ''
+				end
+			)
 			:totable()
 		local only_neo_tree_left = #other_windows > 0
-			and vim.iter(other_windows):all(function(window)
-				return vim.bo[vim.api.nvim_win_get_buf(window)].filetype == 'neo-tree'
-			end)
+			and vim.iter(other_windows):all(
+				--- @param window integer
+				--- @return boolean
+				function(window)
+					return vim.bo[vim.api.nvim_win_get_buf(window)].filetype == 'neo-tree'
+				end
+			)
 
 		if only_neo_tree_left then
 			for _, window in ipairs(other_windows) do

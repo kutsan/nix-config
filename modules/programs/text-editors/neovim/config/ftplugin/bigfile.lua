@@ -1,6 +1,4 @@
-local opt_local = vim.opt_local
-
-opt_local.foldmethod = 'manual'
+vim.wo[0][0].foldmethod = 'manual'
 
 vim.b.completion = false
 vim.b.miniindentscope_disable = true

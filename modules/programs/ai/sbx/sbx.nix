@@ -83,6 +83,11 @@ in
           noVerify = true;
         };
       };
+
+      settings = {
+        "clipboard.imagePaste" = true;
+        "telemetry.disabled" = true;
+      };
     in
     {
       options.sbx.kits = lib.mkOption {
@@ -106,7 +111,20 @@ in
       config = {
         sops.secrets.sbx-github-token.sopsFile = "${inputs.self}/secrets/sbx-github-token.yaml";
 
-        home.sessionVariables.SBX_NO_TELEMETRY = toString true;
+        home.activation.sbxSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] (
+          lib.hm.generators.mkImpureConfigMerger {
+            inherit pkgs;
+            format = "json";
+            empty = "{}";
+            jqOperation = "$dynamic * $static";
+            path =
+              if pkgs.stdenv.hostPlatform.isDarwin then
+                "${config.home.homeDirectory}/Library/Application Support/com.docker.sandboxes/sandboxes/settings.json"
+              else
+                "${config.xdg.configHome}/sandboxes/sandboxes/settings.json";
+            staticSettings = (pkgs.formats.json { }).generate "sbx-settings.json" settings;
+          }
+        );
 
         home.file.".sbxenv.yaml".source = environmentFile;
       };

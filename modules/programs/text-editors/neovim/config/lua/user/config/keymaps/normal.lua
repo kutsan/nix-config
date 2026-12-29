@@ -25,6 +25,12 @@ keymap.set('n', '<C-k>', '<C-w>k', { desc = 'Focus window above' })
 keymap.set('n', '<C-h>', '<C-w>h', { desc = 'Focus window to the left' })
 keymap.set('n', '<C-l>', '<C-w>l', { desc = 'Focus window to the right' })
 
+keymap.set('n', '<Esc>', function()
+	local multicursor_namespace = vim.api.nvim_create_namespace('nvim.multicursor')
+
+	vim.api.nvim_buf_clear_namespace(0, multicursor_namespace, 0, -1)
+end, { desc = 'Clear multicursors' })
+
 keymap.set('n', '<C-w>C', function()
 	vim.cmd.tabclose()
 end, { silent = true, desc = 'Close the current tab page' })
@@ -100,12 +106,6 @@ keymap.set('n', '\\Q', function()
 	local buffer = require('user.api.keymaps.buffer')
 	buffer.remove({ force = true })
 end, { silent = true, desc = 'Force remove buffer, keeping the window layout' })
-
-keymap.set('n', 'gb', function()
-	local url = vim.fn.expand('<cfile>')
-
-	vim.ui.open(url)
-end, { silent = true, desc = 'Open URL or path under cursor' })
 
 keymap.set('n', 'cos', function()
 	vim.o.spell = not vim.o.spell

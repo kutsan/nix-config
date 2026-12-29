@@ -24,9 +24,6 @@ local opts = {
 		nix = { 'nixfmt' },
 	},
 	formatters = {
-		nixfmt = {
-			args = { '--filename', '$FILENAME', '-' },
-		},
 		nufmt = {
 			-- nufmt reads `nufmt.nuon` from its working directory, not from the file's.
 			cwd = util.root_file({ 'nufmt.nuon' }),
