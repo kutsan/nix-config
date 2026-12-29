@@ -1,8 +1,5 @@
 local keymap = vim.keymap
 
-keymap.set('c', '<C-j>', '<Down>', { desc = 'Next command in history' })
-keymap.set('c', '<C-k>', '<Up>', { desc = 'Previous command in history' })
-
 keymap.set(
 	'c',
 	';s',
