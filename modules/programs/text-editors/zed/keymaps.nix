@@ -37,7 +37,11 @@
           alt-l = "editor::AcceptEditPrediction";
         };
         bindings = {
-          ctrl-f = "editor::AcceptEditPrediction";
+          ctrl-f = [
+            "workspace::SendKeystrokes"
+            "ctrl-shift-f"
+          ];
+          ctrl-shift-f = "editor::AcceptEditPrediction";
           ctrl-alt-f = "editor::AcceptNextWordEditPrediction";
         };
       }
