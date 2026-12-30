@@ -1,7 +1,5 @@
--- Enable the experimental Lua module loader.
 vim.loader.enable()
 
--- Main entry points for the configuration.
 ---@type string[]
 local user_modules = {
 	'colorschemes',
@@ -13,7 +11,6 @@ local user_modules = {
 	'keymaps',
 }
 
--- Load user modules in order.
 vim.iter(user_modules):each(function(module_name)
 	local module_path = string.format('user.config.%s', module_name)
 	require(module_path)

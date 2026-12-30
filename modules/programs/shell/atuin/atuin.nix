@@ -30,6 +30,10 @@
           # Behavior
           enter_accept = false;
           keymap_mode = "vim-insert";
+          keymap.vim-insert = {
+            ctrl-j = "noop";
+            ctrl-k = "noop";
+          };
 
           # Storage
           data_dir = "${config.xdg.dataHome}/atuin";

@@ -29,12 +29,16 @@ local opts = {
 				keys = {
 					['<Tab>'] = { 'list_down', mode = { 'i', 'n' } },
 					['<S-Tab>'] = { 'list_up', mode = { 'i', 'n' } },
+					['<C-j>'] = false,
+					['<C-k>'] = false,
 				},
 			},
 			list = {
 				keys = {
 					['<Tab>'] = 'list_down',
 					['<S-Tab>'] = 'list_up',
+					['<C-j>'] = false,
+					['<C-k>'] = false,
 				},
 			},
 		},

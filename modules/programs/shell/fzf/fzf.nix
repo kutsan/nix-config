@@ -45,6 +45,8 @@
           "--no-bold"
           "--bind=ctrl-f:half-page-down"
           "--bind=ctrl-b:half-page-up"
+          "--bind=ctrl-j:ignore"
+          "--bind=ctrl-k:ignore"
           "--with-shell='${lib.getExe pkgs.dash} -c'"
         ];
       };
