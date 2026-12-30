@@ -25,7 +25,6 @@ vim.api.nvim_create_autocmd('BufReadPost', {
 	group = vim.api.nvim_create_augroup('user.buffer.jump_last_position', { clear = true }),
 	---@param args { buf: integer }
 	callback = function(args)
-		-- Skip if the buffer is not a normal file or a git commit.
 		if vim.bo.buftype ~= '' or vim.tbl_contains({ 'diff', 'gitcommit' }, vim.bo.filetype) then
 			return
 		end
@@ -62,7 +61,6 @@ vim.api.nvim_create_autocmd('FileType', {
 ---@type string
 local temp_dir = vim.uv.os_tmpdir() or '/tmp'
 
--- Disable persistent undo for sensitive files
 ---@type string[]
 local sensitive_patterns = {
 	-- Temp directories

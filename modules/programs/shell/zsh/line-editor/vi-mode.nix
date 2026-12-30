@@ -1,7 +1,6 @@
 {
   flake.modules.homeManager.zsh = {
     programs.zsh = {
-      # Use vi emulation mode.
       defaultKeymap = "viins";
 
       localVariables = {

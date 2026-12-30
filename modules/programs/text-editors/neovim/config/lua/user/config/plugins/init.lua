@@ -1,4 +1,3 @@
--- Disable unused built-in plugins.
 vim.g.loaded_gzip = true
 vim.g.loaded_tarPlugin = true
 vim.g.loaded_nvim_zip_plugin = true

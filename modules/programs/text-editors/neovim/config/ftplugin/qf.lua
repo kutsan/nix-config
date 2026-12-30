@@ -1,4 +1,3 @@
--- Disable built-in statusline.
 vim.g.qf_disable_statusline = true
 
 ---@type string[]
@@ -13,5 +12,4 @@ local qf_statusline = {
 	'%{repeat(nr2char(32),2)}',
 }
 
--- Set statusline.
 vim.wo[0][0].statusline = table.concat(qf_statusline)
