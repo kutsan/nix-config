@@ -25,10 +25,13 @@ in
 
       system.checks = selectStaticChecks pkgs.stdenv.hostPlatform.system;
 
-      nix.settings.experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
+      nix.settings = {
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+        use-xdg-base-directories = true;
+      };
     };
 
   flake.modules.darwin.system-minimal =
