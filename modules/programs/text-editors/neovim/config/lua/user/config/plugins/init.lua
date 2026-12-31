@@ -23,10 +23,11 @@ local plugins = {
 	-- Navigation & Buffers
 	'bufferline',
 	'flash',
+	'fzf_lua',
 	'neo_tree',
 
 	-- Search & Replace
-	'grug_far',
+	'quicker',
 
 	-- Editing & Text Objects
 	'mini_surround',
@@ -36,8 +37,6 @@ local plugins = {
 	'indent_blankline',
 	'mini_hipatterns',
 	'mini_indentscope',
-	'render_markdown',
-	'snacks',
 
 	-- AI
 	'cursortab',

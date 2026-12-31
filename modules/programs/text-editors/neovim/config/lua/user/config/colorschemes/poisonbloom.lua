@@ -77,9 +77,7 @@ local opts = {
 		gitsigns = true,
 		neotree = true,
 		indent_blankline = true,
-		snacks = {
-			enabled = true,
-		},
+		fzf = true,
 		native_lsp = {
 			enabled = true,
 			virtual_text = {

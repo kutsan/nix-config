@@ -9,6 +9,17 @@
         };
       }
 
+      # Pickers
+      {
+        context = "vim_mode == normal && !menu";
+        bindings = {
+          "space b" = "tab_switcher::OpenInActivePane";
+          "space d" = "diagnostics::Deploy";
+          "space k" = "zed::OpenKeymap";
+          "space space" = "workspace::ReopenLastPicker";
+        };
+      }
+
       # Completions
       {
         context = "Editor && showing_completions";

@@ -10,6 +10,7 @@ Nix can't declare these, so they run as scripts or by hand:
 - The personal fonts are decrypted during the switch.
 - The keyboard layouts are copied, since linked ones are ignored.
 - The keyboard firmware source is copied, since its build tool writes into its own folder.
+- The editor's and the shell's caches are cleared, since they don't notice files replaced at a switch.
 - Some apps get one setting from Nix and write the rest of their config themselves.
 - The installation and the manual setup tasks are done by hand.
 

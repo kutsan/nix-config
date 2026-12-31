@@ -1,5 +1,6 @@
 vim.o.number = true -- Show line numbers.
 vim.o.cursorline = true -- Highlight the line the cursor is on.
+vim.o.guicursor = 'n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,t:block-TermCursor' -- The default, without the blink in terminal mode.
 vim.o.signcolumn = 'yes:1' -- Always show a sign column, one sign wide.
 vim.o.foldcolumn = '1' -- Always show a fold column, one cell wide.
 vim.o.statuscolumn = '%C %l%s' -- Show the fold column, a space, the line number, then signs next to the text.

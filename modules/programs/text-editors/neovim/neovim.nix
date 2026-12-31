@@ -23,10 +23,11 @@ let
       # Navigation & Buffers
       bufferline-nvim
       flash-nvim
+      fzf-lua
       neo-tree-nvim
 
       # Search & Replace
-      grug-far-nvim
+      quicker-nvim
 
       # Editing & Text Objects
       mini-pairs
@@ -37,8 +38,6 @@ let
       mini-hipatterns
       mini-icons
       mini-indentscope
-      render-markdown-nvim
-      snacks-nvim
 
       # AI
       pkgs.local.cursortab-nvim
@@ -65,6 +64,17 @@ in
       pkgs,
       ...
     }:
+    let
+      # fzf-lua hands the shell's fzf options to every fzf it starts and has no setting for it.
+      fzf = pkgs.symlinkJoin {
+        inherit (pkgs.fzf) name meta;
+        paths = [ pkgs.fzf ];
+        nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
+        postBuild = ''
+          wrapProgram "$out/bin/fzf" --unset FZF_DEFAULT_OPTS --unset FZF_DEFAULT_OPTS_FILE
+        '';
+      };
+    in
     {
       home.sessionVariables.MANPAGER = "nvim +Man!";
 
@@ -82,7 +92,8 @@ in
             destination = "/lua/user/nix/values.lua";
             text = "return ${
               lib.generators.toLua { } {
-                shell = lib.getExe pkgs.dash;
+                shell_path = lib.getExe pkgs.dash;
+                fzf_path = lib.getExe fzf;
                 edit_prediction_model = {
                   name =
                     let
@@ -174,6 +185,10 @@ in
 
       xdg.configFile.nvim.source = ./config;
 
+      home.activation.neovimCache = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run ${lib.getExe' pkgs.coreutils "rm"} --recursive --force -- ${lib.escapeShellArg "${config.xdg.cacheHome}/nvim"}
+      '';
+
       home.checks = [
         (pkgs.runCommand "check-neovim-config"
           {
@@ -198,6 +213,19 @@ in
 
               os.exit(0)
             '
+            touch -- "$out"
+          ''
+        )
+
+        (pkgs.runCommand "check-neovim-fzf-isolation"
+          {
+            env = {
+              FZF_DEFAULT_OPTS = "--no-such-option";
+              FZF_DEFAULT_OPTS_FILE = pkgs.writeText "fzf-default-options" "--no-such-option";
+            };
+          }
+          ''
+            printf '%s\n' x | ${lib.getExe fzf} --filter x > /dev/null
             touch -- "$out"
           ''
         )

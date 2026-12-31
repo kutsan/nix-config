@@ -1,5 +1,6 @@
 ---@class user.NixValues
----@field shell string
+---@field shell_path string
+---@field fzf_path string
 ---@field edit_prediction_model { name: string, url: string, prompt_format: string }
 
 ---@param table_name string
