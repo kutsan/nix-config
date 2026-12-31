@@ -13,7 +13,6 @@ let
 
       # Completion & Tooling
       blink-cmp
-      conform-nvim
       nvim-lspconfig
 
       # Git
@@ -25,8 +24,6 @@ let
       flash-nvim
       fzf-lua
       neo-tree-nvim
-
-      # Search & Replace
       quicker-nvim
 
       # Editing & Text Objects
@@ -141,10 +138,6 @@ in
           lua-language-server
           selene
           stylua
-
-          # Python
-          ruff
-          ty
 
           # YAML
           yaml-language-server

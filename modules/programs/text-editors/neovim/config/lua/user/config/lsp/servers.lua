@@ -20,10 +20,6 @@ vim.lsp.enable({
 	'emmylua_ls',
 	'selene3p_ls',
 
-	-- Python
-	'ty',
-	'ruff',
-
 	-- JSON
 	'jsonls',
 

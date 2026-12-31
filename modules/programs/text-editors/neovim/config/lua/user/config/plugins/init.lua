@@ -14,7 +14,6 @@ local plugins = {
 
 	-- Completion & Tooling
 	'blink_cmp',
-	'conform',
 
 	-- Git
 	'gitsigns',
@@ -25,8 +24,6 @@ local plugins = {
 	'flash',
 	'fzf_lua',
 	'neo_tree',
-
-	-- Search & Replace
 	'quicker',
 
 	-- Editing & Text Objects

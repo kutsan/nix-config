@@ -7,6 +7,7 @@ local user_modules = {
 	'treesitter',
 	'plugins',
 	'lsp',
+	'formatting',
 	'autocmds',
 	'keymaps',
 }

@@ -1,4 +1,4 @@
--- editorconfig-checker-disable: the Nix expression keeps its own indentation
+-- editorconfig-checker-disable
 local completion_sources_template = [[
 let
   projectFlake = builtins.getFlake %q;

@@ -105,9 +105,9 @@
             "..."
           ];
           Python.language_servers = [
-            "ty"
-            "ruff"
             "!basedpyright"
+            "!ruff"
+            "!ty"
             "!pyrefly"
             "!pyright"
             "!pylsp"
@@ -188,16 +188,6 @@
               references.enable = false;
               semanticTokens.enable = false;
             };
-          };
-
-          # Python
-          ty.binary = {
-            path = lib.getExe pkgs.ty;
-            arguments = [ "server" ];
-          };
-          ruff.binary = {
-            path = lib.getExe pkgs.ruff;
-            arguments = [ "server" ];
           };
 
           # C, C++
