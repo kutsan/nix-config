@@ -15,7 +15,11 @@
     in
     {
       xdg.configFile."qmk/qmk.ini".source = (pkgs.formats.ini { }).generate "qmk.ini" {
-        user.qmk_home = firmwareDirectory;
+        user = {
+          qmk_home = firmwareDirectory;
+          keyboard = "keychron/v4/ansi";
+          keymap = "main";
+        };
       };
 
       # QMK writes its build output into its own folder, so the pinned source is copied out of
