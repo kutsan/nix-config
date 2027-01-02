@@ -2,7 +2,17 @@ local nix = require('nix')
 local styles = require('styles')
 
 local padding = styles.metrics.bar_padding
-local font = string.format('%s:Regular:14.0', nix.font_family)
+
+---@type sketchybar.Font
+local font = { family = nix.font_family, style = 'Regular', size = 14.0 }
+
+---@type sketchybar.Font
+local label_font = {
+	family = font.family,
+	style = font.style,
+	size = font.size,
+	typographical_width = true,
+}
 
 local options = {}
 
@@ -20,7 +30,7 @@ options.bar = {
 function options.build_defaults(theme)
 	return {
 		icon = { font = font, color = theme.palette.content, align = 'center' },
-		label = { font = font, color = theme.palette.content, align = 'center' },
+		label = { font = label_font, color = theme.palette.content, align = 'center' },
 	}
 end
 

@@ -2,13 +2,19 @@
 
 ---@alias sketchybar.Position 'left' | 'right' | 'center' | 'q' | 'e'
 
+---@class sketchybar.Font
+---@field family? string
+---@field style? string
+---@field size? number
+---@field typographical_width? boolean
+
 ---@class sketchybar.Text
 ---@field string? string
 ---@field drawing? boolean
 ---@field color? integer
 ---@field highlight_color? integer
 ---@field highlight? boolean | string
----@field font? string
+---@field font? string | sketchybar.Font
 ---@field align? 'left' | 'center' | 'right'
 ---@field padding_left? integer
 ---@field padding_right? integer
