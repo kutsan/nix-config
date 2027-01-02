@@ -115,7 +115,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 			'n',
 			'grr',
 			fzf_lua.lsp_references,
-			vim.tbl_extend('force', map_opts, { nowait = true, desc = 'LSP references' })
+			vim.tbl_extend('force', map_opts, { desc = 'LSP references' })
 		)
 		vim.keymap.set(
 			'n',
