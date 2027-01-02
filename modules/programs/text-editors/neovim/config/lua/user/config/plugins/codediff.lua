@@ -14,6 +14,12 @@ local function format_folder(ctx)
 	}))
 end
 
+local function sync_tabline()
+	local is_diff_tab = codediff.get_session(vim.api.nvim_get_current_tabpage()) ~= nil
+
+	vim.o.showtabline = is_diff_tab and 0 or 2
+end
+
 local opts = {
 	explorer = {
 		view_mode = 'tree',
@@ -93,4 +99,19 @@ vim.api.nvim_create_autocmd('SessionWritePre', {
 			end
 		end
 	end,
+})
+
+local tabline_group = vim.api.nvim_create_augroup('user.plugin.codediff.tabline', { clear = true })
+
+vim.api.nvim_create_autocmd('TabEnter', {
+	desc = 'Hide the tabline in a CodeDiff tab and show it in every other.',
+	group = tabline_group,
+	callback = sync_tabline,
+})
+
+vim.api.nvim_create_autocmd('User', {
+	desc = 'Hide the tabline when a CodeDiff view opens.',
+	group = tabline_group,
+	pattern = 'CodeDiffOpen',
+	callback = sync_tabline,
 })

@@ -56,6 +56,15 @@ local opts = {
 					fg = utils.darken(colors.overlay0, 0.2, colors.base),
 				},
 
+				-- Plugin `bufferline`
+				BufferLineDuplicate = { fg = colors.overlay1, bg = colors.mantle },
+				BufferLineDuplicateVisible = { fg = colors.overlay1, bg = colors.base },
+				BufferLineDuplicateSelected = { fg = colors.overlay1, bg = colors.base },
+				BufferLineBufferVisible = { fg = colors.text, bg = colors.base },
+				BufferLineTab = { fg = colors.overlay2, bg = colors.mantle },
+				BufferLineTruncMarker = { fg = colors.overlay2, bg = colors.mantle },
+				BufferLineFill = { bg = colors.mantle },
+
 				-- Plugin `cursortab`
 				CursorTabAddition = { link = 'DiffAdd' },
 				CursorTabCompletion = { link = 'DiffAdd' },
