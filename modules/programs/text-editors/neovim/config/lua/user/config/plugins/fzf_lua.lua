@@ -72,7 +72,7 @@ vim.keymap.set('n', is_mac and '<D-p>' or '<C-p>', fzf_lua.files, { desc = 'Find
 vim.keymap.set('n', is_mac and '<D-S-p>' or '<C-S-p>', fzf_lua.commands, { desc = 'Commands' })
 vim.keymap.set('n', 'g/', fzf_lua.live_grep, { desc = 'Grep' })
 vim.keymap.set('x', 'g/', fzf_lua.grep_visual, { desc = 'Grep visual selection' })
-vim.keymap.set('n', '<Space>b', fzf_lua.buffers, { desc = 'Buffers' })
+vim.keymap.set('n', '<C-b>', fzf_lua.buffers, { desc = 'Buffers' })
 vim.keymap.set('n', '<Space>o', function()
 	fzf_lua.oldfiles({ cwd_only = true })
 end, { desc = 'Open recent files in the current directory' })

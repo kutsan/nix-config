@@ -13,7 +13,7 @@
       {
         context = "vim_mode == normal && !menu";
         bindings = {
-          "space b" = "tab_switcher::OpenInActivePane";
+          ctrl-b = "tab_switcher::OpenInActivePane";
           "space d" = "diagnostics::Deploy";
           "space k" = "zed::OpenKeymap";
           "space space" = "workspace::ReopenLastPicker";
@@ -94,6 +94,14 @@
           "y s" = null;
           "c s" = null;
           "d s" = null;
+        };
+      }
+
+      # Folds
+      {
+        context = "vim_mode == normal && !menu";
+        bindings = {
+          tab = "editor::ToggleFold";
         };
       }
     ];

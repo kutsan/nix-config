@@ -5,14 +5,12 @@ local sketchybar = require('sketchybar')
 ---@field isCurrentUser boolean
 
 ---@class system.CalendarRecord
----@field id string
 ---@field startDate string A UTC time such as `2026-12-29T08:30:00Z`.
 ---@field status string
 ---@field attendees? system.CalendarAttendee[]
 
 ---@class system.CalendarEvent
 ---@field seconds_until_start integer Negative once the event has started.
----@field open fun() Shows the event in Calendar.
 
 local calendar = {}
 
@@ -58,20 +56,6 @@ local function is_attending(record)
 	return true
 end
 
----@param record system.CalendarRecord
----@return string
-local function build_open_command(record)
-	-- With its start time in front, Calendar shows this occurrence of a repeating event
-	local start = record.startDate:gsub('[-:]', '')
-
-	-- An id can come from an invitation, so only what is safe in a link and in quotes stays as it is
-	local id = record.id:gsub('[^A-Za-z0-9%-%._~:@]', function(character)
-		return string.format('%%%02X', character:byte())
-	end)
-
-	return string.format("open 'ical://ekevent/%s/%s?method=show&options=more'", start, id)
-end
-
 ---@param records system.CalendarRecord[] What the read command prints, in order of their start.
 ---@param now integer
 ---@return system.CalendarEvent[] events The ones the user attends, in the same order.
@@ -85,12 +69,7 @@ local function parse(records, now)
 		local start = parse_utc_time(record.startDate)
 
 		if start and is_attending(record) then
-			table.insert(events, {
-				seconds_until_start = start - utc_now,
-				open = function()
-					sketchybar.exec(build_open_command(record))
-				end,
-			})
+			table.insert(events, { seconds_until_start = start - utc_now })
 		end
 	end
 

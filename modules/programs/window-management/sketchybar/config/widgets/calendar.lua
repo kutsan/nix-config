@@ -78,7 +78,6 @@ return function(props)
 			icon = calendar_icon,
 			label = format_countdown(minutes),
 			is_highlighted = minutes <= options.imminent_minutes,
-			on_click = event.open,
 		})
 	end
 
