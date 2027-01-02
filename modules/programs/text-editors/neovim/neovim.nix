@@ -180,6 +180,7 @@ in
 
       home.activation.neovimCache = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         run ${lib.getExe' pkgs.coreutils "rm"} --recursive --force -- ${lib.escapeShellArg "${config.xdg.cacheHome}/nvim"}
+        run ${lib.getExe' pkgs.coreutils "mkdir"} --parents -- ${lib.escapeShellArg "${config.xdg.cacheHome}/nvim/luac"}
       '';
 
       home.checks = [
