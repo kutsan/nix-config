@@ -1,0 +1,73 @@
+--- a/src/text.c
++++ b/src/text.c
+@@ -76,6 +76,7 @@
+ 
+   text->bounds = CTLineGetBoundsWithOptions(text->line.line,
+                                             kCTLineBoundsUseGlyphPathBounds);
++  CGRect ink = text->bounds;
+ 
+   // extra 1px padding for width and height to prevent clipping
+   text->bounds.size.width = (uint32_t) (text->bounds.size.width + 1.5);
+@@ -90,6 +91,12 @@
+   else
+     text->width = text->bounds.size.width;
+ 
++  // center the shape of a lone glyph, such as an icon, in the width reserved
++  // for it
++  text->ink_offset = 0.f;
++  if (CTLineGetGlyphCount(text->line.line) == 1 && !CGRectIsNull(ink))
++    text->ink_offset = (text->width - ink.size.width) / 2.f - ink.origin.x;
++
+   CFRelease(string);
+   CFRelease(attr_string);
+ 
+@@ -148,6 +155,7 @@
+   text->max_chars = 0;
+   text->align = POSITION_LEFT;
+   text->scroll = 0.f;
++  text->ink_offset = 0.f;
+   text->scroll_duration = 100;
+ 
+   text->string = string_copy("");
+@@ -338,6 +346,12 @@
+     CFRelease(path);
+   }
+ 
++  // the center is rarely on a whole pixel
++  if (text->ink_offset != 0.f) {
++    CGContextSetShouldSubpixelPositionFonts(context, true);
++    CGContextSetShouldSubpixelQuantizeFonts(context, false);
++  }
++
+   if (text->shadow.enabled) {
+     CGContextSetRGBFillColor(context,
+                              text->shadow.color.r,
+@@ -347,7 +361,8 @@
+ 
+     CGRect bounds = shadow_get_bounds(&text->shadow, text->bounds);
+     CGContextSetTextPosition(context,
+-                             bounds.origin.x + text->padding_left,
++                             bounds.origin.x + text->padding_left
++                             + text->ink_offset,
+                              bounds.origin.y + text->y_offset     );
+     CTLineDraw(text->line.line, context);
+   }
+@@ -357,7 +372,7 @@
+ 
+   CGContextSetTextPosition(context,
+                            text->bounds.origin.x + text->padding_left
+-                           - text->scroll,
++                           + text->ink_offset - text->scroll,
+                            text->bounds.origin.y + text->y_offset    );
+   CTLineDraw(text->line.line, context);
+   CGContextRestoreGState(context);
+--- a/src/text.h
++++ b/src/text.h
+@@ -25,6 +25,7 @@
+   uint32_t scroll_duration;
+   float scroll;
+   float width;
++  float ink_offset;
+ 
+   CGRect bounds;
+ 

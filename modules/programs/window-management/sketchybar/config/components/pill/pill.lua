@@ -10,7 +10,7 @@ local styles = require('styles')
 ---@field update_freq? integer
 
 ---@class components.PillProps: components.Props
----@field label string
+---@field label? string
 ---@field icon? string
 ---@field is_highlighted? boolean
 
@@ -26,6 +26,7 @@ local styles = require('styles')
 local pill = {}
 
 local padding = styles.spacing.xlarge
+local icon_only_padding = styles.spacing.medium
 local margin = styles.metrics.item_margin
 
 ---@param theme styles.Theme
@@ -49,8 +50,11 @@ local function build_item_properties(props)
 			drawing = props.icon ~= nil,
 			string = props.icon,
 			highlight = is_highlighted,
+			padding_left = props.label and padding or icon_only_padding,
+			padding_right = props.label and styles.spacing.medium or icon_only_padding,
 		},
 		label = {
+			drawing = props.label ~= nil,
 			string = props.label,
 			highlight = is_highlighted,
 			padding_left = props.icon and 0 or padding,
@@ -69,11 +73,7 @@ function pill.mount(options)
 		padding_left = margin,
 		padding_right = margin,
 		background = build_background(options.theme),
-		icon = {
-			highlight_color = options.theme.palette.critical,
-			padding_left = padding,
-			padding_right = styles.spacing.medium,
-		},
+		icon = { highlight_color = options.theme.palette.critical },
 		label = {
 			highlight_color = options.theme.palette.critical,
 			padding_right = padding,

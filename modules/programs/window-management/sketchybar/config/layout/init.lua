@@ -1,17 +1,18 @@
 local widgets = require('widgets')
 
--- `q` and `e` are the positions left and right of the notch.
----@type layout.Entry[]
+-- The widgets at each position, from left to right. `q` and `e` are the positions left and right
+-- of the notch.
+---@type table<sketchybar.Position, layout.Widget[]>
 local entries = {
-	{ widget = widgets.spaces, position = 'left' },
-	{ widget = widgets.calendar, position = 'q' },
-	{ widget = widgets.battery, position = 'e' },
-	{ widget = widgets.datetime, position = 'right' },
+	left = { widgets.spaces },
+	q = { widgets.calendar },
+	e = { widgets.battery },
+	right = { widgets.keep_awake, widgets.datetime },
 }
 
----@class layout.Entry
----@field widget layout.Widget
----@field position sketchybar.Position
+-- SketchyBar places the items at these positions from right to left.
+---@type table<sketchybar.Position, boolean>
+local is_placed_from_right = { q = true, right = true }
 
 ---@class layout.WidgetProps
 ---@field position sketchybar.Position
@@ -24,10 +25,28 @@ local entries = {
 
 local layout = {}
 
+---@param position_widgets layout.Widget[]
+---@return layout.Widget[]
+local function reverse(position_widgets)
+	---@type layout.Widget[]
+	local reversed = {}
+
+	for index = #position_widgets, 1, -1 do
+		table.insert(reversed, position_widgets[index])
+	end
+
+	return reversed
+end
+
 ---@param props layout.Props
 function layout.render(props)
-	for _, entry in ipairs(entries) do
-		entry.widget({ position = entry.position, theme = props.theme })
+	for position, position_widgets in pairs(entries) do
+		local in_placing_order = is_placed_from_right[position] and reverse(position_widgets)
+			or position_widgets
+
+		for _, widget in ipairs(in_placing_order) do
+			widget({ position = position, theme = props.theme })
+		end
 	end
 end
 
