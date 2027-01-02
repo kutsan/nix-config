@@ -20,16 +20,16 @@
 .define reload_window_manager_service : launchctl kickstart -k "gui/$(id -u)/org.nixos.yabai"
 
 # Focus space
-lalt - 1 : @focus_space("1")
-lalt - 2 : @focus_space("2")
-lalt - 3 : @focus_space("3")
-lalt - 4 : @focus_space("4")
-lalt - 5 : @focus_space("5")
-lalt - 6 : @focus_space("6")
-lalt - 7 : @focus_space("7")
-lalt - 8 : @focus_space("8")
-lalt - 9 : @focus_space("9")
-lalt - tab : @focus_space("recent")
+alt - 1 : @focus_space("1")
+alt - 2 : @focus_space("2")
+alt - 3 : @focus_space("3")
+alt - 4 : @focus_space("4")
+alt - 5 : @focus_space("5")
+alt - 6 : @focus_space("6")
+alt - 7 : @focus_space("7")
+alt - 8 : @focus_space("8")
+alt - 9 : @focus_space("9")
+alt - tab : @focus_space("recent")
 lalt + shift + ctrl - $left_bracket : @focus_space("prev")
 lalt + shift + ctrl - $right_bracket : @focus_space("next")
 
