@@ -1,6 +1,5 @@
 local mini_icons = require('mini.icons')
 local neo_tree = require('neo-tree')
-local neo_tree_command = require('neo-tree.command')
 
 --- @param icon table
 --- @param node table
@@ -320,7 +319,7 @@ local opts = {
 neo_tree.setup(opts)
 
 vim.keymap.set('n', '<Space>f', function()
-	neo_tree_command.execute({ reveal = true })
+	require('neo-tree.command').execute({ reveal = true })
 end, { desc = 'Reveal in explorer' })
 
 vim.api.nvim_create_autocmd('FileType', {
